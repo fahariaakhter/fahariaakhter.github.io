@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faharia Akhter | Photo Retouching, AI Visuals, UGC &amp; Commercials</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mustard: {
+                            300: '#F0C85A',
+                            400: '#E5B232',
+                            500: '#D49B1A',
+                            600: '#B68110'
+                        },
+                        grayblack: {
+                            700: '#31353B',
+                            800: '#26292E',
+                            900: '#1C1E21',
+                            950: '#141618'
+                        },
+                        cream: {
+                            50: '#FBF9F3',
+                            100: '#F2EEE4'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+
+        function handleProfileImgError(img) {
+            if (!img.dataset.triedDrive2) {
+                img.dataset.triedDrive2 = "true";
+                img.src = "https://drive.google.com/thumbnail?id=1QwmXxZHMoCSov5J3YPWI_GhZ3D3wEqO4&sz=w1000";
+            } else if (!img.dataset.triedLocal1) {
+                img.dataset.triedLocal1 = "true";
+                img.src = "./Faharia Akhter_2.jpg";
+            } else if (!img.dataset.triedLocal2) {
+                img.dataset.triedLocal2 = "true";
+                img.src = "./Faharia Akhter.jpg";
+            } else {
+                img.classList.add("hidden");
+                const fallback = document.getElementById("profile-monogram-fallback");
+                if (fallback) {
+                    fallback.classList.remove("hidden");
+                    fallback.classList.add("flex");
+                }
+            }
+        }
+
+        function handleMediaFallback(img, labelText) {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = "true";
+            const parent = img.parentElement;
+            if (!parent) return;
+            img.classList.add("hidden");
+            const placeholder = document.createElement("div");
+            placeholder.className = "w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-grayblack-900 via-grayblack-800 to-grayblack-950 p-5 text-center";
+            placeholder.innerHTML = `
+                <i class="fa-solid fa-image text-mustard-400 text-2xl mb-2"></i>
+                <span class="text-xs font-semibold text-white/90 line-clamp-2">${labelText || "Visual Preview"}</span>
+            `;
+            parent.insertBefore(placeholder, img);
+        }
+
+        function handleRetouchCardError(img, backupThumb, niche, title) {
+            if (!img.dataset.triedBackup && backupThumb) {
+                img.dataset.triedBackup = "true";
+                img.src = backupThumb;
+            } else {
+                handleMediaFallback(img, title);
+            }
+        }
+    </script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            background-color: #1C1E21;
+            color: #FBF9F3;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-nav {
+            background: rgba(28, 30, 33, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .surface-border {
+            border-color: rgba(251, 249, 243, 0.12);
+        }
+        .card-hover {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 44px -15px rgba(22, 24, 27, 0.65);
+            border-color: rgba(212, 155, 26, 0.65);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 80% 22%, rgba(212, 155, 26, 0.20) 0%, rgba(212, 155, 26, 0.06) 45%, transparent 72%);
+        }
+        .media-zoom {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .media-zoom {
+            transform: scale(1.04);
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-grayblack-900 text-cream-50 antialiased selection:bg-mustard-500 selection:text-grayblack-950">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-nav border-b surface-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Wordmark -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-mustard-500 text-grayblack-950 flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-mustard-400 transition-colors">
+                    FA
+                </div>
+                <div class="leading-tight">
+                    <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-white block">Faharia Akhter</span>
+                    <span class="text-[11px] uppercase tracking-[0.18em] text-mustard-400 font-semibold hidden sm:block">Retouch • AI • UGC • Ads</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cream-100/80">
+                <a href="#services" class="hover:text-mustard-400 transition-colors">Services</a>
+                <a href="#portfolio" class="hover:text-mustard-400 transition-colors">Portfolio</a>
+                <a href="#why-me" class="hover:text-mustard-400 transition-colors">Why Work With Me</a>
+                <a href="#contact" class="hover:text-mustard-400 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button onclick="copyPortfolioUrl()" class="px-3.5 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border surface-border text-xs sm:text-sm font-medium transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-link text-mustard-400"></i>
+                    <span class="hidden sm:inline">Share Link</span>
+                </button>
+                <a href="#contact" class="px-4 sm:px-5 py-2.5 rounded-xl bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center gap-2">
+                    <span>Start a Project</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative hero-glow pt-12 pb-20 sm:pt-16 sm:pb-24 border-b surface-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16">
+
+                <!-- Left Column: Headline, CTAs & Social Links -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-grayblack-800 border border-mustard-500/35 text-mustard-300 text-xs font-semibold tracking-wider uppercase mb-6">
+                        <span class="w-2 h-2 rounded-full bg-mustard-400 animate-pulse"></span>
+                        11+ Years Adobe Photoshop • AI Visuals, UGC &amp; Short Ads
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[60px] font-semibold text-white leading-[1.09] tracking-tight mb-6">
+                        Editorial Retouching, <span class="italic font-medium text-mustard-400">AI Visuals</span> &amp; High-Converting Brand Videos
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-cream-100/80 leading-relaxed max-w-2xl mb-8 font-normal">
+                        Hi, I'm <strong class="text-white font-semibold">Faharia Akhter</strong>. I help beauty, skincare, fashion, jewelry, and e-commerce brands stand out with scroll-stopping visuals that feel authentic—never artificial. From natural skin texture retouching to conversion-focused UGC and short-form commercials.
+                    </p>
+
+                    <!-- Primary & Secondary CTAs -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
+                        <a href="#portfolio" class="px-7 py-4 rounded-2xl bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-sm sm:text-base transition-all shadow-lg flex items-center justify-center gap-3 group">
+                            <i class="fa-solid fa-play text-grayblack-950"></i>
+                            <span>Watch Videos &amp; Retouching Gallery</span>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1htqc8zyQ9N-BYBkrx9wScVwB0wHGgudY?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-grayblack-800 hover:bg-grayblack-700 text-white border surface-border font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-brands fa-google-drive text-mustard-400"></i>
+                            <span>UGC Video Vault</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-white/60"></i>
+                        </a>
+                    </div>
+
+                    <!-- 5 Active Social Links Bar -->
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-cream-100/60 block mb-3">
+                            Where I Share Daily Work, Prompts &amp; Case Studies:
+                        </span>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <!-- LinkedIn -->
+                            <a href="https://www.linkedin.com/in/fahariaakhter/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border border-white/15 hover:border-mustard-400 text-xs font-semibold transition-all flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-mustard-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                                </svg>
+                                <span class="text-white">LinkedIn</span>
+                            </a>
+
+                            <!-- Substack -->
+                            <a href="https://substack.com/@fahariaakhter" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border border-white/15 hover:border-mustard-400 text-xs font-semibold transition-all flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-mustard-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
+                                </svg>
+                                <span class="text-white">Substack</span>
+                            </a>
+
+                            <!-- Medium -->
+                            <a href="https://medium.com/@fahariaakhter" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border border-white/15 hover:border-mustard-400 text-xs font-semibold transition-all flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-mustard-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
+                                </svg>
+                                <span class="text-white">Medium</span>
+                            </a>
+
+                            <!-- Upwork -->
+                            <a href="https://www.upwork.com/freelancers/~015f5a68449a22dd73?mp_source=share" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border border-white/15 hover:border-mustard-400 text-xs font-semibold transition-all flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-mustard-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.768l1.213-5.711c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/>
+                                </svg>
+                                <span class="text-white">Upwork</span>
+                            </a>
+
+                            <!-- Facebook -->
+                            <a href="https://www.facebook.com/fahariaakhter11/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border border-white/15 hover:border-mustard-400 text-xs font-semibold transition-all flex items-center gap-2.5">
+                                <svg class="w-4 h-4 text-mustard-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                                </svg>
+                                <span class="text-white">Facebook</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Photo Editor & Retoucher Profile Portrait Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative max-w-md mx-auto">
+                        <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-mustard-500/35 via-mustard-400/10 to-transparent blur-xl pointer-events-none"></div>
+                        <div class="relative rounded-3xl bg-grayblack-800 border border-mustard-500/35 p-4 shadow-2xl">
+                            <div class="relative aspect-square w-full rounded-2xl overflow-hidden bg-grayblack-950">
+                                <img
+                                    id="profile-hero-img"
+                                    src="https://drive.google.com/thumbnail?id=1Z-TL0thw3EYDbPBVfnuKvB207fofwoC3&sz=w1000"
+                                    alt="Faharia Akhter — Professional Photo Editor & Retoucher"
+                                    class="w-full h-full object-cover object-top"
+                                    onerror="handleProfileImgError(this)"
+                                >
+                                <!-- Clean Monogram Fallback -->
+                                <div id="profile-monogram-fallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-grayblack-900 via-grayblack-800 to-grayblack-950 p-6 text-center">
+                                    <div class="w-20 h-20 rounded-full bg-mustard-500 text-grayblack-950 font-serif font-bold text-3xl flex items-center justify-center shadow-lg mb-3">
+                                        FA
+                                    </div>
+                                    <p class="font-serif text-xl font-bold text-white">Faharia Akhter</p>
+                                    <p class="text-xs font-semibold uppercase tracking-widest text-mustard-400 mt-1">Photo Editor &amp; Retoucher</p>
+                                </div>
+
+                                <!-- Role Badge Overlay -->
+                                <div class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-grayblack-950/90 backdrop-blur-md border border-white/15 flex items-center justify-between gap-2">
+                                    <div>
+                                        <p class="text-[10px] font-bold uppercase tracking-widest text-mustard-400">Lead Photo Editor</p>
+                                        <p class="text-xs sm:text-sm font-semibold text-white">Faharia Akhter</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-mustard-500 text-grayblack-950 text-[10px] font-bold uppercase tracking-wider">
+                                        11+ Yrs Exp
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Quick Credentials Bar -->
+                            <div class="grid grid-cols-3 gap-2.5 mt-4 text-center">
+                                <div class="p-2.5 rounded-xl bg-grayblack-900 border surface-border">
+                                    <span class="font-serif text-base sm:text-lg font-bold text-mustard-400 block">177+</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-cream-100/70 font-semibold">Projects</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-grayblack-900 border surface-border">
+                                    <span class="font-serif text-base sm:text-lg font-bold text-white block">100%</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-cream-100/70 font-semibold">Job Success</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-grayblack-900 border surface-border">
+                                    <span class="font-serif text-base sm:text-lg font-bold text-mustard-400 block">$100K+</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-cream-100/70 font-semibold">Earned</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Services Section (3 Pillars with Visual Previews) -->
+            <div id="services" class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                <!-- Pillar 1: High-End Photo Retouching -->
+                <div class="rounded-3xl bg-grayblack-800 border surface-border card-hover flex flex-col justify-between overflow-hidden group">
+                    <div>
+                        <div class="relative h-52 w-full bg-grayblack-950 overflow-hidden cursor-pointer" onclick="openCaseModal(1)">
+                            <img src="https://drive.google.com/thumbnail?id=193HXsWJlWGxADYgNjEU49O52bk_e49lT&sz=w1000" alt="High-End Photo Retouching Sample Preview" class="w-full h-full object-cover object-top media-zoom" onerror="handleMediaFallback(this, 'High-End Photo Retouching')">
+                            <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/85 via-transparent to-transparent"></div>
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-mustard-500 text-grayblack-950 text-[10px] font-bold uppercase tracking-wider">
+                                Photo Retouching
+                            </span>
+                            <span class="absolute bottom-3 left-4 text-xs font-medium text-white">
+                                Natural Skin Texture &amp; Editorial Finish
+                            </span>
+                        </div>
+
+                        <div class="p-7 sm:p-8">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-mustard-400">Adobe Photoshop Exclusive</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-1 mb-5">
+                                High-End Photo Retouching
+                            </h3>
+                            <ul class="space-y-3.5 text-sm text-cream-100/80">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
+                                    <div>
+                                        <strong class="text-white font-semibold">Newborn &amp; Portrait Retouching:</strong> Visible pores, natural skin texture preservation, and balanced lighting—zero plastic airbrushing.
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
+                                    <div>
+                                        <strong class="text-white font-semibold">Fashion, Beauty &amp; Commercial:</strong> Editorial color grading, stray hair cleanup, fabric smoothing, and studio polish.
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
+                                    <div>
+                                        <strong class="text-white font-semibold">E-Commerce &amp; Product Cleanup:</strong> Background isolation, crease/blemish removal, and color-accurate product shots.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-7 sm:px-8 pb-7 pt-4 border-t surface-border flex items-center justify-between gap-2">
+                        <button onclick="filterAndScroll('Photo Retouching')" class="text-xs font-bold uppercase tracking-wider text-mustard-400 hover:text-white flex items-center gap-2 transition-colors">
+                            <span>View Retouching Works</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold uppercase tracking-wider text-white/80 hover:text-mustard-400 flex items-center gap-1.5 transition-colors">
+                            <i class="fa-brands fa-google-drive text-mustard-400"></i>
+                            <span>Drive Folder</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pillar 2: AI Visuals & UGC Content Creation -->
+                <div class="rounded-3xl bg-grayblack-800 border surface-border card-hover flex flex-col justify-between overflow-hidden group">
+                    <div>
+                        <div class="relative h-52 w-full bg-grayblack-950 overflow-hidden cursor-pointer" onclick="openCaseModal(5)">
+                            <img src="https://drive.google.com/thumbnail?id=1_bwJjR1vuNFifse_Mzb64tfoo9TxyBWF&sz=w1000" alt="AI Visuals & UGC Content Creation Preview" class="w-full h-full object-cover object-center media-zoom" onerror="handleMediaFallback(this, 'AI Visuals & UGC Content')">
+                            <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/85 via-transparent to-transparent"></div>
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-mustard-400 text-grayblack-950 text-[10px] font-bold uppercase tracking-wider">
+                                AI &amp; UGC Content
+                            </span>
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <span class="w-11 h-11 rounded-full bg-mustard-500 text-grayblack-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                                </span>
+                            </div>
+                            <span class="absolute bottom-3 left-4 text-xs font-medium text-white">
+                                Direct-Response UGC &amp; AI Spokespersons
+                            </span>
+                        </div>
+
+                        <div class="p-7 sm:p-8">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-mustard-400">Conversion-First Storytelling</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-1 mb-5">
+                                AI Visuals &amp; UGC Content
+                            </h3>
+                            <ul class="space-y-3.5 text-sm text-cream-100/80">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
+                                    <div>
+                                        <strong class="text-white font-semibold">Direct-Response UGC Videos:</strong> Hook-driven Reels, TikToks &amp; Shorts featuring product demos and relatable storytelling.
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
+                                    <div>
+                                        <strong class="text-white font-semibold">Custom AI-Avatar Presenters:</strong> Realistic brand spokespersons and voiceovers without physical shipping delays.
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
+                                    <div>
+                                        <strong class="text-white font-semibold">AI Product Photography:</strong> Studio-grade campaign mockups and structured ad storyboards ready for testing.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-7 sm:px-8 pb-7 pt-4 border-t surface-border flex items-center justify-between gap-2">
+                        <button onclick="filterAndScroll('AI & UGC Content')" class="text-xs font-bold uppercase tracking-wider text-mustard-400 hover:text-white flex items-center gap-2 transition-colors">
+                            <span>Explore AI &amp; UGC Videos</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pillar 3: Short Video & Commercial Creation -->
+                <div class="rounded-3xl bg-grayblack-800 border surface-border card-hover flex flex-col justify-between overflow-hidden group">
+                    <div>
+                        <div class="relative h-52 w-full bg-grayblack-950 overflow-hidden cursor-pointer" onclick="openCaseModal(10)">
+                            <img src="https://drive.google.com/thumbnail?id=10IWRVtnTtN2TXtbj8gK-aEr4IjYyvKru&sz=w1000" alt="Short Video & Commercial Creation Preview" class="w-full h-full object-cover object-center media-zoom" onerror="handleMediaFallback(this, 'Short Video & Commercials')">
+                            <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/85 via-transparent to-transparent"></div>
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-grayblack-900 text-mustard-400 border border-mustard-500/40 text-[10px] font-bold uppercase tracking-wider">
+                                Commercial Ads
+                            </span>
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <span class="w-11 h-11 rounded-full bg-mustard-500 text-grayblack-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                                </span>
+                            </div>
+                            <span class="absolute bottom-3 left-4 text-xs font-medium text-white">
+                                High-Impact Brand Ad Spots
+                            </span>
+                        </div>
+
+                        <div class="p-7 sm:p-8">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-mustard-400">Scroll-Stopping Ad Spots</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-1 mb-5">
+                                Short Video &amp; Commercials
+                            </h3>
+                            <ul class="space-y-3.5 text-sm text-cream-100/80">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
+                                    <div>
+                                        <strong class="text-white font-semibold">Short-Form Brand Commercials:</strong> Story-driven video ads built to capture attention in the first 3 seconds.
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
+                                    <div>
+                                        <strong class="text-white font-semibold">Product Launch Reels:</strong> Sleek visual transitions, color-accurate packshots, and engaging pacing.
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
+                                    <div>
+                                        <strong class="text-white font-semibold">Storyboard-to-Screen Ads:</strong> Cohesive creative direction from initial visual concept to final export.
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-7 sm:px-8 pb-7 pt-4 border-t surface-border flex items-center justify-between gap-2">
+                        <button onclick="filterAndScroll('Short Video & Commercials')" class="text-xs font-bold uppercase tracking-wider text-mustard-400 hover:text-white flex items-center gap-2 transition-colors">
+                            <span>Watch Commercial Spots</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Showcase Section -->
+    <section id="portfolio" class="py-20 sm:py-24 bg-grayblack-900 border-b surface-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-mustard-400 block mb-2">
+                        Selected Works &amp; Case Studies
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white">
+                        Retouching, AI UGC &amp; Ad Showcase
+                    </h2>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div id="filter-container" class="flex flex-wrap gap-2">
+                    <button data-filter="All Work" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mustard-500 text-grayblack-950 transition-all">
+                        All Work (13)
+                    </button>
+                    <button data-filter="Photo Retouching" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-grayblack-800 text-white hover:bg-grayblack-700 border surface-border transition-all">
+                        Photo Retouching (4)
+                    </button>
+                    <button data-filter="AI & UGC Content" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-grayblack-800 text-white hover:bg-grayblack-700 border surface-border transition-all">
+                        AI &amp; UGC Content (5)
+                    </button>
+                    <button data-filter="Short Video & Commercials" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-grayblack-800 text-white hover:bg-grayblack-700 border surface-border transition-all">
+                        Short Video &amp; Commercials (4)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Portfolio Grid -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+            <!-- Google Drive Video & Retouching Vaults Banner -->
+            <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="p-7 sm:p-8 rounded-3xl bg-grayblack-800 border border-mustard-500/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-mustard-400 block mb-1">Before / After Archive</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white">Full Photo Retouching Samples</h3>
+                        <p class="text-xs sm:text-sm text-cream-100/75 mt-1">View high-resolution Before &amp; After skin, beauty, portrait, and color correction samples on Google Drive.</p>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-xs sm:text-sm shrink-0 flex items-center gap-2 transition-all">
+                        <i class="fa-brands fa-google-drive"></i>
+                        <span>Retouching Folder</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+
+                <div class="p-7 sm:p-8 rounded-3xl bg-grayblack-800 border border-mustard-500/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-mustard-400 block mb-1">Complete UGC &amp; Ad Library</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white">Open Full UGC &amp; Commercial Vault</h3>
+                        <p class="text-xs sm:text-sm text-cream-100/75 mt-1">Browse all vertical reels, AI-avatar spokespersons, and product ad spots.</p>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1htqc8zyQ9N-BYBkrx9wScVwB0wHGgudY?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-grayblack-900 hover:bg-grayblack-700 text-white border border-mustard-500/40 font-bold text-xs sm:text-sm shrink-0 flex items-center gap-2 transition-all">
+                        <i class="fa-brands fa-google-drive text-mustard-400"></i>
+                        <span>UGC Video Vault</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Work With Me Section -->
+    <section id="why-me" class="py-20 sm:py-24 bg-grayblack-950 border-b surface-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-mustard-400 block mb-2">
+                    Why Brands &amp; Studios Choose Me
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight">
+                    Craftsmanship That Builds Trust and Converts
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-7 rounded-3xl bg-grayblack-800 border surface-border">
+                    <div class="w-11 h-11 rounded-2xl bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-white mb-2.5">Editorial Eye in Every Frame</h3>
+                    <p class="text-sm text-cream-100/75 leading-relaxed">
+                        Over 11 years of Adobe Photoshop mastery ensures lighting, skin tones, and textures look believable across stills and video.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-grayblack-800 border surface-border">
+                    <div class="w-11 h-11 rounded-2xl bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-white mb-2.5">Agile, Zero-Bloat Production</h3>
+                    <p class="text-sm text-cream-100/75 leading-relaxed">
+                        Streamlined AI-assisted workflows enable rapid creative testing, multiple hook variations, and fast delivery without shipping delays.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-grayblack-800 border surface-border">
+                    <div class="w-11 h-11 rounded-2xl bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-white mb-2.5">100% Proven Track Record</h3>
+                    <p class="text-sm text-cream-100/75 leading-relaxed">
+                        177+ completed global projects, $100K+ earned, and a 100% Job Success rating working with studios and enterprise brands.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-grayblack-800 border surface-border">
+                    <div class="w-11 h-11 rounded-2xl bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 flex items-center justify-center mb-5">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-white mb-2.5">Value-First Collaboration</h3>
+                    <p class="text-sm text-cream-100/75 leading-relaxed">
+                        Clear communication, brand-aligned scripting, and complimentary sample previews so you can verify quality upfront.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Quick Project Brief Section -->
+    <section id="contact" class="py-20 sm:py-24 bg-grayblack-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                <!-- Left Column -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-mustard-400 block mb-2">
+                        Start a Collaboration
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight mb-5">
+                        Let's Create Something Memorable
+                    </h2>
+                    <p class="text-sm sm:text-base text-cream-100/80 leading-relaxed mb-8">
+                        Need natural portrait or product retouching, custom AI-avatar UGC ads, or high-converting commercial reels? Send a quick brief or connect directly on Upwork or email.
+                    </p>
+
+                    <div class="space-y-3.5">
+                        <a href="mailto:fahariaabusiness@gmail.com" class="p-4 rounded-2xl bg-grayblack-800 hover:bg-grayblack-700 border surface-border flex items-center justify-between transition-all">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-mustard-500/15 text-mustard-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider text-cream-100/60 font-semibold block">Direct Business Email</span>
+                                    <span class="text-sm font-semibold text-white">fahariaabusiness@gmail.com</span>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-mustard-400"></i>
+                        </a>
+
+                        <a href="https://www.upwork.com/freelancers/~015f5a68449a22dd73?mp_source=share" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-grayblack-800 hover:bg-grayblack-700 border surface-border flex items-center justify-between transition-all">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-mustard-500/15 text-mustard-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider text-cream-100/60 font-semibold block">Top-Rated Upwork Profile</span>
+                                    <span class="text-sm font-semibold text-white">Hire Directly on Upwork</span>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-mustard-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Quick Brief Builder -->
+                <div class="lg:col-span-7">
+                    <form onsubmit="handleInquirySubmit(event)" class="p-7 sm:p-9 rounded-3xl bg-grayblack-800 border border-mustard-500/30 shadow-xl space-y-5">
+                        <div>
+                            <label class="text-xs font-bold uppercase tracking-wider text-mustard-400 block mb-3">
+                                1. Select Service Needed
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="service" value="High-End Photo Retouching" checked class="peer hidden">
+                                    <div class="p-3.5 rounded-xl bg-grayblack-900 border surface-border text-xs font-semibold text-white/80 peer-checked:bg-mustard-500 peer-checked:text-grayblack-950 peer-checked:font-bold peer-checked:border-mustard-500 transition-all text-center">
+                                        Photo Retouching
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="service" value="AI Visuals & UGC Content" class="peer hidden">
+                                    <div class="p-3.5 rounded-xl bg-grayblack-900 border surface-border text-xs font-semibold text-white/80 peer-checked:bg-mustard-500 peer-checked:text-grayblack-950 peer-checked:font-bold peer-checked:border-mustard-500 transition-all text-center">
+                                        AI &amp; UGC Content
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="service" value="Short Video & Commercials" class="peer hidden">
+                                    <div class="p-3.5 rounded-xl bg-grayblack-900 border surface-border text-xs font-semibold text-white/80 peer-checked:bg-mustard-500 peer-checked:text-grayblack-950 peer-checked:font-bold peer-checked:border-mustard-500 transition-all text-center">
+                                        Short Commercials
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="client-name" class="text-xs font-semibold text-cream-100/80 block mb-1.5">Your Name</label>
+                                <input id="client-name" type="text" placeholder="e.g., Sarah Jenkins" class="w-full px-4 py-3 rounded-xl bg-grayblack-900 border surface-border text-sm text-white placeholder-white/35 focus:outline-none focus:border-mustard-400">
+                            </div>
+                            <div>
+                                <label for="brand-name" class="text-xs font-semibold text-cream-100/80 block mb-1.5">Brand / Studio Name</label>
+                                <input id="brand-name" type="text" placeholder="e.g., Lumina Skincare" class="w-full px-4 py-3 rounded-xl bg-grayblack-900 border surface-border text-sm text-white placeholder-white/35 focus:outline-none focus:border-mustard-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="project-notes" class="text-xs font-semibold text-cream-100/80 block mb-1.5">Project Details &amp; Goals</label>
+                            <textarea id="project-notes" rows="3" placeholder="Tell me about your images, product, timeline, or video ad goals..." class="w-full px-4 py-3 rounded-xl bg-grayblack-900 border surface-border text-sm text-white placeholder-white/35 focus:outline-none focus:border-mustard-400"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                            <button type="submit" class="flex-1 px-6 py-4 rounded-xl bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Inquiry via Email</span>
+                            </button>
+                            <button type="button" onclick="copyFormattedBrief()" class="px-5 py-4 rounded-xl bg-grayblack-900 hover:bg-grayblack-700 text-white border surface-border font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy text-mustard-400"></i>
+                                <span>Copy Brief</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-grayblack-950 border-t surface-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-cream-100/65">
+            <div class="flex items-center gap-2.5">
+                <span class="font-serif font-bold text-white">Faharia Akhter</span>
+                <span>•</span>
+                <span>Photo Retouching, AI Visuals, UGC &amp; Commercials</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-cream-100/75 font-medium text-center">
+                All rights reserved to Faharia Akhter. Don't use any of the content without consent.
+            </p>
+            <a href="mailto:fahariaabusiness@gmail.com" class="text-mustard-400 hover:text-white transition-colors font-medium">
+                fahariaabusiness@gmail.com
+            </a>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-2xl bg-mustard-500 text-grayblack-950 font-bold text-xs sm:text-sm shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-2.5 pointer-events-none">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Copied!</span>
+    </div>
+
+    <!-- Media Lightbox & Case Study Modal -->
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-grayblack-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="bg-grayblack-800 text-white w-full max-w-4xl rounded-3xl border border-mustard-500/30 shadow-2xl overflow-hidden my-auto">
+            <div class="relative bg-grayblack-950 w-full">
+                <button onclick="closeModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-grayblack-800 hover:bg-mustard-500 text-white hover:text-grayblack-950 border border-white/15 flex items-center justify-center transition-colors" title="Close Preview">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div id="modal-video-switcher" class="hidden absolute top-4 left-4 z-20 flex items-center gap-2 bg-grayblack-800/90 backdrop-blur-md p-1.5 rounded-xl border border-white/15">
+                    <button id="btn-primary-video" onclick="switchModalVideo('primary')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-mustard-500 text-grayblack-950 transition-all">
+                        Ad Spot #1
+                    </button>
+                    <button id="btn-secondary-video" onclick="switchModalVideo('secondary')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white hover:text-mustard-400 transition-all">
+                        Demo Clip #2
+                    </button>
+                </div>
+
+                <div id="modal-video-wrapper" class="hidden w-full aspect-video max-h-[58vh] bg-grayblack-950">
+                    <iframe id="modal-video-iframe" src="" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                </div>
+
+                <div id="modal-image-wrapper" class="hidden w-full bg-grayblack-950 flex items-center justify-center max-h-[60vh] overflow-hidden">
+                    <img id="modal-full-image" src="" alt="Retouched Work Preview" class="w-full h-auto max-h-[60vh] object-contain" onerror="handleModalImageFallback(this)">
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 text-xs font-bold uppercase tracking-wider">
+                        Category
+                    </span>
+                    <span id="modal-niche" class="text-xs font-semibold uppercase tracking-widest text-cream-100/60">
+                        Niche
+                    </span>
+                </div>
+
+                <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3">
+                    Project Title
+                </h3>
+
+                <p id="modal-description" class="text-sm sm:text-base text-cream-100/85 leading-relaxed mb-4"></p>
+
+                <div class="p-4 rounded-2xl bg-grayblack-900 border surface-border mb-6">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-mustard-400 mb-1.5">
+                        <i class="fa-solid fa-sliders mr-1.5"></i> Workflow &amp; Creative Execution
+                    </h4>
+                    <p id="modal-workflow" class="text-xs sm:text-sm text-cream-100/80 leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="requestSimilarProject()" class="flex-1 px-6 py-3.5 rounded-xl bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Request Similar Project</span>
+                    </button>
+                    <a id="modal-drive-link" href="https://drive.google.com/drive/folders/1htqc8zyQ9N-BYBkrx9wScVwB0wHGgudY?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-grayblack-900 hover:bg-grayblack-700 text-white border border-white/15 text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-google-drive text-mustard-400"></i>
+                        <span>Open File in Google Drive</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleModalImageFallback(img) {
+            if (activeModalProject && activeModalProject.backupDriveThumb && !img.dataset.triedBackup) {
+                img.dataset.triedBackup = "true";
+                img.src = activeModalProject.backupDriveThumb;
+            }
+        }
+
+        const projects = [
+            // 1. High-End Photo Retouching (4 Live Google Drive Images + Full Folder Access)
+            {
+                id: 1,
+                type: "image",
+                title: "Editorial Portrait & Skin Texture Mastery",
+                clientRef: "Headshots.com / Werner-Jones Standard",
+                category: "Photo Retouching",
+                niche: "Portrait & Editorial Retouching",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=193HXsWJlWGxADYgNjEU49O52bk_e49lT&sz=w1000",
+                driveUrl: "https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing",
+                summary: "Professional portrait retouching preserving natural skin pores, micro-texture, and balanced facial highlights without artificial airbrushing.",
+                workflow: "Executed in Adobe Photoshop using frequency separation, micro dodging & burning, and natural color harmony so skin looks crisp and authentic."
+            },
+            {
+                id: 2,
+                type: "image",
+                title: "Apparel & E-Commerce Fabric Retouching",
+                clientRef: "Commercial Apparel & Lookbook",
+                category: "Photo Retouching",
+                niche: "E-Commerce & Fashion Product",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=18jkVlHYvrQ5NQFeRUOqj9mf8oGiY0xBH&sz=w1000",
+                driveUrl: "https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing",
+                summary: "Precision garment wrinkle and crease removal, symmetrical shaping, and clean commercial product finish tailored for online stores.",
+                workflow: "Non-destructive fabric smoothing and tonal evening in Adobe Photoshop that removes distracting folds while preserving textile weave and stitching."
+            },
+            {
+                id: 3,
+                type: "image",
+                title: "Commercial Background & Studio Composite Edit",
+                clientRef: "Brand Campaign & Studio Composite",
+                category: "Photo Retouching",
+                niche: "Hair Masking & Lighting Match",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=10j00sesuToxbtpQgUHMSL_o1hyrmq6kj&sz=w1000",
+                driveUrl: "https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing",
+                summary: "Fine-hair masking, seamless background replacement, and directional light matching for commercial and studio portraiture.",
+                workflow: "Channel-based hair extraction, edge color decontamination, and custom ambient light wrap in Photoshop for natural subject integration."
+            },
+            {
+                id: 4,
+                type: "image",
+                title: "Creative Composite & Newborn/Editorial Manipulation",
+                clientRef: "Editorial & Studio Composite",
+                category: "Photo Retouching",
+                niche: "Color Grading & Shadow Blending",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1faUc_vUqSMkgJ9dYpBpG3-Z1LKAlvNau&sz=w1000",
+                driveUrl: "https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing",
+                summary: "Multi-layer composite, realistic contact shadow crafting, and warm editorial color grading for bespoke portrait and newborn setups.",
+                workflow: "Perspective matching, multi-layered shadow painting, and cohesive color refinement in Adobe Photoshop for a seamless editorial finish."
+            },
+
+            // 2. AI Visuals & UGC Content (5)
+            {
+                id: 5,
+                type: "video",
+                title: "CeraVe Skincare — Direct-Response UGC Ad",
+                clientRef: "Skincare UGC Campaign",
+                category: "AI & UGC Content",
+                niche: "Dermatological Skincare",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1_bwJjR1vuNFifse_Mzb64tfoo9TxyBWF&sz=w1000",
+                videoEmbedUrl: "https://drive.google.com/file/d/1_bwJjR1vuNFifse_Mzb64tfoo9TxyBWF/preview",
+                secondaryVideoEmbedUrl: "https://drive.google.com/file/d/1cXR7Ekfm0DW1nlGBRSpRd-CB7WvBRttM/preview",
+                driveUrl: "https://drive.google.com/file/d/1_bwJjR1vuNFifse_Mzb64tfoo9TxyBWF/view",
+                summary: "Conversion-focused UGC product application demo & direct-response social ad spot highlighting daily barrier repair and hydration.",
+                workflow: "Built around a 3-second problem-solution hook, authentic texture close-ups, and clear call-to-action pacing for TikTok and Reels. Includes 2 video clips."
+            },
+            {
+                id: 6,
+                type: "video",
+                title: "Brilliant Earth — Luxury Jewelry AI-Avatar UGC Ad",
+                clientRef: "Fine Jewelry Campaign",
+                category: "AI & UGC Content",
+                niche: "Fine Jewelry & Luxury",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=17eiU3LKaYxorWPD1AiYVB6iJFn0U2wv5&sz=w1000",
+                videoEmbedUrl: "https://drive.google.com/file/d/17eiU3LKaYxorWPD1AiYVB6iJFn0U2wv5/preview",
+                driveUrl: "https://drive.google.com/file/d/17eiU3LKaYxorWPD1AiYVB6iJFn0U2wv5/view",
+                summary: "Custom AI-avatar UGC jewelry review video & luxury visual storytelling spot crafted to showcase brilliance and brand trust.",
+                workflow: "Combined a realistic AI spokesperson with macro jewelry sparkle visuals and warm lighting to deliver a persuasive ad without shipping delays."
+            },
+            {
+                id: 7,
+                type: "video",
+                title: "Glow & Lovely (Vita C SPF 50) — Skincare Spotlight",
+                clientRef: "Sun Care & Skincare Ad",
+                category: "AI & UGC Content",
+                niche: "Sun Care & Daily Glow",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1kB8zyX88kjB8RxKByF5E8Ta1JffVWqGP&sz=w1000",
+                videoEmbedUrl: "https://drive.google.com/file/d/1HyMoG2_JPbEVLIwKcuCQPsPflapMid85/preview",
+                driveUrl: "https://drive.google.com/file/d/1HyMoG2_JPbEVLIwKcuCQPsPflapMid85/view",
+                summary: "Lightweight, zero-white-cast sun care product spotlight & UGC video creative engineered for high-retention mobile feeds.",
+                workflow: "Highlighted fast absorption, radiant skin finish, and clear benefit callouts with warm color grading suited for paid social campaigns."
+            },
+            {
+                id: 8,
+                type: "video",
+                title: "Amalfi (“Girls Gone Coastal”) — Fashion Lifestyle UGC",
+                clientRef: "Resort & Apparel Campaign",
+                category: "AI & UGC Content",
+                niche: "Fashion & Resort Lifestyle",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1i1pbxhbh2b3zRYXq1m0SLAaALBhNiO34&sz=w1000",
+                videoEmbedUrl: "https://drive.google.com/file/d/1XdvNo3D2nhtFzvSooaC3BVQRA6PRPv4d/preview",
+                driveUrl: "https://drive.google.com/file/d/1XdvNo3D2nhtFzvSooaC3BVQRA6PRPv4d/view",
+                summary: "Lifestyle UGC campaign & multi-frame visual storyboard capturing coastal fashion styling and sun-drenched movement.",
+                workflow: "Structured cohesive visual storyboards into fluid lifestyle video scenes showcasing fabric drape, resort aesthetics, and brand storytelling."
+            },
+            {
+                id: 9,
+                type: "video",
+                title: "UGC Marketing Secrets — Digital Book Trailer & AI Guide",
+                clientRef: "Original Publication & Video Promo",
+                category: "AI & UGC Content",
+                niche: "AI Ad Strategy & Prompt Engineering",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1yTFax3iZgQYSIaPYL641Y-_w7eexQtBA&sz=w1000",
+                videoEmbedUrl: "https://drive.google.com/file/d/1x3pVE28hHWp0YjcuLe7omg_G4fYP2wQE/preview",
+                driveUrl: "https://drive.google.com/file/d/1x3pVE28hHWp0YjcuLe7omg_G4fYP2wQE/view",
+                summary: "Promotional video trailer & visual framework for 'UGC Marketing Secrets'—demonstrating zero-cost AI ad workflows for business owners.",
+                workflow: "Combined dynamic motion elements, AI-generated commercial scenes, and direct-response scripting to demonstrate scalable ad production."
+            },
+
+            // 3. Short Video & Commercials (4)
+            {
+                id: 10,
+                type: "video",
+                title: "Revlon ColorStay Overtime — Commercial Lipcolor Spot",
+                clientRef: "Cosmetics Commercial",
+                category: "Short Video & Commercials",
+                niche: "Beauty & Cosmetics",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=10IWRVtnTtN2TXtbj8gK-aEr4IjYyvKru&sz=w1000",
+                videoEmbedUrl: "https://drive.google.com/file/d/10IWRVtnTtN2TXtbj8gK-aEr4IjYyvKru/preview",
+                driveUrl: "https://drive.google.com/file/d/10IWRVtnTtN2TXtbj8gK-aEr4IjYyvKru/view",
+                summary: "High-fashion AI commercial video spot & glossy lipcolor product showcase crafted for scroll-stopping beauty campaigns.",
+                workflow: "Blended studio-grade AI beauty visuals with color-accurate lip swatch transitions and sleek editorial pacing for Reels and Shorts."
+            },
+            {
+                id: 11,
+                type: "video",
+                title: "PRAN Milk — Localized Commercial Ad & Storyboard",
+                clientRef: "FMCG & Beverage Commercial",
+                category: "Short Video & Commercials",
+                niche: "Food & Beverage",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1NP8Awe1SRbJB5g0xFX520pK8XSc-TSKv&sz=w1000",
+                videoEmbedUrl: "https://drive.google.com/file/d/1O126uCcyqTjrV7aIQCdjox8IRlnbEeX4/preview",
+                driveUrl: "https://drive.google.com/file/d/1O126uCcyqTjrV7aIQCdjox8IRlnbEeX4/view",
+                summary: "Localized brand commercial spot & story-driven product sequence emphasizing daily nutrition, freshness, and appeal.",
+                workflow: "Translated custom commercial storyboards into energetic video frames with warm lighting and crisp product packshots."
+            },
+            {
+                id: 12,
+                type: "video",
+                title: "Studio Product Commercial — Tumbler & Lifestyle Ad Spot",
+                clientRef: "E-Commerce Drinkware Ad",
+                category: "Short Video & Commercials",
+                niche: "Consumer Goods & Lifestyle",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1jrc-qQkL_9Q9o3_Xav6XHwoA4QwAjcpC&sz=w1000",
+                videoEmbedUrl: "https://drive.google.com/file/d/1jrc-qQkL_9Q9o3_Xav6XHwoA4QwAjcpC/preview",
+                driveUrl: "https://drive.google.com/file/d/1jrc-qQkL_9Q9o3_Xav6XHwoA4QwAjcpC/view",
+                summary: "Dynamic product commercial highlighting sleek industrial design, condensation realism, and everyday lifestyle utility.",
+                workflow: "Engineered studio-lit product motion sequences and crisp scene cuts designed to lift e-commerce landing page and ad conversions."
+            },
+            {
+                id: 13,
+                type: "video",
+                title: "Storyboard-to-Commercial AI Ad Production",
+                clientRef: "End-to-End Commercial Concept",
+                category: "Short Video & Commercials",
+                niche: "Commercial Creative Direction",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1IT5S08VZ4rNC1NBCgXrU-DcOvH29QtjT&sz=w1000",
+                videoEmbedUrl: "https://drive.google.com/file/d/1IT5S08VZ4rNC1NBCgXrU-DcOvH29QtjT/preview",
+                driveUrl: "https://drive.google.com/file/d/1IT5S08VZ4rNC1NBCgXrU-DcOvH29QtjT/view",
+                summary: "Concept-to-screen commercial production showcasing structured visual storytelling, camera movement, and brand polish.",
+                workflow: "Demonstrates how creative briefs and visual storyboards turn into cohesive short-form video commercials."
+            }
+        ];
+
+        let activeModalProject = null;
+
+        function renderPortfolio(filter = "All Work") {
+            const grid = document.getElementById("portfolio-grid");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            const filtered = filter === "All Work"
+                ? projects
+                : projects.filter(p => p.category === filter);
+
+            filtered.forEach(project => {
+                const isVideo = project.type === "video";
+                const badgeClass = project.category === "Photo Retouching"
+                    ? "bg-mustard-500 text-grayblack-950"
+                    : project.category === "AI & UGC Content"
+                        ? "bg-mustard-400 text-grayblack-950"
+                        : "bg-grayblack-900 text-mustard-400 border border-mustard-500/40";
+
+                const actionLabel = isVideo ? "Watch Video" : "View Retouch";
+                const actionIcon = isVideo ? "fa-play" : "fa-magnifying-glass-plus";
+
+                const card = document.createElement("article");
+                card.className = "rounded-3xl bg-grayblack-800 border surface-border card-hover flex flex-col justify-between overflow-hidden group cursor-pointer";
+                card.onclick = () => openCaseModal(project.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="relative aspect-[16/11] w-full bg-grayblack-950 overflow-hidden">
+                            <img
+                                src="${project.thumbnailUrl}"
+                                alt="${project.title}"
+                                loading="lazy"
+                                class="w-full h-full object-cover ${project.category === 'Photo Retouching' ? 'object-top' : 'object-center'} media-zoom"
+                                onerror="${project.backupDriveThumb ? `handleRetouchCardError(this, '${project.backupDriveThumb}', '${project.niche.replace(/'/g, "\\'")}', '${project.title.replace(/'/g, "\\'")}')` : `handleMediaFallback(this, '${project.title.replace(/'/g, "\\'")}')`}"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/90 via-grayblack-950/20 to-transparent"></div>
+
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeClass}">
+                                ${project.category}
+                            </span>
+
+                            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-grayblack-950/85 text-white text-[10px] font-semibold flex items-center gap-1.5 border border-white/15">
+                                <i class="fa-solid ${actionIcon} text-[9px] text-mustard-400"></i>
+                                <span>${actionLabel}</span>
+                            </span>
+
+                            ${isVideo ? `
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <span class="w-12 h-12 rounded-full bg-mustard-500 text-grayblack-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-play text-sm ml-0.5"></i>
+                                </span>
+                            </div>
+                            ` : ''}
+
+                            <span class="absolute bottom-3 left-4 right-4 text-[11px] font-medium text-white/90 truncate">
+                                ${project.clientRef}
+                            </span>
+                        </div>
+
+                        <div class="p-6">
+                            <p class="text-[11px] font-semibold uppercase tracking-widest text-mustard-400 mb-1">
+                                ${project.niche}
+                            </p>
+                            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white mb-2.5 leading-snug group-hover:text-mustard-400 transition-colors">
+                                ${project.title}
+                            </h3>
+                            <p class="text-sm text-cream-100/75 leading-relaxed line-clamp-3">
+                                ${project.summary}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-5 pt-3.5 border-t surface-border flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-mustard-400 group-hover:text-white flex items-center gap-1.5 transition-colors">
+                            <span>${isVideo ? 'Play & Case Notes' : 'Inspect & Workflow'}</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                        <a href="${project.driveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-semibold text-white/80 hover:text-mustard-400 flex items-center gap-1 transition-colors" title="Open directly in Google Drive">
+                            <span>Drive</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.className = "filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-grayblack-800 text-white hover:bg-grayblack-700 border surface-border transition-all";
+                });
+                btn.className = "filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mustard-500 text-grayblack-950 transition-all";
+                renderPortfolio(btn.dataset.filter);
+            });
+        });
+
+        function filterAndScroll(category) {
+            const targetBtn = Array.from(document.querySelectorAll(".filter-btn")).find(b => b.dataset.filter === category);
+            if (targetBtn) targetBtn.click();
+            const portfolioSection = document.getElementById("portfolio");
+            if (portfolioSection) portfolioSection.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function openCaseModal(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+            activeModalProject = project;
+
+            document.getElementById("modal-category").textContent = project.category;
+            document.getElementById("modal-title").textContent = project.title;
+            document.getElementById("modal-niche").textContent = project.niche;
+            document.getElementById("modal-description").textContent = project.summary;
+            document.getElementById("modal-workflow").textContent = project.workflow;
+            document.getElementById("modal-drive-link").href = project.driveUrl;
+
+            const videoWrapper = document.getElementById("modal-video-wrapper");
+            const videoIframe = document.getElementById("modal-video-iframe");
+            const imageWrapper = document.getElementById("modal-image-wrapper");
+            const fullImage = document.getElementById("modal-full-image");
+            const videoSwitcher = document.getElementById("modal-video-switcher");
+
+            if (project.type === "video") {
+                imageWrapper.classList.add("hidden");
+                fullImage.src = "";
+                videoWrapper.classList.remove("hidden");
+                videoIframe.src = project.videoEmbedUrl;
+
+                if (project.secondaryVideoEmbedUrl) {
+                    videoSwitcher.classList.remove("hidden");
+                    setSwitcherActive("primary");
+                } else {
+                    videoSwitcher.classList.add("hidden");
+                }
+            } else {
+                videoWrapper.classList.add("hidden");
+                videoSwitcher.classList.add("hidden");
+                videoIframe.src = "";
+                imageWrapper.classList.remove("hidden");
+                fullImage.src = project.thumbnailUrl;
+            }
+
+            const modal = document.getElementById("case-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function switchModalVideo(which) {
+            if (!activeModalProject || activeModalProject.type !== "video") return;
+            const videoIframe = document.getElementById("modal-video-iframe");
+            if (which === "secondary" && activeModalProject.secondaryVideoEmbedUrl) {
+                videoIframe.src = activeModalProject.secondaryVideoEmbedUrl;
+                setSwitcherActive("secondary");
+            } else {
+                videoIframe.src = activeModalProject.videoEmbedUrl;
+                setSwitcherActive("primary");
+            }
+        }
+
+        function setSwitcherActive(which) {
+            const btn1 = document.getElementById("btn-primary-video");
+            const btn2 = document.getElementById("btn-secondary-video");
+            if (which === "primary") {
+                btn1.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-mustard-500 text-grayblack-950 transition-all";
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-white hover:text-mustard-400 transition-all";
+            } else {
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-mustard-500 text-grayblack-950 transition-all";
+                btn1.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-white hover:text-mustard-400 transition-all";
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("case-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.getElementById("modal-video-iframe").src = "";
+            document.body.style.overflow = "";
+        }
+
+        document.getElementById("case-modal").addEventListener("click", (e) => {
+            if (e.target.id === "case-modal") closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        function requestSimilarProject() {
+            if (!activeModalProject) return;
+            const title = activeModalProject.title;
+            const category = activeModalProject.category;
+            closeModal();
+
+            const radios = document.querySelectorAll('input[name="service"]');
+            radios.forEach(r => {
+                if (category.includes("Retouching") && r.value.includes("Retouching")) r.checked = true;
+                if (category.includes("UGC") && r.value.includes("UGC")) r.checked = true;
+                if (category.includes("Commercial") && r.value.includes("Commercial")) r.checked = true;
+            });
+
+            const notesEl = document.getElementById("project-notes");
+            if (notesEl) {
+                notesEl.value = `Hi Faharia, I checked out your "${title}" sample on your portfolio and would love to discuss a similar project.`;
+            }
+            const contactEl = document.getElementById("contact");
+            if (contactEl) contactEl.scrollIntoView({ behavior: "smooth" });
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-message").textContent = message;
+            toast.classList.remove("translate-y-24", "opacity-0");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 3200);
+        }
+
+        function copyText(text, successMessage) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast(successMessage);
+            } catch (err) {
+                showToast("Unable to copy automatically.");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyPortfolioUrl() {
+            copyText(window.location.href, "Portfolio link copied! Ready to share with clients.");
+        }
+
+        function getBriefDetails() {
+            const service = document.querySelector('input[name="service"]:checked')?.value || "Creative Services";
+            const name = document.getElementById("client-name")?.value.trim() || "Prospective Client";
+            const brand = document.getElementById("brand-name")?.value.trim() || "Our Brand";
+            const notes = document.getElementById("project-notes")?.value.trim() || "We'd love to discuss a project.";
+            return { service, name, brand, notes };
+        }
+
+        function handleInquirySubmit(e) {
+            e.preventDefault();
+            const { service, name, brand, notes } = getBriefDetails();
+            const subject = encodeURIComponent(`Project Inquiry: ${service} — ${brand}`);
+            const body = encodeURIComponent(
+                `Hi Faharia,\n\n` +
+                `Name: ${name}\n` +
+                `Brand / Agency: ${brand}\n` +
+                `Service Needed: ${service}\n\n` +
+                `Project Details:\n${notes}\n\n` +
+                `Looking forward to hearing from you!`
+            );
+            window.location.href = `mailto:fahariaabusiness@gmail.com?subject=${subject}&body=${body}`;
+            showToast("Opening your email client with pre-filled brief...");
+        }
+
+        function copyFormattedBrief() {
+            const { service, name, brand, notes } = getBriefDetails();
+            const formatted = `Hi Faharia,\nName: ${name} (${brand})\nService: ${service}\nDetails: ${notes}`;
+            copyText(formatted, "Formatted project brief copied!");
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderPortfolio("All Work");
+        });
+    </script>
+</body>
+</html>
