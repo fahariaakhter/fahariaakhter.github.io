@@ -173,35 +173,6 @@
             transform: scale(0.98);
         }
 
-        /* Mobile Menu Glass */
-        .mobile-menu-glass {
-            background: rgba(10, 10, 10, 0.78);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-        }
-        .mobile-menu-hidden {
-            opacity: 0;
-            transform: translateY(-10px);
-            pointer-events: none;
-        }
-        .mobile-menu-visible {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-        .mobile-link-item {
-            opacity: 0;
-            transform: translateY(-8px);
-            transition: opacity 0.35s ease-out, transform 0.35s ease-out, color 0.3s ease;
-        }
-        .mobile-menu-visible .mobile-link-item {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
         /* Cinematic Staggered Character Fade & Subtitle Animations */
         @keyframes charReveal {
             from {
@@ -297,7 +268,7 @@
                 </a>
             </div>
 
-            <!-- Always-Visible Multi-Page Navigation Links (No Hidden Hamburger Menu) -->
+            <!-- Always-Visible Multi-Page Navigation Links -->
             <nav aria-label="Main Navigation" class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
                 <a href="#home" data-nav="home" onclick="navigateTo('home', event)" class="desktop-nav-link shrink-0 text-white/80 hover:text-white uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[10px] sm:text-[11px] font-medium transition-colors duration-300 py-1">
                     Home
@@ -336,7 +307,7 @@
              PAGE 1: HOME PAGE (#home)
         ========================================================== -->
         <div id="page-home" class="page-view active-page">
-            <!-- Full-Screen Cinematic Video Hero -->
+            <!-- Full-Screen Cinematic Globe Video Hero -->
             <section class="relative min-h-screen w-full overflow-hidden bg-[#010101] flex flex-col justify-between pt-20">
                 <video
                     autoplay
@@ -382,27 +353,82 @@
                 </div>
             </section>
 
-            <!-- Home Overview: About Profile + Direct Navigation Cards to the 3 Specialty Pages -->
+            <!-- Home Overview: Centered & Balanced Executive Portrait on Left + Bio on Right -->
             <section id="home-overview" class="bg-grayblack-900 py-20 sm:py-28 border-t surface-border">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center mb-24">
-                        <!-- Left Column: Bio & Social Links -->
-                        <div class="lg:col-span-7">
+                <div class="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center justify-center mb-24 pb-20 border-b surface-border">
+                        <!-- Left Column: Hero Authority Editorial Portrait -->
+                        <div class="lg:col-span-5 order-1 flex justify-center">
+                            <div class="relative w-full max-w-sm sm:max-w-md lg:max-w-full mx-auto">
+                                <div class="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-tr from-mustard-500/25 via-mustard-400/10 to-transparent blur-2xl pointer-events-none"></div>
+
+                                <div class="relative aspect-[4/5] w-full rounded-[2rem] overflow-hidden bg-grayblack-950 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.9)] ring-1 ring-mustard-500/35">
+                                    <img
+                                        id="profile-hero-img"
+                                        src="https://drive.google.com/thumbnail?id=1g-YWpYuXCA-lZjQ-45Y7RF8EEDAuUCl3&sz=w1000"
+                                        alt="Faharia Akhter — Lead Photo Editor & Creative Director"
+                                        class="w-full h-full object-cover object-top scale-[1.01] hover:scale-105 transition-transform duration-700"
+                                        onerror="handleProfileImgError(this)"
+                                    >
+                                    <div id="profile-monogram-fallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-grayblack-900 via-grayblack-800 to-grayblack-950 p-6 text-center">
+                                        <div class="w-24 h-24 rounded-full bg-mustard-500 text-grayblack-950 font-garamond font-bold text-4xl flex items-center justify-center shadow-lg mb-3">
+                                            FA
+                                        </div>
+                                        <p class="font-garamond text-2xl font-bold text-white">Faharia Akhter</p>
+                                        <p class="text-xs font-semibold uppercase tracking-widest text-mustard-400 mt-1">Lead Photo Editor &amp; Founder</p>
+                                    </div>
+
+                                    <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#010101]/95 via-[#010101]/50 to-transparent pointer-events-none"></div>
+
+                                    <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
+                                        <div>
+                                            <span class="inline-block text-[10px] font-bold uppercase tracking-[0.24em] text-mustard-400 mb-1">
+                                                Lead Photo Editor &amp; Founder
+                                            </span>
+                                            <p class="font-garamond text-xl sm:text-2xl font-normal text-white leading-none">
+                                                Faharia Akhter
+                                            </p>
+                                        </div>
+                                        <span class="px-3 py-1.5 rounded-full bg-mustard-500 text-grayblack-950 text-[10px] font-extrabold uppercase tracking-wider shrink-0 shadow-lg">
+                                            11+ Yrs Exp
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Executive Bio, Stats & Social Links -->
+                        <div class="lg:col-span-7 order-2 text-center lg:text-left flex flex-col items-center lg:items-start">
                             <span class="text-xs font-bold uppercase tracking-[0.22em] text-mustard-400 block mb-3">
-                                About Faharia Akhter
+                                About the Creative Director
                             </span>
                             <h2 class="font-garamond text-3xl sm:text-5xl font-normal text-white leading-[1.12] tracking-tight mb-6">
                                 Editorial Craftsmanship Meets <span class="italic text-mustard-400">AI-Powered Production</span>
                             </h2>
-                            <p class="text-base sm:text-lg text-cream-100/80 leading-relaxed max-w-2xl mb-9 font-light">
+                            <p class="text-base sm:text-lg text-cream-100/80 leading-relaxed max-w-2xl mb-7 font-light">
                                 I help beauty, skincare, fashion, jewelry, and e-commerce brands stand out with scroll-stopping visuals that feel authentic—never artificial. Combining <strong class="text-white font-medium">11+ years of Adobe Photoshop retouching</strong> with AI video editing and brand photoshoots, I deliver ready-to-launch creative assets that build trust and convert.
                             </p>
 
-                            <div>
+                            <div class="grid grid-cols-3 gap-4 w-full max-w-lg py-4 border-y border-white/10 mb-7">
+                                <div>
+                                    <span class="font-garamond text-2xl sm:text-3xl font-bold text-mustard-400 block leading-none">177+</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-cream-100/60 font-medium mt-1.5 block">Projects</span>
+                                </div>
+                                <div class="border-x border-white/10 px-4">
+                                    <span class="font-garamond text-2xl sm:text-3xl font-bold text-white block leading-none">100%</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-cream-100/60 font-medium mt-1.5 block">Job Success</span>
+                                </div>
+                                <div>
+                                    <span class="font-garamond text-2xl sm:text-3xl font-bold text-mustard-400 block leading-none">$100K+</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-cream-100/60 font-medium mt-1.5 block">Earned</span>
+                                </div>
+                            </div>
+
+                            <div class="w-full">
                                 <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-cream-100/50 block mb-3.5">
                                     Connect &amp; Daily Case Studies:
                                 </span>
-                                <div class="flex flex-wrap items-center gap-2">
+                                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
                                     <a href="https://www.linkedin.com/in/fahariaakhter/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-grayblack-800/80 hover:bg-grayblack-800 text-white/90 hover:text-white border border-white/10 hover:border-[#0A66C2]/60 text-xs font-medium transition-all flex items-center gap-2">
                                         <svg class="w-3.5 h-3.5 text-[#0A66C2] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
                                         <span>LinkedIn</span>
@@ -427,55 +453,6 @@
                                         <svg class="w-3.5 h-3.5 text-[#FF0000] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                                         <span>YouTube</span>
                                     </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Column: Profile Portrait Card -->
-                        <div class="lg:col-span-5">
-                            <div class="relative max-w-sm mx-auto">
-                                <div class="relative rounded-3xl bg-grayblack-800/90 border border-white/10 p-3.5 shadow-2xl">
-                                    <div class="relative aspect-square w-full rounded-2xl overflow-hidden bg-grayblack-950">
-                                        <img
-                                            id="profile-hero-img"
-                                            src="https://drive.google.com/thumbnail?id=1g-YWpYuXCA-lZjQ-45Y7RF8EEDAuUCl3&sz=w1000"
-                                            alt="Faharia Akhter — Professional Photo Editor & Retoucher"
-                                            class="w-full h-full object-cover object-top"
-                                            onerror="handleProfileImgError(this)"
-                                        >
-                                        <div id="profile-monogram-fallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-grayblack-900 via-grayblack-800 to-grayblack-950 p-6 text-center">
-                                            <div class="w-20 h-20 rounded-full bg-mustard-500 text-grayblack-950 font-garamond font-bold text-3xl flex items-center justify-center shadow-lg mb-3">
-                                                FA
-                                            </div>
-                                            <p class="font-garamond text-xl font-bold text-white">Faharia Akhter</p>
-                                            <p class="text-xs font-semibold uppercase tracking-widest text-mustard-400 mt-1">Photo Editor &amp; Retoucher</p>
-                                        </div>
-
-                                        <div class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-grayblack-950/85 backdrop-blur-md border border-white/10 flex items-center justify-between gap-2">
-                                            <div>
-                                                <p class="text-[10px] font-bold uppercase tracking-widest text-mustard-400">Lead Photo Editor</p>
-                                                <p class="text-xs sm:text-sm font-semibold text-white">Faharia Akhter</p>
-                                            </div>
-                                            <span class="px-2.5 py-1 rounded-lg bg-mustard-500/15 border border-mustard-500/40 text-mustard-400 text-[10px] font-bold uppercase tracking-wider">
-                                                11+ Yrs Exp
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div class="grid grid-cols-3 gap-2 mt-3.5 text-center">
-                                        <div class="p-2.5 rounded-xl bg-grayblack-900/80 border surface-border">
-                                            <span class="font-garamond text-lg sm:text-xl font-bold text-mustard-400 block">177+</span>
-                                            <span class="text-[10px] uppercase tracking-wider text-cream-100/60 font-medium">Projects</span>
-                                        </div>
-                                        <div class="p-2.5 rounded-xl bg-grayblack-900/80 border surface-border">
-                                            <span class="font-garamond text-lg sm:text-xl font-bold text-white block">100%</span>
-                                            <span class="text-[10px] uppercase tracking-wider text-cream-100/60 font-medium">Job Success</span>
-                                        </div>
-                                        <div class="p-2.5 rounded-xl bg-grayblack-900/80 border surface-border">
-                                            <span class="font-garamond text-lg sm:text-xl font-bold text-mustard-400 block">$100K+</span>
-                                            <span class="text-[10px] uppercase tracking-wider text-cream-100/60 font-medium">Earned</span>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -569,7 +546,7 @@
                                         <span>Open Photoshoot Page</span>
                                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                     </span>
-                                    <span class="text-xs text-white/50">Brand Showcase</span>
+                                    <span class="text-xs text-white/50">4 Brand Shoots</span>
                                 </div>
                             </a>
                         </div>
@@ -1269,7 +1246,6 @@
             if (event) event.preventDefault();
             const target = validPages.includes(pageId) ? pageId : "home";
 
-            // Hide all pages and show active page
             validPages.forEach(p => {
                 const el = document.getElementById(`page-${p}`);
                 if (el) {
@@ -1281,7 +1257,6 @@
                 }
             });
 
-            // Update active state on Desktop & Mobile Nav Links
             document.querySelectorAll("[data-nav]").forEach(link => {
                 if (link.dataset.nav === target) {
                     link.classList.add("nav-link-active");
@@ -1290,7 +1265,6 @@
                 }
             });
 
-            // Sync URL hash for direct links & browser back/forward buttons
             if (window.location.hash !== `#${target}`) {
                 history.pushState({ page: target }, "", `#${target}`);
             }
@@ -1306,34 +1280,6 @@
                 navigateTo("home");
             }
         });
-
-        // Mobile Menu Toggle Functions
-        function toggleMobileMenu() {
-            const panel = document.getElementById("mobile-menu-panel");
-            const openIcon = document.getElementById("icon-menu-open");
-            const closeIcon = document.getElementById("icon-menu-close");
-            if (!panel) return;
-            const isHidden = panel.classList.contains("mobile-menu-hidden");
-            if (isHidden) {
-                panel.classList.remove("mobile-menu-hidden");
-                panel.classList.add("mobile-menu-visible");
-                if (openIcon) openIcon.classList.add("hidden");
-                if (closeIcon) closeIcon.classList.remove("hidden");
-            } else {
-                closeMobileMenu();
-            }
-        }
-
-        function closeMobileMenu() {
-            const panel = document.getElementById("mobile-menu-panel");
-            const openIcon = document.getElementById("icon-menu-open");
-            const closeIcon = document.getElementById("icon-menu-close");
-            if (!panel) return;
-            panel.classList.add("mobile-menu-hidden");
-            panel.classList.remove("mobile-menu-visible");
-            if (openIcon) openIcon.classList.remove("hidden");
-            if (closeIcon) closeIcon.classList.add("hidden");
-        }
 
         // Staggered Character Fade Animation
         function applyStaggeredFade(elementId, baseDelay = 0.1) {
@@ -1546,18 +1492,54 @@
                 workflow: "Demonstrates how creative briefs and visual storyboards turn into cohesive short-form video commercials."
             },
 
-            // PAGE: AI Photoshoot for Brands (1 Showcase)
+            // PAGE: AI Photoshoot for Brands (Your 4 Real Google Drive Photos)
             {
                 id: 14,
                 type: "image",
-                title: "AI Photoshoot for Brands",
-                clientRef: "Multi-Brand AI Campaign Stills",
+                title: "Luxury Skincare & Editorial Studio AI Photoshoot",
+                clientRef: "AI Brand Campaign • 01",
                 category: "AI Photoshoot",
-                niche: "AI Product, Beauty & Editorial Photography",
-                thumbnailUrl: "https://drive.google.com/thumbnail?id=1i1pbxhbh2b3zRYXq1m0SLAaALBhNiO34&sz=w1000",
-                driveUrl: "https://drive.google.com/drive/folders/112kLgWMjG3r6Umh0DJmqHsXnu2INsFJN?usp=sharing",
-                summary: "Bespoke AI-directed commercial photoshoots crafted for skincare, fashion, and lifestyle brands—delivering studio lighting, realistic textures, and editorial campaign imagery without physical studio costs.",
-                workflow: "Directed custom AI product & model compositions combined with Adobe Photoshop color grading and brand label accuracy. Click 'Open File in Google Drive' to explore the full brand photoshoot folder."
+                niche: "Luxury Skincare & Editorial Studio",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1IsbbnUCFUy5-szL7Oa5q-9yQbX0jLrdH&sz=w1000",
+                driveUrl: "https://drive.google.com/file/d/1IsbbnUCFUy5-szL7Oa5q-9yQbX0jLrdH/view?usp=sharing",
+                summary: "Custom AI studio lighting and model direction finished with manual Photoshop skin texture and product label fidelity.",
+                workflow: "Directed custom AI studio compositions combined with Adobe Photoshop color grading and brand label accuracy."
+            },
+            {
+                id: 17,
+                type: "image",
+                title: "High-Fashion Lookbook & Campaign Visuals",
+                clientRef: "AI Brand Campaign • 02",
+                category: "AI Photoshoot",
+                niche: "High-Fashion Lookbook & Campaign",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1FKLE-CtN3hvUYn4J4bxj5pwSTN9uUGBH&sz=w1000",
+                driveUrl: "https://drive.google.com/file/d/1FKLE-CtN3hvUYn4J4bxj5pwSTN9uUGBH/view?usp=sharing",
+                summary: "Editorial wardrobe styling and architectural backdrop generation refined for commercial lookbooks and paid social ads.",
+                workflow: "Crafted bespoke AI fashion lighting and refined fabric details, skin tones, and editorial contrast in Adobe Photoshop."
+            },
+            {
+                id: 18,
+                type: "image",
+                title: "Cosmetic Product & Lifestyle Staging Shoot",
+                clientRef: "AI Brand Campaign • 03",
+                category: "AI Photoshoot",
+                niche: "Cosmetic Product & Lifestyle Staging",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1qvsdgZfmbuSc-WXY4BN3QsJzaXFMacJm&sz=w1000",
+                driveUrl: "https://drive.google.com/file/d/1qvsdgZfmbuSc-WXY4BN3QsJzaXFMacJm/view?usp=sharing",
+                summary: "Bespoke set design, natural sunlight shadows, and realistic material reflections crafted without physical studio rental.",
+                workflow: "Engineered studio-grade product staging with natural shadow integration and color-calibrated retouching."
+            },
+            {
+                id: 19,
+                type: "image",
+                title: "Commercial Portrait & Brand Identity Series",
+                clientRef: "AI Brand Campaign • 04",
+                category: "AI Photoshoot",
+                niche: "Commercial Portrait & Brand Identity",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1Jhb13Yf-ndlTbRMi6Gc6aHknX-0l7ujC&sz=w1000",
+                driveUrl: "https://drive.google.com/file/d/1Jhb13Yf-ndlTbRMi6Gc6aHknX-0l7ujC/view?usp=sharing",
+                summary: "Consistent brand color palette, editorial facial realism, and print-ready resolution for e-commerce hero banners.",
+                workflow: "Combined AI portrait generation with manual Photoshop frequency separation and cohesive brand color grading."
             }
         ];
 
@@ -1796,10 +1778,6 @@
             document.body.removeChild(textarea);
         }
 
-        function copyPortfolioUrl() {
-            copyText(window.location.href, "Portfolio link copied! Ready to share with clients.");
-        }
-
         function getBriefDetails() {
             const service = document.querySelector('input[name="service"]:checked')?.value || "Creative Services";
             const name = document.getElementById("client-name")?.value.trim() || "Prospective Client";
@@ -1835,7 +1813,6 @@
             applyStaggeredFade("hero-line-2", 0.65);
             renderAllSpecialtyPages();
 
-            // Open specific page if URL has hash (e.g. #retouching, #ai-video, #ai-photoshoot, #contact)
             const initialHash = window.location.hash.replace("#", "");
             if (validPages.includes(initialHash)) {
                 navigateTo(initialHash);
