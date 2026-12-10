@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Faharia Akhter | Photo Retouching, AI Visuals, UGC &amp; Commercials</title>
+    <!-- Fonts: Garamond & Geist -->
+    <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/2bf40ab72ea4897a3fd9b6e48b233a19?family=Garamond">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -29,20 +36,24 @@
                         }
                     },
                     fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+                        garamond: ['"Garamond"', '"Playfair Display"', '"Times New Roman"', 'serif'],
+                        serif: ['"Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Geist"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
                     }
                 }
             }
         };
 
         function handleProfileImgError(img) {
-            if (!img.dataset.triedDrive2) {
+            if (!img.dataset.triedDrive1) {
+                img.dataset.triedDrive1 = "true";
+                img.src = "https://drive.google.com/thumbnail?id=1Z-TL0thw3EYDbPBVfnuKvB207fofwoC3&sz=w1000";
+            } else if (!img.dataset.triedDrive2) {
                 img.dataset.triedDrive2 = "true";
                 img.src = "https://drive.google.com/thumbnail?id=1QwmXxZHMoCSov5J3YPWI_GhZ3D3wEqO4&sz=w1000";
             } else if (!img.dataset.triedLocal1) {
                 img.dataset.triedLocal1 = "true";
-                img.src = "./Faharia Akhter_2.jpg";
+                img.src = "./Faharia Branding.jpg";
             } else if (!img.dataset.triedLocal2) {
                 img.dataset.triedLocal2 = "true";
                 img.src = "./Faharia Akhter.jpg";
@@ -79,24 +90,29 @@
                 handleMediaFallback(img, title);
             }
         }
+
+        function handleModalImageFallback(img) {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = "true";
+            img.src = "https://placehold.co/1200x800/1C1E21/D49B1A?text=High-Resolution+Retouched+Preview";
+        }
     </script>
-    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for clean icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         body {
-            background-color: #1C1E21;
-            color: #FBF9F3;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #010101;
+            color: #ffffff;
+            font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
         }
-        .glass-nav {
-            background: rgba(28, 30, 33, 0.92);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+        .font-garamond {
+            font-family: 'Garamond', 'Playfair Display', 'Times New Roman', serif;
         }
         .surface-border {
             border-color: rgba(251, 249, 243, 0.12);
@@ -106,11 +122,8 @@
         }
         .card-hover:hover {
             transform: translateY(-4px);
-            box-shadow: 0 22px 44px -15px rgba(22, 24, 27, 0.65);
+            box-shadow: 0 22px 44px -15px rgba(0, 0, 0, 0.75);
             border-color: rgba(212, 155, 26, 0.65);
-        }
-        .hero-glow {
-            background: radial-gradient(circle at 80% 22%, rgba(212, 155, 26, 0.20) 0%, rgba(212, 155, 26, 0.06) 45%, transparent 72%);
         }
         .media-zoom {
             transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -124,588 +137,1057 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+
+        /* Liquid Glass Button Styling */
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.02);
+            background-blend-mode: luminosity;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: none;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+        }
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.4px;
+            background: linear-gradient(180deg,
+                rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.15) 20%,
+                rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+                rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.48) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .liquid-glass:hover {
+            background: rgba(212, 155, 26, 0.14);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.22);
+        }
+        .liquid-glass:active {
+            transform: scale(0.98);
+        }
+
+        /* Mobile Menu Glass */
+        .mobile-menu-glass {
+            background: rgba(10, 10, 10, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        .mobile-menu-hidden {
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+        }
+        .mobile-menu-visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .mobile-link-item {
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.35s ease-out, transform 0.35s ease-out, color 0.3s ease;
+        }
+        .mobile-menu-visible .mobile-link-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cinematic Staggered Character Fade & Subtitle Animations */
+        @keyframes charReveal {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .stagger-char {
+            display: inline-block;
+            opacity: 0;
+            animation: charReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeUpSlow {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-subtitle-anim {
+            opacity: 0;
+            animation: fadeUpSlow 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+        }
+        .hero-cta-anim {
+            opacity: 0;
+            animation: fadeUpSlow 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
+        }
+
+        /* Multi-Page View Transitions */
+        .page-view {
+            display: none;
+            animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .page-view.active-page {
+            display: block;
+        }
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .nav-link-active {
+            color: #E5B232 !important;
+            position: relative;
+        }
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -4px;
+            height: 1.5px;
+            background-color: #E5B232;
+            border-radius: 999px;
+        }
+        /* Hide scrollbar on horizontal mobile nav while keeping smooth scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
-<body class="bg-grayblack-900 text-cream-50 antialiased selection:bg-mustard-500 selection:text-grayblack-950">
+<body class="bg-[#010101] text-white antialiased selection:bg-mustard-500 selection:text-grayblack-950 flex flex-col min-h-screen">
 
-    <!-- Sticky Navigation Bar -->
-    <header class="sticky top-0 z-40 glass-nav border-b surface-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            <!-- Brand Wordmark -->
-            <a href="#" class="flex items-center gap-3 group shrink-0">
-                <div class="w-10 h-10 rounded-xl bg-mustard-500 text-grayblack-950 flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-mustard-400 transition-colors">
-                    FA
-                </div>
-                <div class="leading-tight">
-                    <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-white block">Faharia Akhter</span>
-                    <span class="text-[11px] uppercase tracking-[0.18em] text-mustard-400 font-semibold hidden sm:block">Retouch • AI • UGC • Ads</span>
-                </div>
-            </a>
+    <!-- PERSISTENT TOP NAVIGATION BAR (ALL OPTIONS ALWAYS VISIBLE ON ALL DEVICES) -->
+    <header id="main-navbar" class="fixed top-0 left-0 right-0 z-40 bg-[#010101]/90 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-3 pb-2.5 lg:py-0 lg:h-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+            <!-- Top Row: Brand Name + Hire Me CTA -->
+            <div class="flex items-center justify-between">
+                <a href="#home" onclick="navigateTo('home', event)" class="text-white uppercase tracking-[0.2em] sm:tracking-[0.28em] font-light text-sm sm:text-base hover:text-mustard-400 transition-colors duration-300">
+                    Faharia Akhter
+                </a>
 
-            <!-- Desktop Navigation Links -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cream-100/80">
-                <a href="#services" class="hover:text-mustard-400 transition-colors">Services</a>
-                <a href="#portfolio" class="hover:text-mustard-400 transition-colors">Portfolio</a>
-                <a href="#why-me" class="hover:text-mustard-400 transition-colors">Why Work With Me</a>
-                <a href="#contact" class="hover:text-mustard-400 transition-colors">Contact</a>
+                <a href="#contact" onclick="navigateTo('contact', event)" class="lg:hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-[10px] uppercase tracking-wider transition-all">
+                    <span>Hire Me</span>
+                    <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                </a>
+            </div>
+
+            <!-- Always-Visible Multi-Page Navigation Links (No Hidden Hamburger Menu) -->
+            <nav aria-label="Main Navigation" class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                <a href="#home" data-nav="home" onclick="navigateTo('home', event)" class="desktop-nav-link shrink-0 text-white/80 hover:text-white uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[10px] sm:text-[11px] font-medium transition-colors duration-300 py-1">
+                    Home
+                </a>
+                <a href="#retouching" data-nav="retouching" onclick="navigateTo('retouching', event)" class="desktop-nav-link shrink-0 text-white/80 hover:text-white uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[10px] sm:text-[11px] font-medium transition-colors duration-300 py-1">
+                    Photo Retouching
+                </a>
+                <a href="#ai-video" data-nav="ai-video" onclick="navigateTo('ai-video', event)" class="desktop-nav-link shrink-0 text-white/80 hover:text-white uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[10px] sm:text-[11px] font-medium transition-colors duration-300 py-1">
+                    AI Video &amp; UGC
+                </a>
+                <a href="#ai-photoshoot" data-nav="ai-photoshoot" onclick="navigateTo('ai-photoshoot', event)" class="desktop-nav-link shrink-0 text-white/80 hover:text-white uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[10px] sm:text-[11px] font-medium transition-colors duration-300 py-1">
+                    AI Photoshoot
+                </a>
+                <a href="#reviews" data-nav="reviews" onclick="navigateTo('reviews', event)" class="desktop-nav-link shrink-0 text-white/80 hover:text-white uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[10px] sm:text-[11px] font-medium transition-colors duration-300 py-1">
+                    Reviews
+                </a>
+                <a href="#contact" data-nav="contact" onclick="navigateTo('contact', event)" class="desktop-nav-link shrink-0 text-white/80 hover:text-white uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[10px] sm:text-[11px] font-medium transition-colors duration-300 py-1">
+                    Contact
+                </a>
             </nav>
 
-            <!-- Action Buttons -->
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <button onclick="copyPortfolioUrl()" class="px-3.5 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border surface-border text-xs sm:text-sm font-medium transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-link text-mustard-400"></i>
-                    <span class="hidden sm:inline">Share Link</span>
-                </button>
-                <a href="#contact" class="px-4 sm:px-5 py-2.5 rounded-xl bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center gap-2">
-                    <span>Start a Project</span>
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
+            <!-- Desktop Right CTA -->
+            <div class="hidden lg:flex items-center gap-3">
+                <a href="#contact" onclick="navigateTo('contact', event)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-[11px] uppercase tracking-wider transition-all">
+                    <span>Hire Me</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative hero-glow pt-12 pb-20 sm:pt-16 sm:pb-24 border-b surface-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16">
+    <!-- MAIN MULTI-PAGE CONTENT CONTAINER -->
+    <main class="flex-1">
 
-                <!-- Left Column: Headline, CTAs & Social Links -->
-                <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-grayblack-800 border border-mustard-500/35 text-mustard-300 text-xs font-semibold tracking-wider uppercase mb-6">
-                        <span class="w-2 h-2 rounded-full bg-mustard-400 animate-pulse"></span>
-                        11+ Years Adobe Photoshop • AI Visuals, UGC &amp; Short Ads
+        <!-- =========================================================
+             PAGE 1: HOME PAGE (#home)
+        ========================================================== -->
+        <div id="page-home" class="page-view active-page">
+            <!-- Full-Screen Cinematic Video Hero -->
+            <section class="relative min-h-screen w-full overflow-hidden bg-[#010101] flex flex-col justify-between pt-20">
+                <video
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    class="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none"
+                >
+                    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260619_191346_9d19d66e-86a4-47f7-8dc6-712c1788c3b2.mp4" type="video/mp4">
+                </video>
+
+                <div class="absolute inset-0 z-[1] bg-gradient-to-b from-[#010101]/75 via-[#010101]/45 to-[#1C1E21] pointer-events-none"></div>
+                <div class="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_center,transparent_25%,rgba(1,1,1,0.75)_100%)] pointer-events-none"></div>
+
+                <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-8 py-12">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-md text-mustard-300 text-[11px] uppercase tracking-[0.25em] font-light mb-6">
+                        <span class="w-1.5 h-1.5 rounded-full bg-mustard-400 animate-pulse"></span>
+                        <span>11+ Years Photoshop • AI Visuals • UGC &amp; Ads</span>
                     </div>
 
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[60px] font-semibold text-white leading-[1.09] tracking-tight mb-6">
-                        Editorial Retouching, <span class="italic font-medium text-mustard-400">AI Visuals</span> &amp; High-Converting Brand Videos
+                    <h1 class="font-garamond text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-white leading-[1.08] tracking-tight mb-6 sm:mb-8 uppercase">
+                        <span id="hero-line-1" class="block">FAHARIA AKHTER</span>
+                        <span id="hero-line-2" class="block text-mustard-300">VISUAL STORYTELLING</span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-cream-100/80 leading-relaxed max-w-2xl mb-8 font-normal">
-                        Hi, I'm <strong class="text-white font-semibold">Faharia Akhter</strong>. I help beauty, skincare, fashion, jewelry, and e-commerce brands stand out with scroll-stopping visuals that feel authentic—never artificial. From natural skin texture retouching to conversion-focused UGC and short-form commercials.
+                    <p class="hero-subtitle-anim text-white/75 font-light leading-relaxed max-w-xs sm:max-w-xl mb-8 sm:mb-10 text-sm sm:text-base md:text-lg">
+                        High-end editorial photo retouching, AI video editing &amp; UGC,<br class="hidden sm:inline"> and realistic AI photoshoots for modern brands.
                     </p>
 
-                    <!-- Primary & Secondary CTAs -->
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
-                        <a href="#portfolio" class="px-7 py-4 rounded-2xl bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-sm sm:text-base transition-all shadow-lg flex items-center justify-center gap-3 group">
-                            <i class="fa-solid fa-play text-grayblack-950"></i>
-                            <span>Watch Videos &amp; Retouching Gallery</span>
+                    <div class="hero-cta-anim flex flex-wrap items-center justify-center gap-4">
+                        <a href="#retouching" onclick="navigateTo('retouching', event)" class="liquid-glass rounded-full px-8 sm:px-10 py-4 text-white/95 uppercase tracking-[0.2em] text-xs sm:text-sm font-normal flex items-center gap-3">
+                            <span>Explore My Work</span>
+                            <i class="fa-solid fa-arrow-right text-mustard-400 text-xs"></i>
                         </a>
-                        <a href="https://drive.google.com/drive/folders/1htqc8zyQ9N-BYBkrx9wScVwB0wHGgudY?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-grayblack-800 hover:bg-grayblack-700 text-white border surface-border font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
-                            <i class="fa-brands fa-google-drive text-mustard-400"></i>
-                            <span>UGC Video Vault</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-white/60"></i>
-                        </a>
-                    </div>
-
-                    <!-- 5 Active Social Links Bar -->
-                    <div>
-                        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-cream-100/60 block mb-3">
-                            Where I Share Daily Work, Prompts &amp; Case Studies:
-                        </span>
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <!-- LinkedIn -->
-                            <a href="https://www.linkedin.com/in/fahariaakhter/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border border-white/15 hover:border-mustard-400 text-xs font-semibold transition-all flex items-center gap-2.5">
-                                <svg class="w-4 h-4 text-mustard-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
-                                </svg>
-                                <span class="text-white">LinkedIn</span>
-                            </a>
-
-                            <!-- Substack -->
-                            <a href="https://substack.com/@fahariaakhter" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border border-white/15 hover:border-mustard-400 text-xs font-semibold transition-all flex items-center gap-2.5">
-                                <svg class="w-4 h-4 text-mustard-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
-                                </svg>
-                                <span class="text-white">Substack</span>
-                            </a>
-
-                            <!-- Medium -->
-                            <a href="https://medium.com/@fahariaakhter" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border border-white/15 hover:border-mustard-400 text-xs font-semibold transition-all flex items-center gap-2.5">
-                                <svg class="w-4 h-4 text-mustard-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
-                                </svg>
-                                <span class="text-white">Medium</span>
-                            </a>
-
-                            <!-- Upwork -->
-                            <a href="https://www.upwork.com/freelancers/~015f5a68449a22dd73?mp_source=share" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border border-white/15 hover:border-mustard-400 text-xs font-semibold transition-all flex items-center gap-2.5">
-                                <svg class="w-4 h-4 text-mustard-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.768l1.213-5.711c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/>
-                                </svg>
-                                <span class="text-white">Upwork</span>
-                            </a>
-
-                            <!-- Facebook -->
-                            <a href="https://www.facebook.com/fahariaakhter11/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-grayblack-800 hover:bg-grayblack-700 text-white border border-white/15 hover:border-mustard-400 text-xs font-semibold transition-all flex items-center gap-2.5">
-                                <svg class="w-4 h-4 text-mustard-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
-                                </svg>
-                                <span class="text-white">Facebook</span>
-                            </a>
-                        </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Photo Editor & Retoucher Profile Portrait Card -->
-                <div class="lg:col-span-5">
-                    <div class="relative max-w-md mx-auto">
-                        <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-mustard-500/35 via-mustard-400/10 to-transparent blur-xl pointer-events-none"></div>
-                        <div class="relative rounded-3xl bg-grayblack-800 border border-mustard-500/35 p-4 shadow-2xl">
-                            <div class="relative aspect-square w-full rounded-2xl overflow-hidden bg-grayblack-950">
-                                <img
-                                    id="profile-hero-img"
-                                    src="https://drive.google.com/thumbnail?id=1Z-TL0thw3EYDbPBVfnuKvB207fofwoC3&sz=w1000"
-                                    alt="Faharia Akhter — Professional Photo Editor & Retoucher"
-                                    class="w-full h-full object-cover object-top"
-                                    onerror="handleProfileImgError(this)"
-                                >
-                                <!-- Clean Monogram Fallback -->
-                                <div id="profile-monogram-fallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-grayblack-900 via-grayblack-800 to-grayblack-950 p-6 text-center">
-                                    <div class="w-20 h-20 rounded-full bg-mustard-500 text-grayblack-950 font-serif font-bold text-3xl flex items-center justify-center shadow-lg mb-3">
-                                        FA
-                                    </div>
-                                    <p class="font-serif text-xl font-bold text-white">Faharia Akhter</p>
-                                    <p class="text-xs font-semibold uppercase tracking-widest text-mustard-400 mt-1">Photo Editor &amp; Retoucher</p>
-                                </div>
+                <div class="relative z-10 pb-6 flex justify-center">
+                    <a href="#home-overview" class="text-[10px] uppercase tracking-[0.3em] text-white/50 hover:text-mustard-400 transition-colors flex flex-col items-center gap-2">
+                        <span>About &amp; Specialties</span>
+                        <span class="w-px h-6 bg-gradient-to-b from-mustard-400 to-transparent"></span>
+                    </a>
+                </div>
+            </section>
 
-                                <!-- Role Badge Overlay -->
-                                <div class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-grayblack-950/90 backdrop-blur-md border border-white/15 flex items-center justify-between gap-2">
-                                    <div>
-                                        <p class="text-[10px] font-bold uppercase tracking-widest text-mustard-400">Lead Photo Editor</p>
-                                        <p class="text-xs sm:text-sm font-semibold text-white">Faharia Akhter</p>
+            <!-- Home Overview: About Profile + Direct Navigation Cards to the 3 Specialty Pages -->
+            <section id="home-overview" class="bg-grayblack-900 py-20 sm:py-28 border-t surface-border">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center mb-24">
+                        <!-- Left Column: Bio & Social Links -->
+                        <div class="lg:col-span-7">
+                            <span class="text-xs font-bold uppercase tracking-[0.22em] text-mustard-400 block mb-3">
+                                About Faharia Akhter
+                            </span>
+                            <h2 class="font-garamond text-3xl sm:text-5xl font-normal text-white leading-[1.12] tracking-tight mb-6">
+                                Editorial Craftsmanship Meets <span class="italic text-mustard-400">AI-Powered Production</span>
+                            </h2>
+                            <p class="text-base sm:text-lg text-cream-100/80 leading-relaxed max-w-2xl mb-9 font-light">
+                                I help beauty, skincare, fashion, jewelry, and e-commerce brands stand out with scroll-stopping visuals that feel authentic—never artificial. Combining <strong class="text-white font-medium">11+ years of Adobe Photoshop retouching</strong> with AI video editing and brand photoshoots, I deliver ready-to-launch creative assets that build trust and convert.
+                            </p>
+
+                            <div>
+                                <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-cream-100/50 block mb-3.5">
+                                    Connect &amp; Daily Case Studies:
+                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <a href="https://www.linkedin.com/in/fahariaakhter/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-grayblack-800/80 hover:bg-grayblack-800 text-white/90 hover:text-white border border-white/10 hover:border-[#0A66C2]/60 text-xs font-medium transition-all flex items-center gap-2">
+                                        <svg class="w-3.5 h-3.5 text-[#0A66C2] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+                                        <span>LinkedIn</span>
+                                    </a>
+                                    <a href="https://substack.com/@fahariaakhter" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-grayblack-800/80 hover:bg-grayblack-800 text-white/90 hover:text-white border border-white/10 hover:border-[#FF6719]/60 text-xs font-medium transition-all flex items-center gap-2">
+                                        <svg class="w-3.5 h-3.5 text-[#FF6719] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+                                        <span>Substack</span>
+                                    </a>
+                                    <a href="https://medium.com/@fahariaakhter" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-grayblack-800/80 hover:bg-grayblack-800 text-white/90 hover:text-white border border-white/10 hover:border-white/50 text-xs font-medium transition-all flex items-center gap-2">
+                                        <svg class="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+                                        <span>Medium</span>
+                                    </a>
+                                    <a href="https://www.upwork.com/freelancers/~015f5a68449a22dd73?mp_source=share" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-grayblack-800/80 hover:bg-grayblack-800 text-white/90 hover:text-white border border-white/10 hover:border-[#14A800]/60 text-xs font-medium transition-all flex items-center gap-2">
+                                        <svg class="w-3.5 h-3.5 text-[#14A800] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.768l1.213-5.711c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg>
+                                        <span>Upwork</span>
+                                    </a>
+                                    <a href="https://www.facebook.com/fahariaakhter11/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-grayblack-800/80 hover:bg-grayblack-800 text-white/90 hover:text-white border border-white/10 hover:border-[#1877F2]/60 text-xs font-medium transition-all flex items-center gap-2">
+                                        <svg class="w-3.5 h-3.5 text-[#1877F2] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                                        <span>Facebook</span>
+                                    </a>
+                                    <a href="https://www.youtube.com/@fahariabytes" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-grayblack-800/80 hover:bg-grayblack-800 text-white/90 hover:text-white border border-white/10 hover:border-[#FF0000]/60 text-xs font-medium transition-all flex items-center gap-2">
+                                        <svg class="w-3.5 h-3.5 text-[#FF0000] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                        <span>YouTube</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Profile Portrait Card -->
+                        <div class="lg:col-span-5">
+                            <div class="relative max-w-sm mx-auto">
+                                <div class="relative rounded-3xl bg-grayblack-800/90 border border-white/10 p-3.5 shadow-2xl">
+                                    <div class="relative aspect-square w-full rounded-2xl overflow-hidden bg-grayblack-950">
+                                        <img
+                                            id="profile-hero-img"
+                                            src="https://drive.google.com/thumbnail?id=1g-YWpYuXCA-lZjQ-45Y7RF8EEDAuUCl3&sz=w1000"
+                                            alt="Faharia Akhter — Professional Photo Editor & Retoucher"
+                                            class="w-full h-full object-cover object-top"
+                                            onerror="handleProfileImgError(this)"
+                                        >
+                                        <div id="profile-monogram-fallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-grayblack-900 via-grayblack-800 to-grayblack-950 p-6 text-center">
+                                            <div class="w-20 h-20 rounded-full bg-mustard-500 text-grayblack-950 font-garamond font-bold text-3xl flex items-center justify-center shadow-lg mb-3">
+                                                FA
+                                            </div>
+                                            <p class="font-garamond text-xl font-bold text-white">Faharia Akhter</p>
+                                            <p class="text-xs font-semibold uppercase tracking-widest text-mustard-400 mt-1">Photo Editor &amp; Retoucher</p>
+                                        </div>
+
+                                        <div class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-xl bg-grayblack-950/85 backdrop-blur-md border border-white/10 flex items-center justify-between gap-2">
+                                            <div>
+                                                <p class="text-[10px] font-bold uppercase tracking-widest text-mustard-400">Lead Photo Editor</p>
+                                                <p class="text-xs sm:text-sm font-semibold text-white">Faharia Akhter</p>
+                                            </div>
+                                            <span class="px-2.5 py-1 rounded-lg bg-mustard-500/15 border border-mustard-500/40 text-mustard-400 text-[10px] font-bold uppercase tracking-wider">
+                                                11+ Yrs Exp
+                                            </span>
+                                        </div>
                                     </div>
-                                    <span class="px-2.5 py-1 rounded-lg bg-mustard-500 text-grayblack-950 text-[10px] font-bold uppercase tracking-wider">
-                                        11+ Yrs Exp
+
+                                    <div class="grid grid-cols-3 gap-2 mt-3.5 text-center">
+                                        <div class="p-2.5 rounded-xl bg-grayblack-900/80 border surface-border">
+                                            <span class="font-garamond text-lg sm:text-xl font-bold text-mustard-400 block">177+</span>
+                                            <span class="text-[10px] uppercase tracking-wider text-cream-100/60 font-medium">Projects</span>
+                                        </div>
+                                        <div class="p-2.5 rounded-xl bg-grayblack-900/80 border surface-border">
+                                            <span class="font-garamond text-lg sm:text-xl font-bold text-white block">100%</span>
+                                            <span class="text-[10px] uppercase tracking-wider text-cream-100/60 font-medium">Job Success</span>
+                                        </div>
+                                        <div class="p-2.5 rounded-xl bg-grayblack-900/80 border surface-border">
+                                            <span class="font-garamond text-lg sm:text-xl font-bold text-mustard-400 block">$100K+</span>
+                                            <span class="text-[10px] uppercase tracking-wider text-cream-100/60 font-medium">Earned</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dedicated Work Pages Directory (Clicking opens each separate page) -->
+                    <div class="pt-4">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-[0.2em] text-mustard-400 block mb-2">
+                                    Portfolio Departments
+                                </span>
+                                <h3 class="font-garamond text-2xl sm:text-4xl font-normal text-white">
+                                    Explore Each Specialty Page
+                                </h3>
+                            </div>
+                            <p class="text-xs sm:text-sm text-cream-100/60 font-light max-w-md">
+                                Select any department below to open its dedicated portfolio page, case notes, and Google Drive archive.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Card 1 -> Opens Photo Retouching Page -->
+                            <a href="#retouching" onclick="navigateTo('retouching', event)" class="p-7 sm:p-8 rounded-3xl bg-grayblack-800/70 border border-mustard-500/35 card-hover flex flex-col justify-between group">
+                                <div>
+                                    <div class="flex items-center justify-between mb-6">
+                                        <span class="font-garamond text-2xl text-mustard-400">01</span>
+                                        <span class="px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 text-[10px] font-bold uppercase tracking-wider">
+                                            Primary Specialty
+                                        </span>
+                                    </div>
+                                    <h4 class="font-garamond text-2xl font-normal text-white group-hover:text-mustard-400 transition-colors mb-3">
+                                        High-End Photo Retouching
+                                    </h4>
+                                    <p class="text-sm text-cream-100/75 leading-relaxed font-light mb-6">
+                                        Natural skin texture preservation, beauty &amp; portrait retouching, fine hair masking, studio background replacement, and editorial color grading.
+                                    </p>
+                                </div>
+                                <div class="pt-4 border-t surface-border flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-mustard-400 group-hover:text-white flex items-center gap-2 transition-colors">
+                                        <span>Open Retouching Page</span>
+                                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                     </span>
+                                    <span class="text-xs text-white/50">6 Samples</span>
                                 </div>
-                            </div>
+                            </a>
 
-                            <!-- Quick Credentials Bar -->
-                            <div class="grid grid-cols-3 gap-2.5 mt-4 text-center">
-                                <div class="p-2.5 rounded-xl bg-grayblack-900 border surface-border">
-                                    <span class="font-serif text-base sm:text-lg font-bold text-mustard-400 block">177+</span>
-                                    <span class="text-[10px] uppercase tracking-wider text-cream-100/70 font-semibold">Projects</span>
+                            <!-- Card 2 -> Opens AI Video & UGC Page -->
+                            <a href="#ai-video" onclick="navigateTo('ai-video', event)" class="p-7 sm:p-8 rounded-3xl bg-grayblack-800/70 border surface-border card-hover flex flex-col justify-between group">
+                                <div>
+                                    <div class="flex items-center justify-between mb-6">
+                                        <span class="font-garamond text-2xl text-mustard-400">02</span>
+                                        <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cream-100/75 text-[10px] font-semibold uppercase tracking-wider">
+                                            Video &amp; UGC
+                                        </span>
+                                    </div>
+                                    <h4 class="font-garamond text-2xl font-normal text-white group-hover:text-mustard-400 transition-colors mb-3">
+                                        AI Video Editing &amp; Commercials
+                                    </h4>
+                                    <p class="text-sm text-cream-100/75 leading-relaxed font-light mb-6">
+                                        Hook-driven UGC ads, realistic AI-avatar brand spokespersons, and short-form commercial video spots engineered for Reels, TikTok, and Shorts.
+                                    </p>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-grayblack-900 border surface-border">
-                                    <span class="font-serif text-base sm:text-lg font-bold text-white block">100%</span>
-                                    <span class="text-[10px] uppercase tracking-wider text-cream-100/70 font-semibold">Job Success</span>
+                                <div class="pt-4 border-t surface-border flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-mustard-400 group-hover:text-white flex items-center gap-2 transition-colors">
+                                        <span>Open AI Video Page</span>
+                                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                    </span>
+                                    <span class="text-xs text-white/50">9 Videos</span>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-grayblack-900 border surface-border">
-                                    <span class="font-serif text-base sm:text-lg font-bold text-mustard-400 block">$100K+</span>
-                                    <span class="text-[10px] uppercase tracking-wider text-cream-100/70 font-semibold">Earned</span>
+                            </a>
+
+                            <!-- Card 3 -> Opens AI Photoshoot Page -->
+                            <a href="#ai-photoshoot" onclick="navigateTo('ai-photoshoot', event)" class="p-7 sm:p-8 rounded-3xl bg-grayblack-800/70 border surface-border card-hover flex flex-col justify-between group">
+                                <div>
+                                    <div class="flex items-center justify-between mb-6">
+                                        <span class="font-garamond text-2xl text-mustard-400">03</span>
+                                        <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cream-100/75 text-[10px] font-semibold uppercase tracking-wider">
+                                            Brand Stills
+                                        </span>
+                                    </div>
+                                    <h4 class="font-garamond text-2xl font-normal text-white group-hover:text-mustard-400 transition-colors mb-3">
+                                        AI Photoshoot for Brands
+                                    </h4>
+                                    <p class="text-sm text-cream-100/75 leading-relaxed font-light mb-6">
+                                        Studio-grade AI product, skincare, and fashion campaign photography finished with Photoshop color precision—delivering luxury aesthetics.
+                                    </p>
                                 </div>
-                            </div>
+                                <div class="pt-4 border-t surface-border flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-mustard-400 group-hover:text-white flex items-center gap-2 transition-colors">
+                                        <span>Open Photoshoot Page</span>
+                                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                    </span>
+                                    <span class="text-xs text-white/50">Brand Showcase</span>
+                                </div>
+                            </a>
                         </div>
                     </div>
                 </div>
-            </div>
+            </section>
+        </div>
 
-            <!-- Core Services Section (3 Pillars with Visual Previews) -->
-            <div id="services" class="grid grid-cols-1 lg:grid-cols-3 gap-7">
-                <!-- Pillar 1: High-End Photo Retouching -->
-                <div class="rounded-3xl bg-grayblack-800 border surface-border card-hover flex flex-col justify-between overflow-hidden group">
+        <!-- =========================================================
+             PAGE 2: PHOTO RETOUCHING PAGE (#retouching)
+        ========================================================== -->
+        <div id="page-retouching" class="page-view pt-28 sm:pt-32 lg:pt-28 pb-20 bg-grayblack-950 min-h-screen">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 mb-12 border-b surface-border">
                     <div>
-                        <div class="relative h-52 w-full bg-grayblack-950 overflow-hidden cursor-pointer" onclick="openCaseModal(1)">
-                            <img src="https://drive.google.com/thumbnail?id=193HXsWJlWGxADYgNjEU49O52bk_e49lT&sz=w1000" alt="High-End Photo Retouching Sample Preview" class="w-full h-full object-cover object-top media-zoom" onerror="handleMediaFallback(this, 'High-End Photo Retouching')">
-                            <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/85 via-transparent to-transparent"></div>
-                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-mustard-500 text-grayblack-950 text-[10px] font-bold uppercase tracking-wider">
-                                Photo Retouching
-                            </span>
-                            <span class="absolute bottom-3 left-4 text-xs font-medium text-white">
-                                Natural Skin Texture &amp; Editorial Finish
-                            </span>
+                        <div class="flex items-center gap-2 text-xs text-cream-100/50 mb-4">
+                            <a href="#home" onclick="navigateTo('home', event)" class="hover:text-mustard-400 transition-colors">Home</a>
+                            <span>/</span>
+                            <span class="text-mustard-400 font-semibold">01. Photo Retouching</span>
                         </div>
-
-                        <div class="p-7 sm:p-8">
-                            <span class="text-[11px] font-bold uppercase tracking-widest text-mustard-400">Adobe Photoshop Exclusive</span>
-                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-1 mb-5">
-                                High-End Photo Retouching
-                            </h3>
-                            <ul class="space-y-3.5 text-sm text-cream-100/80">
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
-                                    <div>
-                                        <strong class="text-white font-semibold">Newborn &amp; Portrait Retouching:</strong> Visible pores, natural skin texture preservation, and balanced lighting—zero plastic airbrushing.
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
-                                    <div>
-                                        <strong class="text-white font-semibold">Fashion, Beauty &amp; Commercial:</strong> Editorial color grading, stray hair cleanup, fabric smoothing, and studio polish.
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
-                                    <div>
-                                        <strong class="text-white font-semibold">E-Commerce &amp; Product Cleanup:</strong> Background isolation, crease/blemish removal, and color-accurate product shots.
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/35 text-mustard-400 text-[11px] font-bold uppercase tracking-widest mb-3">
+                            Specialty 01 • 11+ Years Adobe Photoshop
+                        </span>
+                        <h1 class="font-garamond text-3xl sm:text-5xl lg:text-6xl font-normal text-white leading-tight">
+                            High-End Photo Retouching
+                        </h1>
+                        <p class="text-sm sm:text-base text-cream-100/75 max-w-2xl mt-3 font-light leading-relaxed">
+                            Editorial skin texture preservation, frequency separation, fine-hair masking, studio background replacement, and print-ready color correction for beauty, fashion, and commercial brands.
+                        </p>
                     </div>
-                    <div class="px-7 sm:px-8 pb-7 pt-4 border-t surface-border flex items-center justify-between gap-2">
-                        <button onclick="filterAndScroll('Photo Retouching')" class="text-xs font-bold uppercase tracking-wider text-mustard-400 hover:text-white flex items-center gap-2 transition-colors">
-                            <span>View Retouching Works</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold uppercase tracking-wider text-white/80 hover:text-mustard-400 flex items-center gap-1.5 transition-colors">
-                            <i class="fa-brands fa-google-drive text-mustard-400"></i>
-                            <span>Drive Folder</span>
+
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-xs flex items-center gap-2 transition-all">
+                            <i class="fa-brands fa-google-drive"></i>
+                            <span>Full Retouching Drive Folder</span>
+                        </a>
+                        <a href="#contact" onclick="navigateTo('contact', event)" class="px-5 py-3 rounded-full bg-grayblack-800 hover:bg-grayblack-700 text-white border surface-border font-semibold text-xs flex items-center gap-2 transition-all">
+                            <span>Request Retouching Quote</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Pillar 2: AI Visuals & UGC Content Creation -->
-                <div class="rounded-3xl bg-grayblack-800 border surface-border card-hover flex flex-col justify-between overflow-hidden group">
-                    <div>
-                        <div class="relative h-52 w-full bg-grayblack-950 overflow-hidden cursor-pointer" onclick="openCaseModal(5)">
-                            <img src="https://drive.google.com/thumbnail?id=1_bwJjR1vuNFifse_Mzb64tfoo9TxyBWF&sz=w1000" alt="AI Visuals & UGC Content Creation Preview" class="w-full h-full object-cover object-center media-zoom" onerror="handleMediaFallback(this, 'AI Visuals & UGC Content')">
-                            <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/85 via-transparent to-transparent"></div>
-                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-mustard-400 text-grayblack-950 text-[10px] font-bold uppercase tracking-wider">
-                                AI &amp; UGC Content
-                            </span>
-                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <span class="w-11 h-11 rounded-full bg-mustard-500 text-grayblack-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                                    <i class="fa-solid fa-play text-xs ml-0.5"></i>
-                                </span>
-                            </div>
-                            <span class="absolute bottom-3 left-4 text-xs font-medium text-white">
-                                Direct-Response UGC &amp; AI Spokespersons
-                            </span>
-                        </div>
+                <!-- Retouching Grid -->
+                <div id="grid-retouching" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
 
-                        <div class="p-7 sm:p-8">
-                            <span class="text-[11px] font-bold uppercase tracking-widest text-mustard-400">Conversion-First Storytelling</span>
-                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-1 mb-5">
-                                AI Visuals &amp; UGC Content
-                            </h3>
-                            <ul class="space-y-3.5 text-sm text-cream-100/80">
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
-                                    <div>
-                                        <strong class="text-white font-semibold">Direct-Response UGC Videos:</strong> Hook-driven Reels, TikToks &amp; Shorts featuring product demos and relatable storytelling.
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
-                                    <div>
-                                        <strong class="text-white font-semibold">Custom AI-Avatar Presenters:</strong> Realistic brand spokespersons and voiceovers without physical shipping delays.
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
-                                    <div>
-                                        <strong class="text-white font-semibold">AI Product Photography:</strong> Studio-grade campaign mockups and structured ad storyboards ready for testing.
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="px-7 sm:px-8 pb-7 pt-4 border-t surface-border flex items-center justify-between gap-2">
-                        <button onclick="filterAndScroll('AI & UGC Content')" class="text-xs font-bold uppercase tracking-wider text-mustard-400 hover:text-white flex items-center gap-2 transition-colors">
-                            <span>Explore AI &amp; UGC Videos</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Pillar 3: Short Video & Commercial Creation -->
-                <div class="rounded-3xl bg-grayblack-800 border surface-border card-hover flex flex-col justify-between overflow-hidden group">
-                    <div>
-                        <div class="relative h-52 w-full bg-grayblack-950 overflow-hidden cursor-pointer" onclick="openCaseModal(10)">
-                            <img src="https://drive.google.com/thumbnail?id=10IWRVtnTtN2TXtbj8gK-aEr4IjYyvKru&sz=w1000" alt="Short Video & Commercial Creation Preview" class="w-full h-full object-cover object-center media-zoom" onerror="handleMediaFallback(this, 'Short Video & Commercials')">
-                            <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/85 via-transparent to-transparent"></div>
-                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-grayblack-900 text-mustard-400 border border-mustard-500/40 text-[10px] font-bold uppercase tracking-wider">
-                                Commercial Ads
-                            </span>
-                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <span class="w-11 h-11 rounded-full bg-mustard-500 text-grayblack-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                                    <i class="fa-solid fa-play text-xs ml-0.5"></i>
-                                </span>
-                            </div>
-                            <span class="absolute bottom-3 left-4 text-xs font-medium text-white">
-                                High-Impact Brand Ad Spots
-                            </span>
-                        </div>
-
-                        <div class="p-7 sm:p-8">
-                            <span class="text-[11px] font-bold uppercase tracking-widest text-mustard-400">Scroll-Stopping Ad Spots</span>
-                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-1 mb-5">
-                                Short Video &amp; Commercials
-                            </h3>
-                            <ul class="space-y-3.5 text-sm text-cream-100/80">
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
-                                    <div>
-                                        <strong class="text-white font-semibold">Short-Form Brand Commercials:</strong> Story-driven video ads built to capture attention in the first 3 seconds.
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
-                                    <div>
-                                        <strong class="text-white font-semibold">Product Launch Reels:</strong> Sleek visual transitions, color-accurate packshots, and engaging pacing.
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="fa-solid fa-circle-check text-mustard-400 mt-1 text-xs"></i>
-                                    <div>
-                                        <strong class="text-white font-semibold">Storyboard-to-Screen Ads:</strong> Cohesive creative direction from initial visual concept to final export.
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="px-7 sm:px-8 pb-7 pt-4 border-t surface-border flex items-center justify-between gap-2">
-                        <button onclick="filterAndScroll('Short Video & Commercials')" class="text-xs font-bold uppercase tracking-wider text-mustard-400 hover:text-white flex items-center gap-2 transition-colors">
-                            <span>Watch Commercial Spots</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Showcase Section -->
-    <section id="portfolio" class="py-20 sm:py-24 bg-grayblack-900 border-b surface-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-mustard-400 block mb-2">
-                        Selected Works &amp; Case Studies
-                    </span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white">
-                        Retouching, AI UGC &amp; Ad Showcase
-                    </h2>
-                </div>
-
-                <!-- Category Filter Buttons -->
-                <div id="filter-container" class="flex flex-wrap gap-2">
-                    <button data-filter="All Work" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mustard-500 text-grayblack-950 transition-all">
-                        All Work (13)
-                    </button>
-                    <button data-filter="Photo Retouching" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-grayblack-800 text-white hover:bg-grayblack-700 border surface-border transition-all">
-                        Photo Retouching (4)
-                    </button>
-                    <button data-filter="AI & UGC Content" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-grayblack-800 text-white hover:bg-grayblack-700 border surface-border transition-all">
-                        AI &amp; UGC Content (5)
-                    </button>
-                    <button data-filter="Short Video & Commercials" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-grayblack-800 text-white hover:bg-grayblack-700 border surface-border transition-all">
-                        Short Video &amp; Commercials (4)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Dynamic Portfolio Grid -->
-            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
-
-            <!-- Google Drive Video & Retouching Vaults Banner -->
-            <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="p-7 sm:p-8 rounded-3xl bg-grayblack-800 border border-mustard-500/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-mustard-400 block mb-1">Before / After Archive</span>
-                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white">Full Photo Retouching Samples</h3>
-                        <p class="text-xs sm:text-sm text-cream-100/75 mt-1">View high-resolution Before &amp; After skin, beauty, portrait, and color correction samples on Google Drive.</p>
-                    </div>
-                    <a href="https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-xs sm:text-sm shrink-0 flex items-center gap-2 transition-all">
-                        <i class="fa-brands fa-google-drive"></i>
-                        <span>Retouching Folder</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                <!-- Bottom Next-Page Navigation -->
+                <div class="mt-16 pt-8 border-t surface-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <a href="#home" onclick="navigateTo('home', event)" class="text-xs font-semibold uppercase tracking-wider text-cream-100/65 hover:text-white flex items-center gap-2 transition-colors">
+                        <i class="fa-solid fa-arrow-left text-mustard-400"></i>
+                        <span>Back to Home</span>
                     </a>
-                </div>
-
-                <div class="p-7 sm:p-8 rounded-3xl bg-grayblack-800 border border-mustard-500/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-mustard-400 block mb-1">Complete UGC &amp; Ad Library</span>
-                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white">Open Full UGC &amp; Commercial Vault</h3>
-                        <p class="text-xs sm:text-sm text-cream-100/75 mt-1">Browse all vertical reels, AI-avatar spokespersons, and product ad spots.</p>
-                    </div>
-                    <a href="https://drive.google.com/drive/folders/1htqc8zyQ9N-BYBkrx9wScVwB0wHGgudY?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-grayblack-900 hover:bg-grayblack-700 text-white border border-mustard-500/40 font-bold text-xs sm:text-sm shrink-0 flex items-center gap-2 transition-all">
-                        <i class="fa-brands fa-google-drive text-mustard-400"></i>
-                        <span>UGC Video Vault</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    <a href="#ai-video" onclick="navigateTo('ai-video', event)" class="px-6 py-3 rounded-full bg-grayblack-800 hover:bg-grayblack-700 border border-mustard-500/40 text-mustard-400 hover:text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all">
+                        <span>Next Page: 02. AI Video &amp; UGC</span>
+                        <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Why Work With Me Section -->
-    <section id="why-me" class="py-20 sm:py-24 bg-grayblack-950 border-b surface-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-14">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-mustard-400 block mb-2">
-                    Why Brands &amp; Studios Choose Me
-                </span>
-                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight">
-                    Craftsmanship That Builds Trust and Converts
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="p-7 rounded-3xl bg-grayblack-800 border surface-border">
-                    <div class="w-11 h-11 rounded-2xl bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 flex items-center justify-center mb-5">
-                        <i class="fa-solid fa-eye"></i>
+        <!-- =========================================================
+             PAGE 3: AI VIDEO EDITING & UGC PAGE (#ai-video)
+        ========================================================== -->
+        <div id="page-ai-video" class="page-view pt-28 sm:pt-32 lg:pt-28 pb-20 bg-grayblack-950 min-h-screen">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 mb-12 border-b surface-border">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-cream-100/50 mb-4">
+                            <a href="#home" onclick="navigateTo('home', event)" class="hover:text-mustard-400 transition-colors">Home</a>
+                            <span>/</span>
+                            <span class="text-mustard-400 font-semibold">02. AI Video &amp; UGC</span>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/35 text-mustard-400 text-[11px] font-bold uppercase tracking-widest mb-3">
+                            Specialty 02 • Conversion Video &amp; Social Ads
+                        </span>
+                        <h1 class="font-garamond text-3xl sm:text-5xl lg:text-6xl font-normal text-white leading-tight">
+                            AI Video Editing &amp; UGC Ads
+                        </h1>
+                        <p class="text-sm sm:text-base text-cream-100/75 max-w-2xl mt-3 font-light leading-relaxed">
+                            Scroll-stopping UGC product demonstrations, realistic AI-avatar brand spokespersons, and short-form commercial video ads engineered for TikTok, Instagram Reels, and YouTube Shorts.
+                        </p>
                     </div>
-                    <h3 class="font-serif text-xl font-semibold text-white mb-2.5">Editorial Eye in Every Frame</h3>
-                    <p class="text-sm text-cream-100/75 leading-relaxed">
-                        Over 11 years of Adobe Photoshop mastery ensures lighting, skin tones, and textures look believable across stills and video.
-                    </p>
-                </div>
 
-                <div class="p-7 rounded-3xl bg-grayblack-800 border surface-border">
-                    <div class="w-11 h-11 rounded-2xl bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 flex items-center justify-center mb-5">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <h3 class="font-serif text-xl font-semibold text-white mb-2.5">Agile, Zero-Bloat Production</h3>
-                    <p class="text-sm text-cream-100/75 leading-relaxed">
-                        Streamlined AI-assisted workflows enable rapid creative testing, multiple hook variations, and fast delivery without shipping delays.
-                    </p>
-                </div>
-
-                <div class="p-7 rounded-3xl bg-grayblack-800 border surface-border">
-                    <div class="w-11 h-11 rounded-2xl bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 flex items-center justify-center mb-5">
-                        <i class="fa-solid fa-award"></i>
-                    </div>
-                    <h3 class="font-serif text-xl font-semibold text-white mb-2.5">100% Proven Track Record</h3>
-                    <p class="text-sm text-cream-100/75 leading-relaxed">
-                        177+ completed global projects, $100K+ earned, and a 100% Job Success rating working with studios and enterprise brands.
-                    </p>
-                </div>
-
-                <div class="p-7 rounded-3xl bg-grayblack-800 border surface-border">
-                    <div class="w-11 h-11 rounded-2xl bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 flex items-center justify-center mb-5">
-                        <i class="fa-solid fa-handshake"></i>
-                    </div>
-                    <h3 class="font-serif text-xl font-semibold text-white mb-2.5">Value-First Collaboration</h3>
-                    <p class="text-sm text-cream-100/75 leading-relaxed">
-                        Clear communication, brand-aligned scripting, and complimentary sample previews so you can verify quality upfront.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact & Quick Project Brief Section -->
-    <section id="contact" class="py-20 sm:py-24 bg-grayblack-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-                <!-- Left Column -->
-                <div class="lg:col-span-5">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-mustard-400 block mb-2">
-                        Start a Collaboration
-                    </span>
-                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight mb-5">
-                        Let's Create Something Memorable
-                    </h2>
-                    <p class="text-sm sm:text-base text-cream-100/80 leading-relaxed mb-8">
-                        Need natural portrait or product retouching, custom AI-avatar UGC ads, or high-converting commercial reels? Send a quick brief or connect directly on Upwork or email.
-                    </p>
-
-                    <div class="space-y-3.5">
-                        <a href="mailto:fahariaabusiness@gmail.com" class="p-4 rounded-2xl bg-grayblack-800 hover:bg-grayblack-700 border surface-border flex items-center justify-between transition-all">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-10 h-10 rounded-xl bg-mustard-500/15 text-mustard-400 flex items-center justify-center">
-                                    <i class="fa-solid fa-envelope"></i>
-                                </div>
-                                <div>
-                                    <span class="text-[11px] uppercase tracking-wider text-cream-100/60 font-semibold block">Direct Business Email</span>
-                                    <span class="text-sm font-semibold text-white">fahariaabusiness@gmail.com</span>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-mustard-400"></i>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://drive.google.com/drive/folders/1htqc8zyQ9N-BYBkrx9wScVwB0wHGgudY?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-xs flex items-center gap-2 transition-all">
+                            <i class="fa-brands fa-google-drive"></i>
+                            <span>Full UGC &amp; Video Vault</span>
                         </a>
-
-                        <a href="https://www.upwork.com/freelancers/~015f5a68449a22dd73?mp_source=share" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-grayblack-800 hover:bg-grayblack-700 border surface-border flex items-center justify-between transition-all">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-10 h-10 rounded-xl bg-mustard-500/15 text-mustard-400 flex items-center justify-center">
-                                    <i class="fa-solid fa-briefcase"></i>
-                                </div>
-                                <div>
-                                    <span class="text-[11px] uppercase tracking-wider text-cream-100/60 font-semibold block">Top-Rated Upwork Profile</span>
-                                    <span class="text-sm font-semibold text-white">Hire Directly on Upwork</span>
-                                </div>
-                            </div>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-mustard-400"></i>
+                        <a href="#contact" onclick="navigateTo('contact', event)" class="px-5 py-3 rounded-full bg-grayblack-800 hover:bg-grayblack-700 text-white border surface-border font-semibold text-xs flex items-center gap-2 transition-all">
+                            <span>Order Video Ad</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Right Column: Quick Brief Builder -->
-                <div class="lg:col-span-7">
-                    <form onsubmit="handleInquirySubmit(event)" class="p-7 sm:p-9 rounded-3xl bg-grayblack-800 border border-mustard-500/30 shadow-xl space-y-5">
-                        <div>
-                            <label class="text-xs font-bold uppercase tracking-wider text-mustard-400 block mb-3">
-                                1. Select Service Needed
-                            </label>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="service" value="High-End Photo Retouching" checked class="peer hidden">
-                                    <div class="p-3.5 rounded-xl bg-grayblack-900 border surface-border text-xs font-semibold text-white/80 peer-checked:bg-mustard-500 peer-checked:text-grayblack-950 peer-checked:font-bold peer-checked:border-mustard-500 transition-all text-center">
-                                        Photo Retouching
-                                    </div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="service" value="AI Visuals & UGC Content" class="peer hidden">
-                                    <div class="p-3.5 rounded-xl bg-grayblack-900 border surface-border text-xs font-semibold text-white/80 peer-checked:bg-mustard-500 peer-checked:text-grayblack-950 peer-checked:font-bold peer-checked:border-mustard-500 transition-all text-center">
-                                        AI &amp; UGC Content
-                                    </div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="service" value="Short Video & Commercials" class="peer hidden">
-                                    <div class="p-3.5 rounded-xl bg-grayblack-900 border surface-border text-xs font-semibold text-white/80 peer-checked:bg-mustard-500 peer-checked:text-grayblack-950 peer-checked:font-bold peer-checked:border-mustard-500 transition-all text-center">
-                                        Short Commercials
-                                    </div>
-                                </label>
-                            </div>
-                        </div>
+                <!-- AI Video Grid -->
+                <div id="grid-ai-video" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="client-name" class="text-xs font-semibold text-cream-100/80 block mb-1.5">Your Name</label>
-                                <input id="client-name" type="text" placeholder="e.g., Sarah Jenkins" class="w-full px-4 py-3 rounded-xl bg-grayblack-900 border surface-border text-sm text-white placeholder-white/35 focus:outline-none focus:border-mustard-400">
-                            </div>
-                            <div>
-                                <label for="brand-name" class="text-xs font-semibold text-cream-100/80 block mb-1.5">Brand / Studio Name</label>
-                                <input id="brand-name" type="text" placeholder="e.g., Lumina Skincare" class="w-full px-4 py-3 rounded-xl bg-grayblack-900 border surface-border text-sm text-white placeholder-white/35 focus:outline-none focus:border-mustard-400">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="project-notes" class="text-xs font-semibold text-cream-100/80 block mb-1.5">Project Details &amp; Goals</label>
-                            <textarea id="project-notes" rows="3" placeholder="Tell me about your images, product, timeline, or video ad goals..." class="w-full px-4 py-3 rounded-xl bg-grayblack-900 border surface-border text-sm text-white placeholder-white/35 focus:outline-none focus:border-mustard-400"></textarea>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                            <button type="submit" class="flex-1 px-6 py-4 rounded-xl bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
-                                <i class="fa-solid fa-paper-plane"></i>
-                                <span>Send Inquiry via Email</span>
-                            </button>
-                            <button type="button" onclick="copyFormattedBrief()" class="px-5 py-4 rounded-xl bg-grayblack-900 hover:bg-grayblack-700 text-white border surface-border font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
-                                <i class="fa-regular fa-copy text-mustard-400"></i>
-                                <span>Copy Brief</span>
-                            </button>
-                        </div>
-                    </form>
+                <!-- Bottom Next-Page Navigation -->
+                <div class="mt-16 pt-8 border-t surface-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <a href="#retouching" onclick="navigateTo('retouching', event)" class="text-xs font-semibold uppercase tracking-wider text-cream-100/65 hover:text-white flex items-center gap-2 transition-colors">
+                        <i class="fa-solid fa-arrow-left text-mustard-400"></i>
+                        <span>Previous: 01. Photo Retouching</span>
+                    </a>
+                    <a href="#ai-photoshoot" onclick="navigateTo('ai-photoshoot', event)" class="px-6 py-3 rounded-full bg-grayblack-800 hover:bg-grayblack-700 border border-mustard-500/40 text-mustard-400 hover:text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all">
+                        <span>Next Page: 03. AI Photoshoot</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Footer -->
+        <!-- =========================================================
+             PAGE 4: AI PHOTOSHOOT FOR BRANDS PAGE (#ai-photoshoot)
+        ========================================================== -->
+        <div id="page-ai-photoshoot" class="page-view pt-28 sm:pt-32 lg:pt-28 pb-20 bg-grayblack-950 min-h-screen">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 mb-12 border-b surface-border">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-cream-100/50 mb-4">
+                            <a href="#home" onclick="navigateTo('home', event)" class="hover:text-mustard-400 transition-colors">Home</a>
+                            <span>/</span>
+                            <span class="text-mustard-400 font-semibold">03. AI Photoshoot for Brands</span>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/35 text-mustard-400 text-[11px] font-bold uppercase tracking-widest mb-3">
+                            Specialty 03 • Studio-Grade AI Campaign Photography
+                        </span>
+                        <h1 class="font-garamond text-3xl sm:text-5xl lg:text-6xl font-normal text-white leading-tight">
+                            AI Photoshoot for Brands
+                        </h1>
+                        <p class="text-sm sm:text-base text-cream-100/75 max-w-2xl mt-3 font-light leading-relaxed">
+                            Bespoke AI product, skincare, fashion, and lifestyle campaign shoots finished with manual Adobe Photoshop color grading and label accuracy—delivering editorial luxury without physical studio overhead.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://drive.google.com/drive/folders/112kLgWMjG3r6Umh0DJmqHsXnu2INsFJN?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-xs flex items-center gap-2 transition-all">
+                            <i class="fa-brands fa-google-drive"></i>
+                            <span>Open Brand AI Photoshoot Drive</span>
+                        </a>
+                        <a href="#contact" onclick="navigateTo('contact', event)" class="px-5 py-3 rounded-full bg-grayblack-800 hover:bg-grayblack-700 text-white border surface-border font-semibold text-xs flex items-center gap-2 transition-all">
+                            <span>Book AI Brand Shoot</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- AI Photoshoot Grid -->
+                <div id="grid-ai-photoshoot" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+
+                <!-- Bottom Next-Page Navigation -->
+                <div class="mt-16 pt-8 border-t surface-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <a href="#ai-video" onclick="navigateTo('ai-video', event)" class="text-xs font-semibold uppercase tracking-wider text-cream-100/65 hover:text-white flex items-center gap-2 transition-colors">
+                        <i class="fa-solid fa-arrow-left text-mustard-400"></i>
+                        <span>Previous: 02. AI Video &amp; UGC</span>
+                    </a>
+                    <a href="#reviews" onclick="navigateTo('reviews', event)" class="px-6 py-3 rounded-full bg-grayblack-800 hover:bg-grayblack-700 border border-mustard-500/40 text-mustard-400 hover:text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all">
+                        <span>Next Page: Client Reviews</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             PAGE 5: CLIENT REVIEWS PAGE (#reviews)
+        ========================================================== -->
+        <div id="page-reviews" class="page-view pt-28 sm:pt-32 lg:pt-28 pb-20 bg-grayblack-950 min-h-screen">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 mb-12 border-b surface-border">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-cream-100/50 mb-4">
+                            <a href="#home" onclick="navigateTo('home', event)" class="hover:text-mustard-400 transition-colors">Home</a>
+                            <span>/</span>
+                            <span class="text-mustard-400 font-semibold">Client Reviews</span>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/35 text-mustard-400 text-[11px] font-bold uppercase tracking-widest mb-3">
+                            100% Job Success • 177+ Completed Projects
+                        </span>
+                        <h1 class="font-garamond text-3xl sm:text-5xl lg:text-6xl font-normal text-white leading-tight">
+                            Client Reviews &amp; Testimonials
+                        </h1>
+                        <p class="text-sm sm:text-base text-cream-100/75 max-w-2xl mt-3 font-light leading-relaxed">
+                            Trusted by skincare founders, jewelry houses, fashion brands, and e-commerce studios worldwide for natural retouching, conversion-focused UGC ads, and studio-grade AI photoshoots.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://www.upwork.com/freelancers/~015f5a68449a22dd73?mp_source=share" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-grayblack-800 hover:bg-grayblack-700 text-white border surface-border font-semibold text-xs flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-star text-mustard-400"></i>
+                            <span>Verified Upwork Profile</span>
+                        </a>
+                        <a href="#contact" onclick="navigateTo('contact', event)" class="px-5 py-3 rounded-full bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-xs flex items-center gap-2 transition-all">
+                            <span>Work With Faharia</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Summary Rating Bar -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+                    <div class="p-5 rounded-2xl bg-grayblack-800/70 border surface-border">
+                        <div class="flex items-center gap-1 text-mustard-400 text-xs mb-1.5">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="font-garamond text-2xl sm:text-3xl text-white">5.0 / 5.0</p>
+                        <p class="text-[11px] uppercase tracking-wider text-cream-100/60 mt-0.5">Average Client Rating</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-grayblack-800/70 border surface-border">
+                        <p class="font-garamond text-2xl sm:text-3xl text-mustard-400">100%</p>
+                        <p class="text-[11px] uppercase tracking-wider text-cream-100/60 mt-1">Job Success Score</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-grayblack-800/70 border surface-border">
+                        <p class="font-garamond text-2xl sm:text-3xl text-white">177+</p>
+                        <p class="text-[11px] uppercase tracking-wider text-cream-100/60 mt-1">Delivered Campaigns</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-grayblack-800/70 border surface-border">
+                        <p class="font-garamond text-2xl sm:text-3xl text-mustard-400">85%+</p>
+                        <p class="text-[11px] uppercase tracking-wider text-cream-100/60 mt-1">Repeat Brand Clients</p>
+                    </div>
+                </div>
+
+                <!-- Client Reviews Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                    <!-- Review 1 -->
+                    <article class="p-7 sm:p-8 rounded-3xl bg-grayblack-800/75 border surface-border card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-1 text-mustard-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 text-[10px] font-bold uppercase tracking-wider">
+                                    Photo Retouching
+                                </span>
+                            </div>
+                            <p class="text-sm sm:text-base text-cream-100/85 leading-relaxed font-light italic mb-6">
+                                “Faharia is our go-to retoucher for every beauty campaign. Unlike editors who over-smooth skin until it looks plastic, she preserves real pores and fine hair detail while making the lighting look like a million-dollar studio shoot.”
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t surface-border flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <svg class="w-11 h-11 rounded-full border border-mustard-500/50 shrink-0 shadow-md" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <rect width="80" height="80" fill="#2A241E"/>
+                                    <circle cx="40" cy="40" r="38" fill="url(#avatarBg1)"/>
+                                    <path d="M22 36C22 23 30 16 40 16C50 16 58 23 58 36V54H22V36Z" fill="#181311"/>
+                                    <path d="M18 76C18 62 27 54 40 54C53 54 62 62 62 76H18Z" fill="#7A2430"/>
+                                    <rect x="35" y="46" width="10" height="10" rx="4" fill="#D8A280"/>
+                                    <ellipse cx="40" cy="36" rx="11" ry="13.5" fill="#E6B392"/>
+                                    <path d="M29 33C31 24 41 21 51 31C50 23 44 19 38 20C31 21 28 27 29 33Z" fill="#181311"/>
+                                    <circle cx="35.5" cy="36" r="1.5" fill="#261C18"/>
+                                    <circle cx="44.5" cy="36" r="1.5" fill="#261C18"/>
+                                    <path d="M36.5 42.5C38.5 44 41.5 44 43.5 42.5" stroke="#9C5A4C" stroke-width="1.8" stroke-linecap="round"/>
+                                    <defs><linearGradient id="avatarBg1" x1="0" y1="0" x2="80" y2="80"><stop stop-color="#4A3B28"/><stop offset="1" stop-color="#1C1E21"/></linearGradient></defs>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Priya S.</p>
+                                    <p class="text-[11px] text-cream-100/60">Beauty &amp; Fashion Creative Director (USA)</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-wider text-mustard-400/80 font-semibold">Verified Client</span>
+                        </div>
+                    </article>
+
+                    <!-- Review 2 -->
+                    <article class="p-7 sm:p-8 rounded-3xl bg-grayblack-800/75 border surface-border card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-1 text-mustard-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-cream-100/85 text-[10px] font-bold uppercase tracking-wider">
+                                    AI Video &amp; UGC
+                                </span>
+                            </div>
+                            <p class="text-sm sm:text-base text-cream-100/85 leading-relaxed font-light italic mb-6">
+                                “We needed scroll-stopping UGC ads for our skincare launch without waiting weeks for physical creator shipping. Faharia delivered three high-converting AI UGC videos in 48 hours—our TikTok ROAS jumped by 2.4x in the first week.”
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t surface-border flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <svg class="w-11 h-11 rounded-full border border-mustard-500/50 shrink-0 shadow-md" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <rect width="80" height="80" fill="#232528"/>
+                                    <circle cx="40" cy="40" r="38" fill="url(#avatarBg2)"/>
+                                    <path d="M21 38C21 22 29 15 40 15C51 15 59 22 59 38C59 49 54 57 40 57C26 57 21 49 21 38Z" fill="#9E8273"/>
+                                    <path d="M18 76C18 62 27 54 40 54C53 54 62 62 62 76H18Z" fill="#1F2226"/>
+                                    <ellipse cx="40" cy="36" rx="10.5" ry="13" fill="#ECC0A3"/>
+                                    <circle cx="35.5" cy="36" r="1.5" fill="#2B211C"/>
+                                    <circle cx="44.5" cy="36" r="1.5" fill="#2B211C"/>
+                                    <path d="M36.5 42.5C38.5 44 41.5 44 43.5 42.5" stroke="#A66556" stroke-width="1.8" stroke-linecap="round"/>
+                                    <defs><linearGradient id="avatarBg2" x1="0" y1="0" x2="80" y2="80"><stop stop-color="#3E3A36"/><stop offset="1" stop-color="#191B1E"/></linearGradient></defs>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Yasmin A.</p>
+                                    <p class="text-[11px] text-cream-100/60">Bridal &amp; E-Commerce Brand Founder (UK)</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-wider text-mustard-400/80 font-semibold">Verified Client</span>
+                        </div>
+                    </article>
+
+                    <!-- Review 3 -->
+                    <article class="p-7 sm:p-8 rounded-3xl bg-grayblack-800/75 border surface-border card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-1 text-mustard-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 text-[10px] font-bold uppercase tracking-wider">
+                                    AI Photoshoot
+                                </span>
+                            </div>
+                            <p class="text-sm sm:text-base text-cream-100/85 leading-relaxed font-light italic mb-6">
+                                “Our fine jewelry collection needed editorial model shots on a tight budget. Faharia’s AI photoshoot workflow combined with her Photoshop precision kept every diamond facet and gold reflection 100% true to our real pieces.”
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t surface-border flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <svg class="w-11 h-11 rounded-full border border-mustard-500/50 shrink-0 shadow-md" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <rect width="80" height="80" fill="#23262A"/>
+                                    <circle cx="40" cy="40" r="38" fill="url(#avatarBg3)"/>
+                                    <path d="M23 30C21 23 26 16 33 17C37 14 44 14 48 17C55 16 59 23 57 30C55 25 25 25 23 30Z" fill="#181514"/>
+                                    <path d="M17 76C17 61 26 53 40 53C54 53 63 61 63 76H17Z" fill="#647482"/>
+                                    <rect x="35" y="46" width="10" height="10" rx="4" fill="#7D523B"/>
+                                    <ellipse cx="40" cy="36" rx="11" ry="13.5" fill="#8C5D43"/>
+                                    <circle cx="35.5" cy="36" r="4" stroke="#D49B1A" stroke-width="1.4"/>
+                                    <circle cx="44.5" cy="36" r="4" stroke="#D49B1A" stroke-width="1.4"/>
+                                    <line x1="39.5" y1="36" x2="40.5" y2="36" stroke="#D49B1A" stroke-width="1.4"/>
+                                    <path d="M36.5 43C38.5 44.3 41.5 44.3 43.5 43" stroke="#4D2E20" stroke-width="1.8" stroke-linecap="round"/>
+                                    <defs><linearGradient id="avatarBg3" x1="0" y1="0" x2="80" y2="80"><stop stop-color="#363C42"/><stop offset="1" stop-color="#17191C"/></linearGradient></defs>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Derrick T.</p>
+                                    <p class="text-[11px] text-cream-100/60">Commercial Studio Photographer (Canada)</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-wider text-mustard-400/80 font-semibold">Verified Client</span>
+                        </div>
+                    </article>
+
+                    <!-- Review 4 -->
+                    <article class="p-7 sm:p-8 rounded-3xl bg-grayblack-800/75 border surface-border card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-1 text-mustard-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 text-[10px] font-bold uppercase tracking-wider">
+                                    Headshot &amp; Color Grading
+                                </span>
+                            </div>
+                            <p class="text-sm sm:text-base text-cream-100/85 leading-relaxed font-light italic mb-6">
+                                “We sent 45 executive headshots taken under inconsistent office lighting. Faharia replaced the backgrounds, cleaned stray hairs, and unified the skin tones across the entire leadership team ahead of schedule.”
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t surface-border flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <svg class="w-11 h-11 rounded-full border border-mustard-500/50 shrink-0 shadow-md" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <rect width="80" height="80" fill="#28231D"/>
+                                    <circle cx="40" cy="40" r="38" fill="url(#avatarBg4)"/>
+                                    <path d="M17 76C17 61 26 53 40 53C54 53 63 61 63 76H17Z" fill="#B59B7E"/>
+                                    <rect x="35" y="46" width="10" height="10" rx="4" fill="#CFA07E"/>
+                                    <ellipse cx="40" cy="36" rx="11" ry="13.5" fill="#DDA985"/>
+                                    <path d="M28 32C28 20 35 16 43 17C50 18 53 23 52 32C49 25 33 24 28 32Z" fill="#231B16"/>
+                                    <circle cx="35.5" cy="36" r="1.5" fill="#261C18"/>
+                                    <circle cx="44.5" cy="36" r="1.5" fill="#261C18"/>
+                                    <path d="M36.5 42.8C38.5 44 41.5 44 43.5 42.8" stroke="#8C5342" stroke-width="1.8" stroke-linecap="round"/>
+                                    <defs><linearGradient id="avatarBg4" x1="0" y1="0" x2="80" y2="80"><stop stop-color="#4A3E31"/><stop offset="1" stop-color="#191B1E"/></linearGradient></defs>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Mateo G.</p>
+                                    <p class="text-[11px] text-cream-100/60">Jewelry &amp; Luxury Campaign Producer (UAE)</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-wider text-mustard-400/80 font-semibold">Verified Client</span>
+                        </div>
+                    </article>
+
+                    <!-- Review 5 -->
+                    <article class="p-7 sm:p-8 rounded-3xl bg-grayblack-800/75 border surface-border card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-1 text-mustard-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-cream-100/85 text-[10px] font-bold uppercase tracking-wider">
+                                    Commercial Video Spot
+                                </span>
+                            </div>
+                            <p class="text-sm sm:text-base text-cream-100/85 leading-relaxed font-light italic mb-6">
+                                “Rarely do you find someone who understands both classic commercial photography and modern AI video pacing. Her product commercial spot elevated our entire online storefront.”
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t surface-border flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <svg class="w-11 h-11 rounded-full border border-mustard-500/50 shrink-0 shadow-md" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <rect width="80" height="80" fill="#232528"/>
+                                    <circle cx="40" cy="40" r="38" fill="url(#avatarBg5)"/>
+                                    <path d="M21 37C21 22 30 16 40 16C50 16 59 22 59 37V56H21V37Z" fill="#7C5C3E"/>
+                                    <path d="M18 76C18 62 27 54 40 54C53 54 62 62 62 76H18Z" fill="#6E747B"/>
+                                    <rect x="35" y="46" width="10" height="10" rx="4" fill="#E3B89A"/>
+                                    <ellipse cx="40" cy="36" rx="10.8" ry="13.2" fill="#F0C7AA"/>
+                                    <path d="M29 33C31 23 41 21 51 32C50 23 44 19 38 20C31 21 28 27 29 33Z" fill="#7C5C3E"/>
+                                    <circle cx="35.5" cy="36" r="1.5" fill="#2B3A42"/>
+                                    <circle cx="44.5" cy="36" r="1.5" fill="#2B3A42"/>
+                                    <path d="M36.5 42.5C38.5 44 41.5 44 43.5 42.5" stroke="#B36D60" stroke-width="1.8" stroke-linecap="round"/>
+                                    <defs><linearGradient id="avatarBg5" x1="0" y1="0" x2="80" y2="80"><stop stop-color="#3C3B38"/><stop offset="1" stop-color="#181A1D"/></linearGradient></defs>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Aura C.</p>
+                                    <p class="text-[11px] text-cream-100/60">Skincare &amp; Cosmetics Specialist (France)</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-wider text-mustard-400/80 font-semibold">Verified Client</span>
+                        </div>
+                    </article>
+
+                    <!-- Review 6 -->
+                    <article class="p-7 sm:p-8 rounded-3xl bg-grayblack-800/75 border surface-border card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div class="flex items-center gap-1 text-mustard-400 text-xs">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 text-[10px] font-bold uppercase tracking-wider">
+                                    E-Commerce Retouching
+                                </span>
+                            </div>
+                            <p class="text-sm sm:text-base text-cream-100/85 leading-relaxed font-light italic mb-6">
+                                “Fast communication, zero revisions needed, and impeccable attention to color accuracy. Working with Faharia feels like having an in-house senior art director on call.”
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t surface-border flex items-center justify-between">
+                            <div class="flex items-center gap-3.5">
+                                <svg class="w-11 h-11 rounded-full border border-mustard-500/50 shrink-0 shadow-md" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <rect width="80" height="80" fill="#232624"/>
+                                    <circle cx="40" cy="40" r="38" fill="url(#avatarBg6)"/>
+                                    <path d="M21 37C21 22 30 16 40 16C50 16 59 22 59 37V56H21V37Z" fill="#5C4432"/>
+                                    <path d="M18 76C18 62 27 54 40 54C53 54 62 62 62 76H18Z" fill="#E6E4DF"/>
+                                    <rect x="35" y="46" width="10" height="10" rx="4" fill="#DEB293"/>
+                                    <ellipse cx="40" cy="36" rx="10.8" ry="13.2" fill="#ECC1A3"/>
+                                    <path d="M29 33C31 23 41 21 51 32C50 23 44 19 38 20C31 21 28 27 29 33Z" fill="#5C4432"/>
+                                    <circle cx="35.5" cy="36" r="1.5" fill="#2E3832"/>
+                                    <circle cx="44.5" cy="36" r="1.5" fill="#2E3832"/>
+                                    <path d="M36.5 42.5C38.5 44 41.5 44 43.5 42.5" stroke="#AD695C" stroke-width="1.8" stroke-linecap="round"/>
+                                    <defs><linearGradient id="avatarBg6" x1="0" y1="0" x2="80" y2="80"><stop stop-color="#373D38"/><stop offset="1" stop-color="#171A18"/></linearGradient></defs>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Sophie K.</p>
+                                    <p class="text-[11px] text-cream-100/60">Lifestyle Brand &amp; Content Director (Australia)</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-wider text-mustard-400/80 font-semibold">Verified Client</span>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Bottom Next-Page Navigation -->
+                <div class="mt-16 pt-8 border-t surface-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <a href="#ai-photoshoot" onclick="navigateTo('ai-photoshoot', event)" class="text-xs font-semibold uppercase tracking-wider text-cream-100/65 hover:text-white flex items-center gap-2 transition-colors">
+                        <i class="fa-solid fa-arrow-left text-mustard-400"></i>
+                        <span>Previous: 03. AI Photoshoot</span>
+                    </a>
+                    <a href="#contact" onclick="navigateTo('contact', event)" class="px-6 py-3 rounded-full bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all">
+                        <span>Start Your Project Today</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             PAGE 6: CONTACT & COLLABORATION PAGE (#contact)
+        ========================================================== -->
+        <div id="page-contact" class="page-view pt-28 sm:pt-32 lg:pt-28 pb-20 bg-grayblack-950 min-h-screen">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-2 text-xs text-cream-100/50 mb-6">
+                    <a href="#home" onclick="navigateTo('home', event)" class="hover:text-mustard-400 transition-colors">Home</a>
+                    <span>/</span>
+                    <span class="text-mustard-400 font-semibold">Contact &amp; Hire</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-5">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-mustard-400 block mb-2">
+                            Start a Collaboration
+                        </span>
+                        <h1 class="font-garamond text-3xl sm:text-5xl font-normal text-white leading-tight mb-5">
+                            Let's Create Something Memorable
+                        </h1>
+                        <p class="text-sm sm:text-base text-cream-100/75 leading-relaxed mb-8 font-light">
+                            Need natural portrait or product retouching, AI video editing &amp; UGC ads, or brand AI photoshoots? Send a quick brief or connect directly.
+                        </p>
+
+                        <div class="space-y-3">
+                            <a href="mailto:fhatbusiness@gmail.com" class="p-4 rounded-2xl bg-grayblack-800/70 hover:bg-grayblack-800 border surface-border flex items-center justify-between transition-all">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-mustard-500/15 text-mustard-400 flex items-center justify-center">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-wider text-cream-100/60 font-semibold block">Direct Business Inquiry</span>
+                                        <span class="text-sm font-semibold text-white">Email</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-mustard-400"></i>
+                            </a>
+
+                            <a href="https://wa.me/8801985183981" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-grayblack-800/70 hover:bg-grayblack-800 border surface-border flex items-center justify-between transition-all">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-mustard-500/15 text-mustard-400 flex items-center justify-center">
+                                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-wider text-cream-100/60 font-semibold block">Instant Chat &amp; Quick Brief</span>
+                                        <span class="text-sm font-semibold text-white">WhatsApp</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-mustard-400"></i>
+                            </a>
+
+                            <a href="https://www.upwork.com/freelancers/~015f5a68449a22dd73?mp_source=share" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-grayblack-800/70 hover:bg-grayblack-800 border surface-border flex items-center justify-between transition-all">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-mustard-500/15 text-mustard-400 flex items-center justify-center">
+                                        <i class="fa-solid fa-briefcase"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-wider text-cream-100/60 font-semibold block">Top-Rated Upwork Profile</span>
+                                        <span class="text-sm font-semibold text-white">Hire Directly on Upwork</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-mustard-400"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Quick Brief Builder -->
+                    <div class="lg:col-span-7">
+                        <form onsubmit="handleInquirySubmit(event)" class="p-7 sm:p-9 rounded-3xl bg-grayblack-800/70 border border-white/10 shadow-xl space-y-5">
+                            <div>
+                                <label class="text-xs font-bold uppercase tracking-wider text-mustard-400 block mb-3">
+                                    1. Select Service Needed
+                                </label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="service" value="High-End Photo Retouching" checked class="peer hidden">
+                                        <div class="p-3.5 rounded-xl bg-grayblack-900 border surface-border text-xs font-semibold text-white/80 peer-checked:bg-mustard-500 peer-checked:text-grayblack-950 peer-checked:font-bold peer-checked:border-mustard-500 transition-all text-center">
+                                            Photo Retouching
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="service" value="AI Video Editing & UGC" class="peer hidden">
+                                        <div class="p-3.5 rounded-xl bg-grayblack-900 border surface-border text-xs font-semibold text-white/80 peer-checked:bg-mustard-500 peer-checked:text-grayblack-950 peer-checked:font-bold peer-checked:border-mustard-500 transition-all text-center">
+                                            AI Video &amp; UGC
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="service" value="AI Photoshoot for Brands" class="peer hidden">
+                                        <div class="p-3.5 rounded-xl bg-grayblack-900 border surface-border text-xs font-semibold text-white/80 peer-checked:bg-mustard-500 peer-checked:text-grayblack-950 peer-checked:font-bold peer-checked:border-mustard-500 transition-all text-center">
+                                            AI Photoshoot
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="client-name" class="text-xs font-semibold text-cream-100/80 block mb-1.5">Your Name</label>
+                                    <input id="client-name" type="text" placeholder="e.g., Sarah Jenkins" class="w-full px-4 py-3 rounded-xl bg-grayblack-900 border surface-border text-sm text-white placeholder-white/35 focus:outline-none focus:border-mustard-400">
+                                </div>
+                                <div>
+                                    <label for="brand-name" class="text-xs font-semibold text-cream-100/80 block mb-1.5">Brand / Studio Name</label>
+                                    <input id="brand-name" type="text" placeholder="e.g., Lumina Skincare" class="w-full px-4 py-3 rounded-xl bg-grayblack-900 border surface-border text-sm text-white placeholder-white/35 focus:outline-none focus:border-mustard-400">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="project-notes" class="text-xs font-semibold text-cream-100/80 block mb-1.5">Project Details &amp; Goals</label>
+                                <textarea id="project-notes" rows="4" placeholder="Tell me about your images, product, timeline, or video ad goals..." class="w-full px-4 py-3 rounded-xl bg-grayblack-900 border surface-border text-sm text-white placeholder-white/35 focus:outline-none focus:border-mustard-400"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                                <button type="submit" class="flex-1 px-6 py-4 rounded-xl bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Send Inquiry via Email</span>
+                                </button>
+                                <button type="button" onclick="copyFormattedBrief()" class="px-5 py-4 rounded-xl bg-grayblack-900 hover:bg-grayblack-700 text-white border surface-border font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-regular fa-copy text-mustard-400"></i>
+                                    <span>Copy Brief</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PERSISTENT MUSTARD FOOTER -->
     <footer class="py-10 bg-grayblack-950 border-t surface-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-cream-100/65">
-            <div class="flex items-center gap-2.5">
-                <span class="font-serif font-bold text-white">Faharia Akhter</span>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-mustard-400">
+            <div class="flex items-center gap-2.5 text-mustard-400">
+                <a href="#home" onclick="navigateTo('home', event)" class="font-garamond font-bold text-mustard-400 hover:text-mustard-300 tracking-wider uppercase">Faharia Akhter</a>
                 <span>•</span>
                 <span>Photo Retouching, AI Visuals, UGC &amp; Commercials</span>
             </div>
-            <p class="text-[11px] sm:text-xs text-cream-100/75 font-medium text-center">
+            <p class="text-[11px] sm:text-xs text-mustard-400 font-medium text-center">
                 All rights reserved to Faharia Akhter. Don't use any of the content without consent.
             </p>
-            <a href="mailto:fahariaabusiness@gmail.com" class="text-mustard-400 hover:text-white transition-colors font-medium">
-                fahariaabusiness@gmail.com
-            </a>
+            <div class="flex items-center gap-4 text-mustard-400">
+                <a href="mailto:fhatbusiness@gmail.com" class="text-mustard-400 hover:text-mustard-300 transition-colors font-medium">
+                    Email
+                </a>
+                <span class="text-mustard-400/50">|</span>
+                <a href="https://wa.me/8801985183981" target="_blank" rel="noopener noreferrer" class="text-mustard-400 hover:text-mustard-300 transition-colors font-medium">
+                    WhatsApp
+                </a>
+            </div>
         </div>
     </footer>
 
@@ -737,7 +1219,7 @@
                 </div>
 
                 <div id="modal-image-wrapper" class="hidden w-full bg-grayblack-950 flex items-center justify-center max-h-[60vh] overflow-hidden">
-                    <img id="modal-full-image" src="" alt="Retouched Work Preview" class="w-full h-auto max-h-[60vh] object-contain" onerror="handleModalImageFallback(this)">
+                    <img id="modal-full-image" alt="Retouched Work Preview" class="w-full h-auto max-h-[60vh] object-contain" onerror="handleModalImageFallback(this)">
                 </div>
             </div>
 
@@ -751,17 +1233,17 @@
                     </span>
                 </div>
 
-                <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3">
+                <h3 id="modal-title" class="font-garamond text-2xl sm:text-3xl font-normal text-white mb-3">
                     Project Title
                 </h3>
 
-                <p id="modal-description" class="text-sm sm:text-base text-cream-100/85 leading-relaxed mb-4"></p>
+                <p id="modal-description" class="text-sm sm:text-base text-cream-100/85 leading-relaxed mb-4 font-light"></p>
 
                 <div class="p-4 rounded-2xl bg-grayblack-900 border surface-border mb-6">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-mustard-400 mb-1.5">
                         <i class="fa-solid fa-sliders mr-1.5"></i> Workflow &amp; Creative Execution
                     </h4>
-                    <p id="modal-workflow" class="text-xs sm:text-sm text-cream-100/80 leading-relaxed"></p>
+                    <p id="modal-workflow" class="text-xs sm:text-sm text-cream-100/80 leading-relaxed font-light"></p>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3">
@@ -780,38 +1262,144 @@
     </div>
 
     <script>
-        function handleModalImageFallback(img) {
-            if (activeModalProject && activeModalProject.backupDriveThumb && !img.dataset.triedBackup) {
-                img.dataset.triedBackup = "true";
-                img.src = activeModalProject.backupDriveThumb;
+        // Multi-Page Router Logic
+        const validPages = ["home", "retouching", "ai-video", "ai-photoshoot", "reviews", "contact"];
+
+        function navigateTo(pageId, event) {
+            if (event) event.preventDefault();
+            const target = validPages.includes(pageId) ? pageId : "home";
+
+            // Hide all pages and show active page
+            validPages.forEach(p => {
+                const el = document.getElementById(`page-${p}`);
+                if (el) {
+                    if (p === target) {
+                        el.classList.add("active-page");
+                    } else {
+                        el.classList.remove("active-page");
+                    }
+                }
+            });
+
+            // Update active state on Desktop & Mobile Nav Links
+            document.querySelectorAll("[data-nav]").forEach(link => {
+                if (link.dataset.nav === target) {
+                    link.classList.add("nav-link-active");
+                } else {
+                    link.classList.remove("nav-link-active");
+                }
+            });
+
+            // Sync URL hash for direct links & browser back/forward buttons
+            if (window.location.hash !== `#${target}`) {
+                history.pushState({ page: target }, "", `#${target}`);
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        window.addEventListener("popstate", () => {
+            const hashPage = window.location.hash.replace("#", "");
+            if (validPages.includes(hashPage)) {
+                navigateTo(hashPage);
+            } else {
+                navigateTo("home");
+            }
+        });
+
+        // Mobile Menu Toggle Functions
+        function toggleMobileMenu() {
+            const panel = document.getElementById("mobile-menu-panel");
+            const openIcon = document.getElementById("icon-menu-open");
+            const closeIcon = document.getElementById("icon-menu-close");
+            if (!panel) return;
+            const isHidden = panel.classList.contains("mobile-menu-hidden");
+            if (isHidden) {
+                panel.classList.remove("mobile-menu-hidden");
+                panel.classList.add("mobile-menu-visible");
+                if (openIcon) openIcon.classList.add("hidden");
+                if (closeIcon) closeIcon.classList.remove("hidden");
+            } else {
+                closeMobileMenu();
             }
         }
 
+        function closeMobileMenu() {
+            const panel = document.getElementById("mobile-menu-panel");
+            const openIcon = document.getElementById("icon-menu-open");
+            const closeIcon = document.getElementById("icon-menu-close");
+            if (!panel) return;
+            panel.classList.add("mobile-menu-hidden");
+            panel.classList.remove("mobile-menu-visible");
+            if (openIcon) openIcon.classList.remove("hidden");
+            if (closeIcon) closeIcon.classList.add("hidden");
+        }
+
+        // Staggered Character Fade Animation
+        function applyStaggeredFade(elementId, baseDelay = 0.1) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const text = el.textContent;
+            el.innerHTML = "";
+            Array.from(text).forEach((char, idx) => {
+                const span = document.createElement("span");
+                span.textContent = char === " " ? "\u00A0" : char;
+                span.className = "stagger-char";
+                span.style.animationDelay = `${(baseDelay + idx * 0.055).toFixed(3)}s`;
+                el.appendChild(span);
+            });
+        }
+
+        // Portfolio Data Organized Across Dedicated Pages
         const projects = [
-            // 1. High-End Photo Retouching (4 Live Google Drive Images + Full Folder Access)
+            // PAGE: Photo Retouching (6 Selected Works — Newest 2 Featured First)
+            {
+                id: 15,
+                type: "image",
+                title: "Editorial Portrait Retouch & Skin Tone Harmony",
+                clientRef: "High-End Editorial Retouching",
+                category: "Photo Retouching",
+                niche: "Skin Texture & Tone Refinement",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1CkhKlF2q3I076xew0ZgPAg2UjoGftjgK&sz=w1000",
+                driveUrl: "https://drive.google.com/file/d/1CkhKlF2q3I076xew0ZgPAg2UjoGftjgK/view?usp=sharing",
+                summary: "Detailed editorial portrait retouching balancing highlights, natural skin texture, and clean tonal depth for campaign-ready delivery.",
+                workflow: "Non-destructive frequency separation, micro dodge & burn, and color grading in Adobe Photoshop."
+            },
+            {
+                id: 16,
+                type: "image",
+                title: "Commercial Beauty & Lighting Enhancement Retouch",
+                clientRef: "Studio Portrait & Color Polish",
+                category: "Photo Retouching",
+                niche: "Beauty Cleanup & Color Grading",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1BcpHQk3cWUsf2G2GPs2mVcQZMHndBLcH&sz=w1000",
+                driveUrl: "https://drive.google.com/file/d/1BcpHQk3cWUsf2G2GPs2mVcQZMHndBLcH/view?usp=sharing",
+                summary: "Precision beauty retouching with stray hair cleanup, soft highlight sculpting, and cohesive studio color grading.",
+                workflow: "Crafted in Adobe Photoshop with natural pore preservation and balanced contrast curves."
+            },
             {
                 id: 1,
                 type: "image",
-                title: "Editorial Portrait & Skin Texture Mastery",
-                clientRef: "Headshots.com / Werner-Jones Standard",
+                title: "Before & After Skin Retouching & Blemish Cleanup",
+                clientRef: "Beauty & Close-Up Portrait Retouch",
                 category: "Photo Retouching",
-                niche: "Portrait & Editorial Retouching",
+                niche: "Natural Skin Texture & Pores",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=193HXsWJlWGxADYgNjEU49O52bk_e49lT&sz=w1000",
                 driveUrl: "https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing",
-                summary: "Professional portrait retouching preserving natural skin pores, micro-texture, and balanced facial highlights without artificial airbrushing.",
+                summary: "Side-by-side Before & After beauty retouching preserving natural skin pores, micro-texture, and balanced facial highlights without artificial airbrushing.",
                 workflow: "Executed in Adobe Photoshop using frequency separation, micro dodging & burning, and natural color harmony so skin looks crisp and authentic."
             },
             {
                 id: 2,
                 type: "image",
-                title: "Apparel & E-Commerce Fabric Retouching",
-                clientRef: "Commercial Apparel & Lookbook",
+                title: "Headshot Retouching & Studio Background Replacement",
+                clientRef: "Corporate & Studio Headshot",
                 category: "Photo Retouching",
-                niche: "E-Commerce & Fashion Product",
+                niche: "Hair Masking & Color Correction",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=18jkVlHYvrQ5NQFeRUOqj9mf8oGiY0xBH&sz=w1000",
                 driveUrl: "https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing",
-                summary: "Precision garment wrinkle and crease removal, symmetrical shaping, and clean commercial product finish tailored for online stores.",
-                workflow: "Non-destructive fabric smoothing and tonal evening in Adobe Photoshop that removes distracting folds while preserving textile weave and stitching."
+                summary: "Before & After corporate headshot retouching featuring fine-hair extraction, seamless studio backdrop replacement, and balanced skin tones.",
+                workflow: "Channel-based hair masking, edge color decontamination, and natural tone refinement in Adobe Photoshop for a studio-consistent look."
             },
             {
                 id: 3,
@@ -828,23 +1416,23 @@
             {
                 id: 4,
                 type: "image",
-                title: "Creative Composite & Newborn/Editorial Manipulation",
-                clientRef: "Editorial & Studio Composite",
+                title: "Color Cast Correction & Editorial Color Grading",
+                clientRef: "Before & After Color Restoration",
                 category: "Photo Retouching",
-                niche: "Color Grading & Shadow Blending",
+                niche: "Color Balance & Skin Luminance",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=1faUc_vUqSMkgJ9dYpBpG3-Z1LKAlvNau&sz=w1000",
                 driveUrl: "https://drive.google.com/drive/folders/1YyygGqsHxL068Tdh4pxa6_fuVUFBazVr?usp=sharing",
-                summary: "Multi-layer composite, realistic contact shadow crafting, and warm editorial color grading for bespoke portrait and newborn setups.",
-                workflow: "Perspective matching, multi-layered shadow painting, and cohesive color refinement in Adobe Photoshop for a seamless editorial finish."
+                summary: "Neutralizing unwanted ambient color casts while restoring rich skin luminance, true-to-life whites, and editorial depth.",
+                workflow: "Precision Curves, Selective Color, and hue/saturation balancing in Adobe Photoshop for print-ready color fidelity."
             },
 
-            // 2. AI Visuals & UGC Content (5)
+            // PAGE: AI Video & Commercials (9 Video Works)
             {
                 id: 5,
                 type: "video",
                 title: "CeraVe Skincare — Direct-Response UGC Ad",
                 clientRef: "Skincare UGC Campaign",
-                category: "AI & UGC Content",
+                category: "AI Video & Commercials",
                 niche: "Dermatological Skincare",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=1_bwJjR1vuNFifse_Mzb64tfoo9TxyBWF&sz=w1000",
                 videoEmbedUrl: "https://drive.google.com/file/d/1_bwJjR1vuNFifse_Mzb64tfoo9TxyBWF/preview",
@@ -858,7 +1446,7 @@
                 type: "video",
                 title: "Brilliant Earth — Luxury Jewelry AI-Avatar UGC Ad",
                 clientRef: "Fine Jewelry Campaign",
-                category: "AI & UGC Content",
+                category: "AI Video & Commercials",
                 niche: "Fine Jewelry & Luxury",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=17eiU3LKaYxorWPD1AiYVB6iJFn0U2wv5&sz=w1000",
                 videoEmbedUrl: "https://drive.google.com/file/d/17eiU3LKaYxorWPD1AiYVB6iJFn0U2wv5/preview",
@@ -871,7 +1459,7 @@
                 type: "video",
                 title: "Glow & Lovely (Vita C SPF 50) — Skincare Spotlight",
                 clientRef: "Sun Care & Skincare Ad",
-                category: "AI & UGC Content",
+                category: "AI Video & Commercials",
                 niche: "Sun Care & Daily Glow",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=1kB8zyX88kjB8RxKByF5E8Ta1JffVWqGP&sz=w1000",
                 videoEmbedUrl: "https://drive.google.com/file/d/1HyMoG2_JPbEVLIwKcuCQPsPflapMid85/preview",
@@ -884,7 +1472,7 @@
                 type: "video",
                 title: "Amalfi (“Girls Gone Coastal”) — Fashion Lifestyle UGC",
                 clientRef: "Resort & Apparel Campaign",
-                category: "AI & UGC Content",
+                category: "AI Video & Commercials",
                 niche: "Fashion & Resort Lifestyle",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=1i1pbxhbh2b3zRYXq1m0SLAaALBhNiO34&sz=w1000",
                 videoEmbedUrl: "https://drive.google.com/file/d/1XdvNo3D2nhtFzvSooaC3BVQRA6PRPv4d/preview",
@@ -897,7 +1485,7 @@
                 type: "video",
                 title: "UGC Marketing Secrets — Digital Book Trailer & AI Guide",
                 clientRef: "Original Publication & Video Promo",
-                category: "AI & UGC Content",
+                category: "AI Video & Commercials",
                 niche: "AI Ad Strategy & Prompt Engineering",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=1yTFax3iZgQYSIaPYL641Y-_w7eexQtBA&sz=w1000",
                 videoEmbedUrl: "https://drive.google.com/file/d/1x3pVE28hHWp0YjcuLe7omg_G4fYP2wQE/preview",
@@ -905,14 +1493,12 @@
                 summary: "Promotional video trailer & visual framework for 'UGC Marketing Secrets'—demonstrating zero-cost AI ad workflows for business owners.",
                 workflow: "Combined dynamic motion elements, AI-generated commercial scenes, and direct-response scripting to demonstrate scalable ad production."
             },
-
-            // 3. Short Video & Commercials (4)
             {
                 id: 10,
                 type: "video",
                 title: "Revlon ColorStay Overtime — Commercial Lipcolor Spot",
                 clientRef: "Cosmetics Commercial",
-                category: "Short Video & Commercials",
+                category: "AI Video & Commercials",
                 niche: "Beauty & Cosmetics",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=10IWRVtnTtN2TXtbj8gK-aEr4IjYyvKru&sz=w1000",
                 videoEmbedUrl: "https://drive.google.com/file/d/10IWRVtnTtN2TXtbj8gK-aEr4IjYyvKru/preview",
@@ -925,7 +1511,7 @@
                 type: "video",
                 title: "PRAN Milk — Localized Commercial Ad & Storyboard",
                 clientRef: "FMCG & Beverage Commercial",
-                category: "Short Video & Commercials",
+                category: "AI Video & Commercials",
                 niche: "Food & Beverage",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=1NP8Awe1SRbJB5g0xFX520pK8XSc-TSKv&sz=w1000",
                 videoEmbedUrl: "https://drive.google.com/file/d/1O126uCcyqTjrV7aIQCdjox8IRlnbEeX4/preview",
@@ -938,7 +1524,7 @@
                 type: "video",
                 title: "Studio Product Commercial — Tumbler & Lifestyle Ad Spot",
                 clientRef: "E-Commerce Drinkware Ad",
-                category: "Short Video & Commercials",
+                category: "AI Video & Commercials",
                 niche: "Consumer Goods & Lifestyle",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=1jrc-qQkL_9Q9o3_Xav6XHwoA4QwAjcpC&sz=w1000",
                 videoEmbedUrl: "https://drive.google.com/file/d/1jrc-qQkL_9Q9o3_Xav6XHwoA4QwAjcpC/preview",
@@ -951,119 +1537,133 @@
                 type: "video",
                 title: "Storyboard-to-Commercial AI Ad Production",
                 clientRef: "End-to-End Commercial Concept",
-                category: "Short Video & Commercials",
+                category: "AI Video & Commercials",
                 niche: "Commercial Creative Direction",
                 thumbnailUrl: "https://drive.google.com/thumbnail?id=1IT5S08VZ4rNC1NBCgXrU-DcOvH29QtjT&sz=w1000",
                 videoEmbedUrl: "https://drive.google.com/file/d/1IT5S08VZ4rNC1NBCgXrU-DcOvH29QtjT/preview",
                 driveUrl: "https://drive.google.com/file/d/1IT5S08VZ4rNC1NBCgXrU-DcOvH29QtjT/view",
                 summary: "Concept-to-screen commercial production showcasing structured visual storytelling, camera movement, and brand polish.",
                 workflow: "Demonstrates how creative briefs and visual storyboards turn into cohesive short-form video commercials."
+            },
+
+            // PAGE: AI Photoshoot for Brands (1 Showcase)
+            {
+                id: 14,
+                type: "image",
+                title: "AI Photoshoot for Brands",
+                clientRef: "Multi-Brand AI Campaign Stills",
+                category: "AI Photoshoot",
+                niche: "AI Product, Beauty & Editorial Photography",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=1i1pbxhbh2b3zRYXq1m0SLAaALBhNiO34&sz=w1000",
+                driveUrl: "https://drive.google.com/drive/folders/112kLgWMjG3r6Umh0DJmqHsXnu2INsFJN?usp=sharing",
+                summary: "Bespoke AI-directed commercial photoshoots crafted for skincare, fashion, and lifestyle brands—delivering studio lighting, realistic textures, and editorial campaign imagery without physical studio costs.",
+                workflow: "Directed custom AI product & model compositions combined with Adobe Photoshop color grading and brand label accuracy. Click 'Open File in Google Drive' to explore the full brand photoshoot folder."
             }
         ];
 
         let activeModalProject = null;
 
-        function renderPortfolio(filter = "All Work") {
-            const grid = document.getElementById("portfolio-grid");
-            if (!grid) return;
-            grid.innerHTML = "";
+        function createProjectCard(project) {
+            const isVideo = project.type === "video";
+            const badgeClass = project.category === "Photo Retouching"
+                ? "bg-mustard-500 text-grayblack-950"
+                : project.category === "AI Video & Commercials"
+                    ? "bg-grayblack-900 text-mustard-400 border border-mustard-500/40"
+                    : "bg-mustard-400 text-grayblack-950";
 
-            const filtered = filter === "All Work"
-                ? projects
-                : projects.filter(p => p.category === filter);
+            const actionLabel = isVideo ? "Watch Video" : "View Image";
+            const actionIcon = isVideo ? "fa-play" : "fa-magnifying-glass-plus";
 
-            filtered.forEach(project => {
-                const isVideo = project.type === "video";
-                const badgeClass = project.category === "Photo Retouching"
-                    ? "bg-mustard-500 text-grayblack-950"
-                    : project.category === "AI & UGC Content"
-                        ? "bg-mustard-400 text-grayblack-950"
-                        : "bg-grayblack-900 text-mustard-400 border border-mustard-500/40";
+            const card = document.createElement("article");
+            card.className = "rounded-3xl bg-grayblack-800/75 border surface-border card-hover flex flex-col justify-between overflow-hidden group cursor-pointer";
+            card.onclick = () => openCaseModal(project.id);
 
-                const actionLabel = isVideo ? "Watch Video" : "View Retouch";
-                const actionIcon = isVideo ? "fa-play" : "fa-magnifying-glass-plus";
+            card.innerHTML = `
+                <div>
+                    <div class="relative aspect-[16/10] w-full bg-grayblack-950 overflow-hidden">
+                        <img
+                            src="${project.thumbnailUrl}"
+                            alt="${project.title}"
+                            loading="lazy"
+                            class="w-full h-full object-cover ${project.category === 'Photo Retouching' ? 'object-top' : 'object-center'} media-zoom"
+                            onerror="${project.backupDriveThumb ? `handleRetouchCardError(this, '${project.backupDriveThumb}', '${project.niche.replace(/'/g, "\\'")}', '${project.title.replace(/'/g, "\\'")}')` : `handleMediaFallback(this, '${project.title.replace(/'/g, "\\'")}')`}"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/90 via-grayblack-950/15 to-transparent"></div>
 
-                const card = document.createElement("article");
-                card.className = "rounded-3xl bg-grayblack-800 border surface-border card-hover flex flex-col justify-between overflow-hidden group cursor-pointer";
-                card.onclick = () => openCaseModal(project.id);
-
-                card.innerHTML = `
-                    <div>
-                        <div class="relative aspect-[16/11] w-full bg-grayblack-950 overflow-hidden">
-                            <img
-                                src="${project.thumbnailUrl}"
-                                alt="${project.title}"
-                                loading="lazy"
-                                class="w-full h-full object-cover ${project.category === 'Photo Retouching' ? 'object-top' : 'object-center'} media-zoom"
-                                onerror="${project.backupDriveThumb ? `handleRetouchCardError(this, '${project.backupDriveThumb}', '${project.niche.replace(/'/g, "\\'")}', '${project.title.replace(/'/g, "\\'")}')` : `handleMediaFallback(this, '${project.title.replace(/'/g, "\\'")}')`}"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/90 via-grayblack-950/20 to-transparent"></div>
-
-                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeClass}">
-                                ${project.category}
-                            </span>
-
-                            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-grayblack-950/85 text-white text-[10px] font-semibold flex items-center gap-1.5 border border-white/15">
-                                <i class="fa-solid ${actionIcon} text-[9px] text-mustard-400"></i>
-                                <span>${actionLabel}</span>
-                            </span>
-
-                            ${isVideo ? `
-                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <span class="w-12 h-12 rounded-full bg-mustard-500 text-grayblack-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                                    <i class="fa-solid fa-play text-sm ml-0.5"></i>
-                                </span>
-                            </div>
-                            ` : ''}
-
-                            <span class="absolute bottom-3 left-4 right-4 text-[11px] font-medium text-white/90 truncate">
-                                ${project.clientRef}
-                            </span>
-                        </div>
-
-                        <div class="p-6">
-                            <p class="text-[11px] font-semibold uppercase tracking-widest text-mustard-400 mb-1">
-                                ${project.niche}
-                            </p>
-                            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-white mb-2.5 leading-snug group-hover:text-mustard-400 transition-colors">
-                                ${project.title}
-                            </h3>
-                            <p class="text-sm text-cream-100/75 leading-relaxed line-clamp-3">
-                                ${project.summary}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="px-6 pb-5 pt-3.5 border-t surface-border flex items-center justify-between gap-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-mustard-400 group-hover:text-white flex items-center gap-1.5 transition-colors">
-                            <span>${isVideo ? 'Play & Case Notes' : 'Inspect & Workflow'}</span>
-                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeClass}">
+                            ${project.category}
                         </span>
-                        <a href="${project.driveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-semibold text-white/80 hover:text-mustard-400 flex items-center gap-1 transition-colors" title="Open directly in Google Drive">
-                            <span>Drive</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                        </a>
+
+                        <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-grayblack-950/85 text-white text-[10px] font-semibold flex items-center gap-1.5 border border-white/15">
+                            <i class="fa-solid ${actionIcon} text-[9px] text-mustard-400"></i>
+                            <span>${actionLabel}</span>
+                        </span>
+
+                        ${isVideo ? `
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span class="w-12 h-12 rounded-full bg-mustard-500 text-grayblack-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play text-sm ml-0.5"></i>
+                            </span>
+                        </div>
+                        ` : ''}
+
+                        <span class="absolute bottom-3 left-4 right-4 text-[11px] font-medium text-white/90 truncate">
+                            ${project.clientRef}
+                        </span>
                     </div>
-                `;
-                grid.appendChild(card);
-            });
+
+                    <div class="p-6 sm:p-7">
+                        <p class="text-[11px] font-semibold uppercase tracking-widest text-mustard-400 mb-1.5">
+                            ${project.niche}
+                        </p>
+                        <h3 class="font-garamond text-xl sm:text-2xl font-normal text-white mb-2.5 leading-snug group-hover:text-mustard-400 transition-colors">
+                            ${project.title}
+                        </h3>
+                        <p class="text-sm text-cream-100/75 leading-relaxed line-clamp-3 font-light">
+                            ${project.summary}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="px-6 sm:px-7 pb-5 pt-3.5 border-t surface-border flex items-center justify-between gap-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-mustard-400 group-hover:text-white flex items-center gap-1.5 transition-colors">
+                        <span>${isVideo ? 'Play & Case Notes' : 'Inspect & Workflow'}</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </span>
+                    <a href="${project.driveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-medium text-white/75 hover:text-mustard-400 flex items-center gap-1 transition-colors" title="Open directly in Google Drive">
+                        <span>Drive</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            `;
+            return card;
         }
 
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll(".filter-btn").forEach(b => {
-                    b.className = "filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-grayblack-800 text-white hover:bg-grayblack-700 border surface-border transition-all";
-                });
-                btn.className = "filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-mustard-500 text-grayblack-950 transition-all";
-                renderPortfolio(btn.dataset.filter);
-            });
-        });
+        function renderAllSpecialtyPages() {
+            const retouchingGrid = document.getElementById("grid-retouching");
+            const videoGrid = document.getElementById("grid-ai-video");
+            const photoshootGrid = document.getElementById("grid-ai-photoshoot");
 
-        function filterAndScroll(category) {
-            const targetBtn = Array.from(document.querySelectorAll(".filter-btn")).find(b => b.dataset.filter === category);
-            if (targetBtn) targetBtn.click();
-            const portfolioSection = document.getElementById("portfolio");
-            if (portfolioSection) portfolioSection.scrollIntoView({ behavior: "smooth" });
+            if (retouchingGrid) {
+                retouchingGrid.innerHTML = "";
+                projects.filter(p => p.category === "Photo Retouching").forEach(p => {
+                    retouchingGrid.appendChild(createProjectCard(p));
+                });
+            }
+
+            if (videoGrid) {
+                videoGrid.innerHTML = "";
+                projects.filter(p => p.category === "AI Video & Commercials").forEach(p => {
+                    videoGrid.appendChild(createProjectCard(p));
+                });
+            }
+
+            if (photoshootGrid) {
+                photoshootGrid.innerHTML = "";
+                projects.filter(p => p.category === "AI Photoshoot").forEach(p => {
+                    photoshootGrid.appendChild(createProjectCard(p));
+                });
+            }
         }
 
         function openCaseModal(id) {
@@ -1158,16 +1758,15 @@
             const radios = document.querySelectorAll('input[name="service"]');
             radios.forEach(r => {
                 if (category.includes("Retouching") && r.value.includes("Retouching")) r.checked = true;
-                if (category.includes("UGC") && r.value.includes("UGC")) r.checked = true;
-                if (category.includes("Commercial") && r.value.includes("Commercial")) r.checked = true;
+                if (category.includes("Video") && r.value.includes("Video")) r.checked = true;
+                if (category.includes("Photoshoot") && r.value.includes("Photoshoot")) r.checked = true;
             });
 
             const notesEl = document.getElementById("project-notes");
             if (notesEl) {
                 notesEl.value = `Hi Faharia, I checked out your "${title}" sample on your portfolio and would love to discuss a similar project.`;
             }
-            const contactEl = document.getElementById("contact");
-            if (contactEl) contactEl.scrollIntoView({ behavior: "smooth" });
+            navigateTo("contact");
         }
 
         let toastTimeout;
@@ -1221,7 +1820,7 @@
                 `Project Details:\n${notes}\n\n` +
                 `Looking forward to hearing from you!`
             );
-            window.location.href = `mailto:fahariaabusiness@gmail.com?subject=${subject}&body=${body}`;
+            window.location.href = `mailto:fhatbusiness@gmail.com?subject=${subject}&body=${body}`;
             showToast("Opening your email client with pre-filled brief...");
         }
 
@@ -1232,7 +1831,17 @@
         }
 
         window.addEventListener("DOMContentLoaded", () => {
-            renderPortfolio("All Work");
+            applyStaggeredFade("hero-line-1", 0.15);
+            applyStaggeredFade("hero-line-2", 0.65);
+            renderAllSpecialtyPages();
+
+            // Open specific page if URL has hash (e.g. #retouching, #ai-video, #ai-photoshoot, #contact)
+            const initialHash = window.location.hash.replace("#", "");
+            if (validPages.includes(initialHash)) {
+                navigateTo(initialHash);
+            } else {
+                navigateTo("home");
+            }
         });
     </script>
 </body>
