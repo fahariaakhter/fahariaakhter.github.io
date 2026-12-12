@@ -249,6 +249,101 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        /* Cinematic Botanical Leaves & Golden Butterfly Flight Animation */
+        @keyframes leafDrift1 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.65; }
+            100% { transform: translate(45px, 160px) rotate(135deg); opacity: 0; }
+        }
+        @keyframes leafDrift2 {
+            0% { transform: translate(0, 0) rotate(20deg); opacity: 0; }
+            25% { opacity: 0.6; }
+            80% { opacity: 0.55; }
+            100% { transform: translate(-55px, 190px) rotate(-140deg); opacity: 0; }
+        }
+        .floating-petal-1 {
+            animation: leafDrift1 9s ease-in-out infinite;
+        }
+        .floating-petal-2 {
+            animation: leafDrift2 11s ease-in-out 2.5s infinite;
+        }
+        .floating-petal-3 {
+            animation: leafDrift1 10s ease-in-out 5s infinite;
+        }
+
+        @keyframes wingFlapLeft {
+            0%, 100% { transform: scaleX(1) rotate(0deg); }
+            50% { transform: scaleX(0.32) rotate(-8deg); }
+        }
+        @keyframes wingFlapRight {
+            0%, 100% { transform: scaleX(1) rotate(0deg); }
+            50% { transform: scaleX(0.32) rotate(8deg); }
+        }
+        @keyframes wingRestLeft {
+            0%, 100% { transform: scaleX(1) rotate(0deg); }
+            50% { transform: scaleX(0.68) rotate(-4deg); }
+        }
+        @keyframes wingRestRight {
+            0%, 100% { transform: scaleX(1) rotate(0deg); }
+            50% { transform: scaleX(0.68) rotate(4deg); }
+        }
+
+        /* Butterfly flight path from the globe hero down onto Faharia's portrait */
+        @keyframes butterflyGlideLand {
+            0% {
+                opacity: 0;
+                transform: translate(-180px, -340px) scale(0.75) rotate(-25deg);
+            }
+            12% {
+                opacity: 1;
+            }
+            38% {
+                transform: translate(-60px, -210px) scale(0.95) rotate(14deg);
+            }
+            65% {
+                transform: translate(35px, -95px) scale(1.05) rotate(-16deg);
+            }
+            86% {
+                transform: translate(-8px, -22px) scale(1.02) rotate(6deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(0px, 0px) scale(1) rotate(-14deg);
+            }
+        }
+
+        .butterfly-container {
+            opacity: 0;
+            pointer-events: auto;
+            cursor: pointer;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.75));
+        }
+        .butterfly-container.is-flying {
+            animation: butterflyGlideLand 4.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .butterfly-container.is-landed {
+            opacity: 1;
+            transform: translate(0px, 0px) scale(1) rotate(-14deg);
+            transition: transform 0.5s ease;
+        }
+        .butterfly-container.is-flying .wing-left {
+            transform-origin: 48px 50px;
+            animation: wingFlapLeft 0.22s ease-in-out infinite;
+        }
+        .butterfly-container.is-flying .wing-right {
+            transform-origin: 52px 50px;
+            animation: wingFlapRight 0.22s ease-in-out infinite;
+        }
+        .butterfly-container.is-landed .wing-left {
+            transform-origin: 48px 50px;
+            animation: wingRestLeft 2.4s ease-in-out infinite;
+        }
+        .butterfly-container.is-landed .wing-right {
+            transform-origin: 52px 50px;
+            animation: wingRestRight 2.4s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="bg-[#010101] text-white antialiased selection:bg-mustard-500 selection:text-grayblack-950 flex flex-col min-h-screen">
@@ -284,6 +379,9 @@
                 </a>
                 <a href="#reviews" data-nav="reviews" onclick="navigateTo('reviews', event)" class="desktop-nav-link shrink-0 text-white/80 hover:text-white uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[10px] sm:text-[11px] font-medium transition-colors duration-300 py-1">
                     Reviews
+                </a>
+                <a href="#blogs" data-nav="blogs" onclick="navigateTo('blogs', event)" class="desktop-nav-link shrink-0 text-white/80 hover:text-white uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[10px] sm:text-[11px] font-medium transition-colors duration-300 py-1">
+                    Blogs
                 </a>
                 <a href="#contact" data-nav="contact" onclick="navigateTo('contact', event)" class="desktop-nav-link shrink-0 text-white/80 hover:text-white uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[10px] sm:text-[11px] font-medium transition-colors duration-300 py-1">
                     Contact
@@ -322,15 +420,28 @@
                 <div class="absolute inset-0 z-[1] bg-gradient-to-b from-[#010101]/75 via-[#010101]/45 to-[#1C1E21] pointer-events-none"></div>
                 <div class="absolute inset-0 z-[1] bg-[radial-gradient(circle_at_center,transparent_25%,rgba(1,1,1,0.75)_100%)] pointer-events-none"></div>
 
-                <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-8 py-12">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-md text-mustard-300 text-[11px] uppercase tracking-[0.25em] font-light mb-6">
-                        <span class="w-1.5 h-1.5 rounded-full bg-mustard-400 animate-pulse"></span>
-                        <span>11+ Years Photoshop • AI Visuals • UGC &amp; Ads</span>
+                <!-- Delicate Botanical Leaves & Petals Floating Over the Globe -->
+                <div class="absolute inset-0 z-[2] overflow-hidden pointer-events-none">
+                    <svg class="floating-petal-1 absolute top-[22%] left-[24%] w-7 h-7 text-mustard-300/75" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M16 3C10 8 7 16 12 24C14 27 16 29 16 29C16 29 18 27 20 24C25 16 22 8 16 3ZM16 7C19 11 20 17 16 24C12 17 13 11 16 7Z"/>
+                    </svg>
+                    <svg class="floating-petal-2 absolute top-[28%] right-[22%] w-6 h-6 text-cream-100/60" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M26 6C17 7 9 13 6 24C16 23 24 16 26 6Z"/>
+                    </svg>
+                    <svg class="floating-petal-3 absolute top-[46%] left-[38%] w-5 h-5 text-mustard-400/70" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M16 4C11 10 10 18 16 27C22 18 21 10 16 4Z"/>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-3 sm:px-8 py-12">
+                    <div class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-md text-mustard-300 text-[8.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.25em] font-light mb-6 max-w-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-mustard-400 animate-pulse shrink-0"></span>
+                        <span class="whitespace-nowrap">11+ Years Photoshop • AI Visuals • UGC &amp; Ads</span>
                     </div>
 
-                    <h1 class="font-garamond text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-white leading-[1.08] tracking-tight mb-6 sm:mb-8 uppercase">
-                        <span id="hero-line-1" class="block">FAHARIA AKHTER</span>
-                        <span id="hero-line-2" class="block text-mustard-300">VISUAL STORYTELLING</span>
+                    <h1 style="font-size: clamp(1.32rem, 6.2vw, 5.75rem);" class="font-garamond font-normal text-white leading-[1.15] sm:leading-[1.08] tracking-tight mb-6 sm:mb-8 uppercase max-w-full">
+                        <span id="hero-line-1" class="block whitespace-nowrap">FAHARIA AKHTER</span>
+                        <span id="hero-line-2" class="block whitespace-nowrap text-mustard-300 mt-1 sm:mt-0">VISUAL STORYTELLING</span>
                     </h1>
 
                     <p class="hero-subtitle-anim text-white/75 font-light leading-relaxed max-w-xs sm:max-w-xl mb-8 sm:mb-10 text-sm sm:text-base md:text-lg">
@@ -359,8 +470,60 @@
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center justify-center mb-24 pb-20 border-b surface-border">
                         <!-- Left Column: Hero Authority Editorial Portrait -->
                         <div class="lg:col-span-5 order-1 flex justify-center">
-                            <div class="relative w-full max-w-sm sm:max-w-md lg:max-w-full mx-auto">
+                            <div id="portrait-butterfly-stage" class="relative w-full max-w-sm sm:max-w-md lg:max-w-full mx-auto">
                                 <div class="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-tr from-mustard-500/25 via-mustard-400/10 to-transparent blur-2xl pointer-events-none"></div>
+
+                                <!-- Delicate Botanical Accent Leaf on Top-Left Frame -->
+                                <svg class="absolute -top-4 -left-3 z-20 w-12 h-12 text-mustard-400/80 pointer-events-none drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+                                    <path d="M14 48C14 28 28 14 48 12C46 32 32 46 14 48Z" fill="url(#leafGradGold)" fill-opacity="0.85"/>
+                                    <path d="M14 48C24 36 34 26 48 12" stroke="#FBF9F3" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7"/>
+                                    <defs>
+                                        <linearGradient id="leafGradGold" x1="14" y1="48" x2="48" y2="12" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#B68110"/>
+                                            <stop offset="1" stop-color="#F0C85A"/>
+                                <!-- Animated Colorful Butterfly Flying from Globe & Landing Gently on Portrait -->
+                                <div
+                                    id="hero-golden-butterfly"
+                                    onclick="replayButterflyFlight()"
+                                    title="Tap to watch butterfly flutter"
+                                    class="butterfly-container is-flying absolute -top-5 right-4 sm:right-6 z-30 w-14 h-14 sm:w-16 sm:h-16 select-none"
+                                >
+                                    <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Left Upper & Lower Wings -->
+                                        <g class="wing-left">
+                                            <path d="M48 48C34 24 10 20 12 40C13 52 32 54 48 50Z" fill="url(#bfWingUpper)" stroke="#1C1E21" stroke-width="1.4"/>
+                                            <path d="M48 51C32 54 16 66 24 78C31 87 44 74 48 54Z" fill="url(#bfWingLower)" stroke="#1C1E21" stroke-width="1.2"/>
+                                            <circle cx="20" cy="34" r="2.2" fill="#FFFDF7" fill-opacity="0.92"/>
+                                            <circle cx="27" cy="41" r="1.6" fill="#F0C85A" fill-opacity="0.9"/>
+                                            <circle cx="27" cy="68" r="2" fill="#FFFDF7" fill-opacity="0.88"/>
+                                        </g>
+                                        <!-- Right Upper & Lower Wings -->
+                                        <g class="wing-right">
+                                            <path d="M52 48C66 24 90 20 88 40C87 52 68 54 52 50Z" fill="url(#bfWingUpper)" stroke="#1C1E21" stroke-width="1.4"/>
+                                            <path d="M52 51C68 54 84 66 76 78C69 87 56 74 52 54Z" fill="url(#bfWingLower)" stroke="#1C1E21" stroke-width="1.2"/>
+                                            <circle cx="80" cy="34" r="2.2" fill="#FFFDF7" fill-opacity="0.92"/>
+                                            <circle cx="73" cy="41" r="1.6" fill="#F0C85A" fill-opacity="0.9"/>
+                                            <circle cx="73" cy="68" r="2" fill="#FFFDF7" fill-opacity="0.88"/>
+                                        </g>
+                                        <!-- Butterfly Body & Antennae -->
+                                        <rect x="48.5" y="38" width="3" height="26" rx="1.5" fill="#1C1E21" stroke="#F0C85A" stroke-width="0.9"/>
+                                        <path d="M49 38C46 31 42 28 39 29" stroke="#F0C85A" stroke-width="1.3" stroke-linecap="round"/>
+                                        <path d="M51 38C54 31 58 28 61 29" stroke="#F0C85A" stroke-width="1.3" stroke-linecap="round"/>
+                                        <defs>
+                                            <linearGradient id="bfWingUpper" x1="12" y1="22" x2="88" y2="54" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#38BDF8"/>
+                                                <stop offset="0.35" stop-color="#2DD4BF"/>
+                                                <stop offset="0.7" stop-color="#F472B6"/>
+                                                <stop offset="1" stop-color="#F59E0B"/>
+                                            </linearGradient>
+                                            <linearGradient id="bfWingLower" x1="18" y1="52" x2="82" y2="82" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#FB7185"/>
+                                                <stop offset="0.5" stop-color="#FBBF24"/>
+                                                <stop offset="1" stop-color="#A855F7"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
 
                                 <div class="relative aspect-[4/5] w-full rounded-[2rem] overflow-hidden bg-grayblack-950 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.9)] ring-1 ring-mustard-500/35">
                                     <img
@@ -496,7 +659,7 @@
                                         <span>Open Retouching Page</span>
                                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                     </span>
-                                    <span class="text-xs text-white/50">6 Samples</span>
+                                    <span class="text-xs text-white/50">7 Samples</span>
                                 </div>
                             </a>
 
@@ -1009,6 +1172,193 @@
                         <i class="fa-solid fa-arrow-left text-mustard-400"></i>
                         <span>Previous: 03. AI Photoshoot</span>
                     </a>
+                    <a href="#blogs" onclick="navigateTo('blogs', event)" class="px-6 py-3 rounded-full bg-grayblack-800 hover:bg-grayblack-700 border border-mustard-500/40 text-mustard-400 hover:text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all">
+                        <span>Next Page: Blogs &amp; Insights</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             PAGE 6: BLOGS & MEDIUM INSIGHTS PAGE (#blogs)
+        ========================================================== -->
+        <div id="page-blogs" class="page-view pt-28 sm:pt-32 lg:pt-28 pb-20 bg-grayblack-950 min-h-screen">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 mb-12 border-b surface-border">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-cream-100/50 mb-4">
+                            <a href="#home" onclick="navigateTo('home', event)" class="hover:text-mustard-400 transition-colors">Home</a>
+                            <span>/</span>
+                            <span class="text-mustard-400 font-semibold">Blogs</span>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/35 text-mustard-400 text-[11px] font-bold uppercase tracking-widest mb-3">
+                            Editorial Notes • Medium Publication
+                        </span>
+                        <h1 class="font-garamond text-3xl sm:text-5xl lg:text-6xl font-normal text-white leading-tight">
+                            Blogs &amp; Creative Insights
+                        </h1>
+                        <p class="text-sm sm:text-base text-cream-100/75 max-w-2xl mt-3 font-light leading-relaxed">
+                            Practical breakdowns on high-end skin retouching, AI-powered UGC ad frameworks, and commercial brand photography written by Faharia Akhter.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://medium.com/@fahariaakhter" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-xs flex items-center gap-2 transition-all">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+                            <span>Follow on Medium</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Featured Medium Blog Articles Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-14">
+                    <!-- Blog Post 1 -->
+                    <a href="https://medium.com/@fahariaakhter/holiday-photos-deserve-more-than-a-quick-export-aa0be2160cd9" target="_blank" rel="noopener noreferrer" class="rounded-3xl bg-grayblack-800/75 border surface-border card-hover flex flex-col justify-between overflow-hidden group">
+                        <div>
+                            <div class="relative aspect-[16/10] w-full bg-grayblack-950 overflow-hidden">
+                                <img
+                                    src="https://drive.google.com/thumbnail?id=12DnC4iBj6D-CMFWk8rxNiA9fmqVQICSo&sz=w1000"
+                                    alt="Holiday Photos Deserve More Than a Quick Export"
+                                    loading="lazy"
+                                    class="w-full h-full object-cover object-center media-zoom"
+                                    onerror="handleMediaFallback(this, 'Holiday Photos Deserve More Than a Quick Export')"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/90 via-grayblack-950/20 to-transparent"></div>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-mustard-500 text-grayblack-950 text-[10px] font-bold uppercase tracking-wider">
+                                    Photo Editing &amp; Color
+                                </span>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-medium text-cream-100/80">
+                                    <i class="fa-brands fa-medium text-mustard-400 mr-1"></i> Medium Article
+                                </span>
+                            </div>
+
+                            <div class="p-6 sm:p-7">
+                                <h3 class="font-garamond text-xl sm:text-2xl font-normal text-white mb-3 leading-snug group-hover:text-mustard-400 transition-colors">
+                                    Holiday Photos Deserve More Than a Quick Export
+                                </h3>
+                                <p class="text-sm text-cream-100/75 leading-relaxed line-clamp-3 font-light">
+                                    Why thoughtful color grading, warm lighting balance, and careful retouching transform seasonal memories and holiday portraits into timeless keepsakes.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 sm:px-7 pb-5 pt-3.5 border-t surface-border flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-mustard-400 group-hover:text-white flex items-center gap-1.5 transition-colors">
+                                <span>Read Full Article</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                            <span class="text-[11px] text-white/50">Medium</span>
+                        </div>
+                    </a>
+
+                    <!-- Blog Post 2 -->
+                    <a href="https://medium.com/@fahariaakhter/natural-skin-retouching-why-less-is-almost-always-more-26420633b61c" target="_blank" rel="noopener noreferrer" class="rounded-3xl bg-grayblack-800/75 border surface-border card-hover flex flex-col justify-between overflow-hidden group">
+                        <div>
+                            <div class="relative aspect-[16/10] w-full bg-grayblack-950 overflow-hidden">
+                                <img
+                                    src="https://drive.google.com/thumbnail?id=1FkR9Mc5fk7LOUThY8zaXaxbapOUyJ8Cu&sz=w1000"
+                                    alt="Natural Skin Retouching: Why Less Is Almost Always More"
+                                    loading="lazy"
+                                    class="w-full h-full object-cover object-top media-zoom"
+                                    onerror="handleMediaFallback(this, 'Natural Skin Retouching: Why Less Is Almost Always More')"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/90 via-grayblack-950/20 to-transparent"></div>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-mustard-500 text-grayblack-950 text-[10px] font-bold uppercase tracking-wider">
+                                    Photo Retouching
+                                </span>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-medium text-cream-100/80">
+                                    <i class="fa-brands fa-medium text-mustard-400 mr-1"></i> Medium Article
+                                </span>
+                            </div>
+
+                            <div class="p-6 sm:p-7">
+                                <h3 class="font-garamond text-xl sm:text-2xl font-normal text-white mb-3 leading-snug group-hover:text-mustard-400 transition-colors">
+                                    Natural Skin Retouching: Why Less Is Almost Always More
+                                </h3>
+                                <p class="text-sm text-cream-100/75 leading-relaxed line-clamp-3 font-light">
+                                    How preserving real skin pores, micro-texture, and subtle highlights creates authentic, high-end editorial beauty portraits without plastic over-smoothing.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 sm:px-7 pb-5 pt-3.5 border-t surface-border flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-mustard-400 group-hover:text-white flex items-center gap-1.5 transition-colors">
+                                <span>Read Full Article</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                            <span class="text-[11px] text-white/50">Medium</span>
+                        </div>
+                    </a>
+
+                    <!-- Blog Post 3 -->
+                    <a href="https://medium.com/@fahariaakhter/behind-the-commercial-how-i-built-a-jewelry-ad-frame-by-frame-with-ai-f3c9e0e310bb" target="_blank" rel="noopener noreferrer" class="rounded-3xl bg-grayblack-800/75 border surface-border card-hover flex flex-col justify-between overflow-hidden group">
+                        <div>
+                            <div class="relative aspect-[16/10] w-full bg-grayblack-950 overflow-hidden">
+                                <img
+                                    src="https://drive.google.com/thumbnail?id=1ndCJT_5KNYbzTWQNRu6FGAucTxPa9UOx&sz=w1000"
+                                    alt="Behind the Commercial: How I Built a Jewelry Ad Frame-by-Frame With AI"
+                                    loading="lazy"
+                                    class="w-full h-full object-cover object-center media-zoom"
+                                    onerror="handleMediaFallback(this, 'Behind the Commercial: How I Built a Jewelry Ad Frame-by-Frame With AI')"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-grayblack-950/90 via-grayblack-950/20 to-transparent"></div>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-grayblack-900 text-mustard-400 border border-mustard-500/40 text-[10px] font-bold uppercase tracking-wider">
+                                    AI Commercial &amp; Video
+                                </span>
+                                <span class="absolute bottom-3 left-4 text-[11px] font-medium text-cream-100/80">
+                                    <i class="fa-brands fa-medium text-mustard-400 mr-1"></i> Medium Article
+                                </span>
+                            </div>
+
+                            <div class="p-6 sm:p-7">
+                                <h3 class="font-garamond text-xl sm:text-2xl font-normal text-white mb-3 leading-snug group-hover:text-mustard-400 transition-colors">
+                                    Behind the Commercial: How I Built a Jewelry Ad Frame-by-Frame With AI
+                                </h3>
+                                <p class="text-sm text-cream-100/75 leading-relaxed line-clamp-3 font-light">
+                                    A behind-the-scenes breakdown of directing lighting, diamond sparkle, storyboard pacing, and realistic motion for a luxury jewelry commercial using AI.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 sm:px-7 pb-5 pt-3.5 border-t surface-border flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-mustard-400 group-hover:text-white flex items-center gap-1.5 transition-colors">
+                                <span>Read Full Article</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                            <span class="text-[11px] text-white/50">Medium</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Read More on Medium Callout Banner -->
+                <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-grayblack-800/90 via-grayblack-800/70 to-grayblack-900 border border-mustard-500/35 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left">
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-mustard-400 block mb-2">
+                            Want to Read More?
+                        </span>
+                        <h2 class="font-garamond text-2xl sm:text-3xl font-normal text-white mb-2">
+                            Explore All Articles &amp; Creative Breakdowns on Medium
+                        </h2>
+                        <p class="text-xs sm:text-sm text-cream-100/75 font-light max-w-xl">
+                            Visit my official Medium profile to read full-length tutorials, behind-the-scenes case studies, and weekly creative insights.
+                        </p>
+                    </div>
+                    <a href="https://medium.com/@fahariaakhter" target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-full bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2.5 shrink-0 shadow-lg transition-all">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+                        <span>Read More on Medium</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Bottom Next-Page Navigation -->
+                <div class="mt-16 pt-8 border-t surface-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <a href="#reviews" onclick="navigateTo('reviews', event)" class="text-xs font-semibold uppercase tracking-wider text-cream-100/65 hover:text-white flex items-center gap-2 transition-colors">
+                        <i class="fa-solid fa-arrow-left text-mustard-400"></i>
+                        <span>Previous: Client Reviews</span>
+                    </a>
                     <a href="#contact" onclick="navigateTo('contact', event)" class="px-6 py-3 rounded-full bg-mustard-500 hover:bg-mustard-400 text-grayblack-950 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all">
                         <span>Start Your Project Today</span>
                         <i class="fa-solid fa-arrow-right"></i>
@@ -1018,7 +1368,7 @@
         </div>
 
         <!-- =========================================================
-             PAGE 6: CONTACT & COLLABORATION PAGE (#contact)
+             PAGE 7: CONTACT & COLLABORATION PAGE (#contact)
         ========================================================== -->
         <div id="page-contact" class="page-view pt-28 sm:pt-32 lg:pt-28 pb-20 bg-grayblack-950 min-h-screen">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1175,32 +1525,59 @@
     </div>
 
     <!-- Media Lightbox & Case Study Modal -->
-    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-grayblack-950/85 backdrop-blur-md overflow-y-auto">
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-grayblack-950/90 backdrop-blur-md overflow-y-auto">
         <div class="bg-grayblack-800 text-white w-full max-w-4xl rounded-3xl border border-mustard-500/30 shadow-2xl overflow-hidden my-auto">
-            <div class="relative bg-grayblack-950 w-full">
-                <button onclick="closeModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-grayblack-800 hover:bg-mustard-500 text-white hover:text-grayblack-950 border border-white/15 flex items-center justify-center transition-colors" title="Close Preview">
+            <!-- Top Modal Control Bar (Keeps buttons cleanly above the video on mobile & desktop) -->
+            <div class="flex items-center justify-between gap-3 px-4 py-3 bg-grayblack-900 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <div id="modal-video-switcher" class="hidden flex items-center gap-1.5 bg-grayblack-950 p-1 rounded-xl border border-white/10">
+                        <button id="btn-primary-video" onclick="switchModalVideo('primary')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-mustard-500 text-grayblack-950 transition-all">
+                            Ad Spot #1
+                        </button>
+                        <button id="btn-secondary-video" onclick="switchModalVideo('secondary')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white hover:text-mustard-400 transition-all">
+                            Demo Clip #2
+                        </button>
+                    </div>
+                    <span id="modal-top-label" class="text-[11px] font-semibold uppercase tracking-wider text-cream-100/60">
+                        Media Preview
+                    </span>
+                </div>
+
+                <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-grayblack-800 hover:bg-mustard-500 text-white hover:text-grayblack-950 border border-white/15 flex items-center justify-center transition-colors shrink-0" title="Close Preview">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
+            </div>
 
-                <div id="modal-video-switcher" class="hidden absolute top-4 left-4 z-20 flex items-center gap-2 bg-grayblack-800/90 backdrop-blur-md p-1.5 rounded-xl border border-white/15">
-                    <button id="btn-primary-video" onclick="switchModalVideo('primary')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-mustard-500 text-grayblack-950 transition-all">
-                        Ad Spot #1
-                    </button>
-                    <button id="btn-secondary-video" onclick="switchModalVideo('secondary')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white hover:text-mustard-400 transition-all">
-                        Demo Clip #2
-                    </button>
+            <div class="relative bg-[#050505] w-full flex flex-col items-center justify-center">
+                <!-- Clean Native HTML5 Video Player (Keeps controls sleek at the very bottom on mobile) with Drive Fallback -->
+                <div id="modal-video-wrapper" class="hidden relative w-full h-[64vh] max-h-[540px] sm:h-auto sm:aspect-video sm:max-h-[62vh] bg-grayblack-950 overflow-hidden flex items-center justify-center">
+                    <img id="modal-video-poster" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-30 blur-sm pointer-events-none">
+                    <video
+                        id="modal-native-video"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        class="relative z-10 w-full h-full object-contain bg-black"
+                        onerror="fallbackToDriveIframe()"
+                    ></video>
+                    <iframe id="modal-video-iframe" src="" class="hidden relative z-10 w-full h-full border-0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
                 </div>
 
-                <div id="modal-video-wrapper" class="hidden w-full aspect-video max-h-[58vh] bg-grayblack-950">
-                    <iframe id="modal-video-iframe" src="" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                <!-- Mobile Direct Fullscreen Fallback Strip -->
+                <div id="modal-mobile-drive-bar" class="hidden w-full px-4 py-2.5 bg-grayblack-900/95 border-t border-white/10 flex items-center justify-between gap-2">
+                    <span class="text-[11px] text-cream-100/75">Need external Drive player?</span>
+                    <a id="modal-mobile-drive-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-mustard-500 text-grayblack-950 font-bold text-[11px] flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>Open in Drive</span>
+                    </a>
                 </div>
 
-                <div id="modal-image-wrapper" class="hidden w-full bg-grayblack-950 flex items-center justify-center max-h-[60vh] overflow-hidden">
-                    <img id="modal-full-image" alt="Retouched Work Preview" class="w-full h-auto max-h-[60vh] object-contain" onerror="handleModalImageFallback(this)">
+                <div id="modal-image-wrapper" class="hidden w-full bg-grayblack-950 flex items-center justify-center max-h-[62vh] overflow-hidden">
+                    <img id="modal-full-image" alt="Retouched Work Preview" class="w-full h-auto max-h-[62vh] object-contain" onerror="handleModalImageFallback(this)">
                 </div>
             </div>
 
-            <div class="p-6 sm:p-8">
+            <div class="p-5 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-mustard-500/15 border border-mustard-500/30 text-mustard-400 text-xs font-bold uppercase tracking-wider">
                         Category
@@ -1240,7 +1617,7 @@
 
     <script>
         // Multi-Page Router Logic
-        const validPages = ["home", "retouching", "ai-video", "ai-photoshoot", "reviews", "contact"];
+        const validPages = ["home", "retouching", "ai-video", "ai-photoshoot", "reviews", "blogs", "contact"];
 
         function navigateTo(pageId, event) {
             if (event) event.preventDefault();
@@ -1298,7 +1675,19 @@
 
         // Portfolio Data Organized Across Dedicated Pages
         const projects = [
-            // PAGE: Photo Retouching (6 Selected Works — Newest 2 Featured First)
+            // PAGE: Photo Retouching (7 Selected Works — Newest Featured First)
+            {
+                id: 20,
+                type: "image",
+                title: "Christmas Photo Retouching",
+                clientRef: "Holiday & Seasonal Retouching",
+                category: "Photo Retouching",
+                niche: "Seasonal Color & Festive Composite",
+                thumbnailUrl: "https://drive.google.com/thumbnail?id=12DnC4iBj6D-CMFWk8rxNiA9fmqVQICSo&sz=w1000",
+                driveUrl: "https://drive.google.com/file/d/12DnC4iBj6D-CMFWk8rxNiA9fmqVQICSo/view?usp=sharing",
+                summary: "Warm festive color grading, lighting enhancement, and clean seasonal retouching crafted for Christmas portraits and holiday memories.",
+                workflow: "Balanced warm holiday tones, crisp lighting highlights, and natural texture preservation in Adobe Photoshop."
+            },
             {
                 id: 15,
                 type: "image",
@@ -1648,42 +2037,112 @@
             }
         }
 
+        function extractDriveFileId(url) {
+            if (!url) return "";
+            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : "";
+        }
+
+        function loadModalVideoSource(embedUrl, posterUrl) {
+            const nativeVideo = document.getElementById("modal-native-video");
+            const videoIframe = document.getElementById("modal-video-iframe");
+            const fileId = extractDriveFileId(embedUrl);
+
+            if (nativeVideo && fileId) {
+                nativeVideo.dataset.fallbackUrl = embedUrl;
+                nativeVideo.poster = posterUrl || "";
+                nativeVideo.classList.remove("hidden");
+                if (videoIframe) {
+                    videoIframe.classList.add("hidden");
+                    videoIframe.src = "";
+                }
+                nativeVideo.src = `https://drive.google.com/uc?export=download&id=${fileId}`;
+                nativeVideo.load();
+                nativeVideo.play().catch(() => {});
+            } else {
+                fallbackToDriveIframe(embedUrl);
+            }
+        }
+
+        function fallbackToDriveIframe(explicitUrl) {
+            const nativeVideo = document.getElementById("modal-native-video");
+            const videoIframe = document.getElementById("modal-video-iframe");
+            const targetUrl = explicitUrl || (nativeVideo ? nativeVideo.dataset.fallbackUrl : "");
+            if (nativeVideo) {
+                nativeVideo.pause();
+                nativeVideo.classList.add("hidden");
+            }
+            if (videoIframe && targetUrl) {
+                videoIframe.src = targetUrl;
+                videoIframe.classList.remove("hidden");
+            }
+        }
+
         function openCaseModal(id) {
             const project = projects.find(p => p.id === id);
             if (!project) return;
             activeModalProject = project;
 
-            document.getElementById("modal-category").textContent = project.category;
-            document.getElementById("modal-title").textContent = project.title;
-            document.getElementById("modal-niche").textContent = project.niche;
-            document.getElementById("modal-description").textContent = project.summary;
-            document.getElementById("modal-workflow").textContent = project.workflow;
-            document.getElementById("modal-drive-link").href = project.driveUrl;
+            const modalCategoryEl = document.getElementById("modal-category");
+            const modalTitleEl = document.getElementById("modal-title");
+            const modalNicheEl = document.getElementById("modal-niche");
+            const modalDescEl = document.getElementById("modal-description");
+            const modalWorkflowEl = document.getElementById("modal-workflow");
+            const modalDriveEl = document.getElementById("modal-drive-link");
+
+            if (modalCategoryEl) modalCategoryEl.textContent = project.category;
+            if (modalTitleEl) modalTitleEl.textContent = project.title;
+            if (modalNicheEl) modalNicheEl.textContent = project.niche;
+            if (modalDescEl) modalDescEl.textContent = project.summary;
+            if (modalWorkflowEl) modalWorkflowEl.textContent = project.workflow;
+            if (modalDriveEl) modalDriveEl.href = project.driveUrl;
 
             const videoWrapper = document.getElementById("modal-video-wrapper");
+            const nativeVideo = document.getElementById("modal-native-video");
             const videoIframe = document.getElementById("modal-video-iframe");
+            const videoPoster = document.getElementById("modal-video-poster");
+            const mobileDriveBar = document.getElementById("modal-mobile-drive-bar");
+            const mobileDriveBtn = document.getElementById("modal-mobile-drive-btn");
             const imageWrapper = document.getElementById("modal-image-wrapper");
             const fullImage = document.getElementById("modal-full-image");
             const videoSwitcher = document.getElementById("modal-video-switcher");
+            const modalTopLabel = document.getElementById("modal-top-label");
 
             if (project.type === "video") {
                 imageWrapper.classList.add("hidden");
                 fullImage.src = "";
                 videoWrapper.classList.remove("hidden");
-                videoIframe.src = project.videoEmbedUrl;
+                if (videoPoster) videoPoster.src = project.thumbnailUrl;
+                if (mobileDriveBar) mobileDriveBar.classList.remove("hidden");
+                if (mobileDriveBtn) mobileDriveBtn.href = project.driveUrl;
+                loadModalVideoSource(project.videoEmbedUrl, project.thumbnailUrl);
 
                 if (project.secondaryVideoEmbedUrl) {
                     videoSwitcher.classList.remove("hidden");
+                    if (modalTopLabel) modalTopLabel.classList.add("hidden");
                     setSwitcherActive("primary");
                 } else {
                     videoSwitcher.classList.add("hidden");
+                    if (modalTopLabel) {
+                        modalTopLabel.textContent = "Video Preview";
+                        modalTopLabel.classList.remove("hidden");
+                    }
                 }
             } else {
                 videoWrapper.classList.add("hidden");
+                if (mobileDriveBar) mobileDriveBar.classList.add("hidden");
                 videoSwitcher.classList.add("hidden");
+                if (nativeVideo) {
+                    nativeVideo.pause();
+                    nativeVideo.src = "";
+                }
                 videoIframe.src = "";
                 imageWrapper.classList.remove("hidden");
                 fullImage.src = project.thumbnailUrl;
+                if (modalTopLabel) {
+                    modalTopLabel.textContent = "High-Resolution Image";
+                    modalTopLabel.classList.remove("hidden");
+                }
             }
 
             const modal = document.getElementById("case-modal");
@@ -1694,12 +2153,11 @@
 
         function switchModalVideo(which) {
             if (!activeModalProject || activeModalProject.type !== "video") return;
-            const videoIframe = document.getElementById("modal-video-iframe");
             if (which === "secondary" && activeModalProject.secondaryVideoEmbedUrl) {
-                videoIframe.src = activeModalProject.secondaryVideoEmbedUrl;
+                loadModalVideoSource(activeModalProject.secondaryVideoEmbedUrl, activeModalProject.thumbnailUrl);
                 setSwitcherActive("secondary");
             } else {
-                videoIframe.src = activeModalProject.videoEmbedUrl;
+                loadModalVideoSource(activeModalProject.videoEmbedUrl, activeModalProject.thumbnailUrl);
                 setSwitcherActive("primary");
             }
         }
@@ -1720,6 +2178,11 @@
             const modal = document.getElementById("case-modal");
             modal.classList.add("hidden");
             modal.classList.remove("flex");
+            const nativeVideo = document.getElementById("modal-native-video");
+            if (nativeVideo) {
+                nativeVideo.pause();
+                nativeVideo.src = "";
+            }
             document.getElementById("modal-video-iframe").src = "";
             document.body.style.overflow = "";
         }
@@ -1808,10 +2271,58 @@
             copyText(formatted, "Formatted project brief copied!");
         }
 
+        function initButterflyAnimation() {
+            const butterfly = document.getElementById("hero-golden-butterfly");
+            const stage = document.getElementById("portrait-butterfly-stage");
+            if (!butterfly || !stage) return;
+
+            const startFlight = () => {
+                butterfly.classList.remove("is-landed");
+                butterfly.classList.remove("is-flying");
+                void butterfly.offsetWidth;
+                butterfly.classList.add("is-flying");
+
+                clearTimeout(butterfly.landTimer);
+                butterfly.landTimer = setTimeout(() => {
+                    butterfly.classList.remove("is-flying");
+                    butterfly.classList.add("is-landed");
+                }, 4400);
+            };
+
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !butterfly.dataset.hasFlown) {
+                            butterfly.dataset.hasFlown = "true";
+                            startFlight();
+                        }
+                    });
+                }, { threshold: 0.25 });
+                observer.observe(stage);
+            } else {
+                startFlight();
+            }
+        }
+
+        function replayButterflyFlight() {
+            const butterfly = document.getElementById("hero-golden-butterfly");
+            if (!butterfly) return;
+            butterfly.classList.remove("is-landed");
+            butterfly.classList.remove("is-flying");
+            void butterfly.offsetWidth;
+            butterfly.classList.add("is-flying");
+            clearTimeout(butterfly.landTimer);
+            butterfly.landTimer = setTimeout(() => {
+                butterfly.classList.remove("is-flying");
+                butterfly.classList.add("is-landed");
+            }, 4400);
+        }
+
         window.addEventListener("DOMContentLoaded", () => {
             applyStaggeredFade("hero-line-1", 0.15);
             applyStaggeredFade("hero-line-2", 0.65);
             renderAllSpecialtyPages();
+            initButterflyAnimation();
 
             const initialHash = window.location.hash.replace("#", "");
             if (validPages.includes(initialHash)) {
