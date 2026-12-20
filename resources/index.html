@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faharia Akhter Free Resources</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+                        bengali: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        mustard: {
+                            DEFAULT: '#EAB308',
+                            hover: '#D99B00',
+                            light: '#FEF9C3',
+                            dark: '#A16207'
+                        },
+                        charcoal: {
+                            DEFAULT: '#18181B',
+                            light: '#27272A',
+                            muted: '#3F3F46'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #D4D4D8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #3F3F46; }
+
+        /* Modal entrance animation */
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal { animation: modalPop 0.2s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-[#FAFAFA] text-charcoal dark:bg-[#121215] dark:text-zinc-100 transition-colors duration-300 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Brand Bar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 dark:bg-charcoal/90 border-b border-zinc-200 dark:border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+            <!-- Brand Title -->
+            <a href="#" class="flex items-center gap-2.5 min-w-0 group">
+                <div class="w-9 h-9 rounded-xl bg-mustard flex items-center justify-center shrink-0 shadow-sm group-hover:bg-mustard-hover transition-colors">
+                    <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <span class="font-extrabold text-sm sm:text-base tracking-tight block truncate text-charcoal dark:text-white">Faharia Akhter</span>
+                    <span class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 block -mt-0.5 truncate">Free Resources</span>
+                </div>
+            </a>
+
+            <!-- Right Controls: EN | বাং Toggle + Day/Night Toggle -->
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="inline-flex items-center p-0.5 rounded-full bg-zinc-100 dark:bg-charcoal-light border border-zinc-200 dark:border-white/10" role="group" aria-label="Language toggle">
+                    <button id="langEnBtn" onclick="setLanguage('en')" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold transition-all bg-charcoal text-white dark:bg-mustard dark:text-charcoal shadow-sm">
+                        EN
+                    </button>
+                    <button id="langBnBtn" onclick="setLanguage('bn')" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold font-bengali transition-all text-zinc-600 dark:text-zinc-300 hover:text-charcoal dark:hover:text-white">
+                        বাং
+                    </button>
+                </div>
+
+                <button onclick="toggleTheme()" aria-label="Toggle Day/Night Mode" class="p-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white dark:bg-charcoal-light text-zinc-600 dark:text-zinc-300 hover:border-mustard transition-colors">
+                    <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-16">
+
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+            <span id="heroBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mustard-light dark:bg-mustard/15 border border-mustard/40 text-mustard-dark dark:text-mustard text-xs font-bold mb-4">
+                <span class="w-2 h-2 rounded-full bg-mustard"></span>
+                Free PDF Library & Creative Guides
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-charcoal dark:text-white leading-tight mb-3">
+                Faharia Akhter <span class="text-mustard-dark dark:text-mustard">Free Resources</span>
+            </h1>
+            <p id="heroSubtitle" class="text-sm sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed mb-7">
+                Curated PDF guides, AI prompts, and planners. Download free resources—including Google Drive free downloads for Bangladesh—and optionally support on Gumroad or bKash.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="relative max-w-xl mx-auto mb-5">
+                <svg class="w-5 h-5 text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Search PDFs, guides, categories..."
+                    class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-charcoal-light border border-zinc-200 dark:border-white/10 shadow-sm text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-mustard transition-all"
+                >
+            </div>
+
+            <!-- Language Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+                <span id="langFilterLabel" class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mr-1">Language:</span>
+                <button data-lang-filter="all" class="lang-filter-pill px-3 py-1 rounded-full text-xs font-bold bg-mustard text-charcoal shadow-sm transition-all">All</button>
+                <button data-lang-filter="en" class="lang-filter-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-charcoal-light border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-mustard transition-all">English</button>
+                <button data-lang-filter="bn" class="lang-filter-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-charcoal-light border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-mustard transition-all">Bangla</button>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="categoryFilters" class="flex flex-wrap items-center justify-center gap-2"></div>
+        </section>
+
+        <!-- Resource Cards Grid -->
+        <section class="mb-14">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base sm:text-xl font-bold text-charcoal dark:text-white flex items-center gap-2">
+                    <span id="gridHeading">Available Resources</span>
+                    <span id="resourceCount" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-mustard-light dark:bg-mustard/20 text-mustard-dark dark:text-mustard">9</span>
+                </h2>
+            </div>
+
+            <div id="resourcesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-14 px-4 bg-white dark:bg-charcoal-light rounded-3xl border border-dashed border-zinc-300 dark:border-white/15">
+                <svg class="w-10 h-10 mx-auto text-zinc-400 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+                </svg>
+                <h3 id="emptyTitle" class="text-sm sm:text-base font-bold text-charcoal dark:text-white">No resources found</h3>
+                <p id="emptyDesc" class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">Try adjusting your search or filter selections.</p>
+            </div>
+        </section>
+
+        <!-- Bottom Support Banner -->
+        <section id="supportBanner" class="rounded-3xl bg-charcoal dark:bg-charcoal-light text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-mustard/15 blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 max-w-4xl mx-auto">
+                <div class="text-center mb-7">
+                    <span id="bannerTag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mustard/20 text-mustard text-xs font-bold mb-3">
+                        Support My Work
+                    </span>
+                    <h2 id="bannerTitle" class="text-xl sm:text-3xl font-extrabold mb-2">Found these guides helpful?</h2>
+                    <p id="bannerDesc" class="text-sm sm:text-base text-zinc-300 max-w-2xl mx-auto leading-relaxed">
+                        Free PDFs remain free to download—including Google Drive free downloads for Bangladesh. Optional tips keep new guides coming.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <!-- International: Gumroad -->
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#FF90E8] text-charcoal font-extrabold text-lg flex items-center justify-center shrink-0">G</div>
+                                <div>
+                                    <h3 id="bannerIntTitle" class="font-bold text-white text-sm sm:text-base">International Supporters</h3>
+                                    <p class="text-xs text-zinc-400">Gumroad (USD / Card / PayPal)</p>
+                                </div>
+                            </div>
+                            <p id="bannerIntDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                                Follow for new releases or support securely on Gumroad.
+                            </p>
+                        </div>
+                        <a href="https://fhatbusiness.gumroad.com/subscribe" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-mustard hover:bg-mustard-hover text-charcoal font-bold text-sm transition-all active:scale-[0.98]">
+                            <span id="bannerGumroadBtn">Follow & Support on Gumroad</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Bangladesh: bKash -->
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-5 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#E2136E] text-white font-extrabold text-sm flex items-center justify-center shrink-0">bK</div>
+                                <div>
+                                    <h3 id="bannerBdTitle" class="font-bold text-white text-sm sm:text-base">Bangladesh Supporters (BDT)</h3>
+                                    <p class="text-xs text-zinc-400">bKash Personal</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 bg-black/30 border border-white/10 rounded-xl px-3.5 py-2.5 mb-2.5">
+                                <span class="font-mono font-bold text-base sm:text-lg text-white tracking-wide">01778720253</span>
+                                <button onclick="copyBkashNumber(this)" class="copy-bkash-btn px-3 py-1.5 rounded-lg bg-[#E2136E] hover:bg-[#c91061] text-white text-xs font-bold transition-all active:scale-95 shrink-0">
+                                    Copy bKash: 01778720253
+                                </button>
+                            </div>
+                            <p id="bannerBdDesc" class="text-xs text-zinc-300 leading-relaxed font-bengali">
+                                রেফারেন্সে PDF-এর নাম লিখে <strong class="text-white">Send Money</strong> করতে পারেন।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 text-center">
+                    <button onclick="openSupportModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-mustard hover:bg-mustard-hover text-charcoal font-extrabold text-sm sm:text-base shadow-lg transition-all active:scale-[0.98]">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                        <span id="bannerOpenSupportPopupBtn">Open Full Support Popup</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Centered Footer -->
+    <footer class="border-t border-zinc-200 dark:border-white/10 bg-white dark:bg-charcoal mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center">
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 font-medium">
+                Faria Akhtar All rights reserved 2027
+            </p>
+        </div>
+    </footer>
+
+    <!-- Download & Support Modal -->
+    <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="animate-modal w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl bg-white dark:bg-charcoal-light border border-zinc-200 dark:border-white/10 shadow-2xl">
+            <div class="px-5 sm:px-6 pt-5 pb-4 flex items-start justify-between gap-3 border-b border-zinc-100 dark:border-white/10">
+                <div class="min-w-0">
+                    <span id="modalCategory" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-mustard-light dark:bg-mustard/20 text-mustard-dark dark:text-mustard mb-1.5"></span>
+                    <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-charcoal dark:text-white leading-snug"></h3>
+                </div>
+                <button onclick="closeDownloadModal()" aria-label="Close modal" class="p-1.5 rounded-full text-zinc-400 hover:text-charcoal dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <p id="modalSummary" class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed"></p>
+
+                <!-- Download Box -->
+                <div id="modalDownloadBox" class="p-4 rounded-2xl bg-zinc-50 dark:bg-black/25 border border-zinc-200 dark:border-white/10 space-y-3">
+                    <p id="modalPdfStatus" class="text-xs font-medium text-zinc-600 dark:text-zinc-300 leading-relaxed"></p>
+                    <a id="modalDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-charcoal hover:bg-charcoal-muted dark:bg-mustard dark:hover:bg-mustard-hover text-white dark:text-charcoal font-bold text-sm transition-all active:scale-[0.98]">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span id="modalDownloadBtnText">Download PDF</span>
+                    </a>
+                </div>
+
+                <!-- Optional Support Note -->
+                <div class="p-5 rounded-2xl bg-mustard-light/70 dark:bg-mustard/15 border border-mustard/40 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h4 id="modalSupportHeading" class="text-sm sm:text-base font-extrabold text-charcoal dark:text-mustard">Support This Work</h4>
+                        <span id="modalSupportBadge" class="inline-flex self-start sm:self-auto px-2.5 py-0.5 rounded-full bg-charcoal text-white dark:bg-mustard dark:text-charcoal text-[11px] font-bold">Optional Tip</span>
+                    </div>
+                    <p id="modalSupportNote" class="text-sm text-charcoal dark:text-zinc-200 leading-relaxed"></p>
+
+                    <button id="modalOpenSupportPopupBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-mustard hover:bg-mustard-hover text-charcoal font-extrabold text-sm sm:text-base shadow-md transition-all active:scale-[0.98]">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                        <span id="modalSupportPopupBtnText">Open Support Popup (Gumroad & bKash)</span>
+                    </button>
+
+                    <!-- Gumroad Links -->
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <a id="modalGumroadProductBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-charcoal hover:bg-charcoal-muted text-white font-bold text-xs sm:text-sm transition-all">
+                            <span id="modalGumroadProductText">Open on Gumroad</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                        <a href="https://fhatbusiness.gumroad.com/subscribe" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-3 rounded-xl border border-charcoal/25 dark:border-white/20 text-xs sm:text-sm font-bold text-charcoal dark:text-white hover:bg-white/70 dark:hover:bg-white/10 transition-all">
+                            <span id="modalSubscribeText">Subscribe on Gumroad</span>
+                        </a>
+                    </div>
+
+                    <!-- Bangladesh bKash Block -->
+                    <div class="pt-3 border-t border-mustard/30 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 bg-white dark:bg-charcoal border border-[#E2136E]/30 rounded-xl px-3.5 py-3">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#E2136E] block">bKash Personal</span>
+                                <span class="font-mono font-bold text-sm sm:text-base text-charcoal dark:text-white">01778720253</span>
+                            </div>
+                            <button onclick="copyBkashNumber(this)" class="copy-bkash-btn px-3.5 py-2 rounded-lg bg-[#E2136E] hover:bg-[#c91061] text-white text-xs font-bold transition-all active:scale-95 shrink-0">
+                                Copy bKash: 01778720253
+                            </button>
+                        </div>
+                        <p id="modalBkashNote" class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-bengali"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dedicated Spacious Support Popup Modal -->
+    <div id="supportModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="animate-modal w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white dark:bg-charcoal-light border-2 border-mustard/60 shadow-2xl">
+            <div class="px-6 sm:px-8 pt-6 pb-5 flex items-start justify-between gap-4 border-b border-zinc-100 dark:border-white/10 bg-mustard-light/40 dark:bg-mustard/10">
+                <div>
+                    <span id="supportPopupTag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mustard text-charcoal text-xs font-extrabold mb-2">
+                        Support Faharia Akhter
+                    </span>
+                    <h3 id="supportPopupTitle" class="text-xl sm:text-2xl font-extrabold text-charcoal dark:text-white leading-snug">
+                        Encourage Free Guides & Resources
+                    </h3>
+                    <p id="supportPopupResourceLabel" class="text-xs sm:text-sm font-semibold text-zinc-600 dark:text-zinc-300 mt-1"></p>
+                </div>
+                <button onclick="closeSupportModal()" aria-label="Close support modal" class="p-2 rounded-full text-zinc-500 hover:text-charcoal dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <p id="supportPopupMessage" class="text-sm sm:text-base text-zinc-700 dark:text-zinc-200 leading-relaxed"></p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <!-- International Gumroad Card -->
+                    <div class="rounded-2xl p-5 bg-zinc-50 dark:bg-black/25 border border-zinc-200 dark:border-white/10 flex flex-col justify-between gap-4">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-[#FF90E8] text-charcoal font-extrabold text-lg flex items-center justify-center shrink-0">G</div>
+                                <div>
+                                    <h4 id="supportPopupIntTitle" class="font-extrabold text-charcoal dark:text-white text-sm sm:text-base">International (Gumroad)</h4>
+                                    <p class="text-xs text-zinc-500 dark:text-zinc-400">USD / Card / PayPal</p>
+                                </div>
+                            </div>
+                            <p id="supportPopupIntDesc" class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed"></p>
+                        </div>
+                        <div class="space-y-2">
+                            <a id="supportPopupProductBtn" href="https://fhatbusiness.gumroad.com/subscribe" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-mustard hover:bg-mustard-hover text-charcoal font-extrabold text-sm transition-all">
+                                <span id="supportPopupProductBtnText">Support This Guide on Gumroad</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                </svg>
+                            </a>
+                            <a href="https://fhatbusiness.gumroad.com/subscribe" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-white/15 text-xs font-bold text-charcoal dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition-all">
+                                <span id="supportPopupSubscribeBtnText">Follow & Subscribe on Gumroad</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Bangladesh bKash Card -->
+                    <div class="rounded-2xl p-5 bg-[#E2136E]/5 dark:bg-[#E2136E]/10 border border-[#E2136E]/30 flex flex-col justify-between gap-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-[#E2136E] text-white font-extrabold text-sm flex items-center justify-center shrink-0">bK</div>
+                                <div>
+                                    <h4 id="supportPopupBdTitle" class="font-extrabold text-charcoal dark:text-white text-sm sm:text-base">Bangladesh (bKash)</h4>
+                                    <p class="text-xs text-zinc-500 dark:text-zinc-400">Send Money • BDT</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 bg-white dark:bg-charcoal border border-[#E2136E]/30 rounded-xl px-3.5 py-3">
+                                <span class="font-mono font-extrabold text-base sm:text-lg text-charcoal dark:text-white">01778720253</span>
+                                <button onclick="copyBkashNumber(this)" class="copy-bkash-btn px-3 py-2 rounded-lg bg-[#E2136E] hover:bg-[#c91061] text-white text-xs font-bold transition-all active:scale-95 shrink-0">
+                                    Copy bKash: 01778720253
+                                </button>
+                            </div>
+                            <p id="supportPopupBdInstructions" class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed font-bengali"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="px-4 py-2.5 rounded-full bg-charcoal text-white dark:bg-mustard dark:text-charcoal text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2 whitespace-nowrap">
+            <span id="toastText"></span>
+        </div>
+    </div>
+
+    <!-- Welcome Support Popup (Shown on site load) -->
+    <div id="welcomeModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="animate-modal w-full max-w-md rounded-3xl bg-white dark:bg-charcoal-light border-2 border-mustard shadow-2xl overflow-hidden">
+            <div class="p-6 sm:p-7 text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-mustard-light dark:bg-mustard/20 border border-mustard/40 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-mustard-dark dark:text-mustard" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                </div>
+                <div class="space-y-2">
+                    <span id="welcomeTag" class="inline-block px-3 py-1 rounded-full bg-mustard text-charcoal text-[11px] font-extrabold uppercase tracking-wider">Welcome</span>
+                    <h2 id="welcomeTitle" class="text-xl sm:text-2xl font-extrabold text-charcoal dark:text-white leading-snug">
+                        A Quick Note Before You Start
+                    </h2>
+                    <p id="welcomeMessage" class="text-sm sm:text-base text-zinc-700 dark:text-zinc-200 leading-relaxed">
+                        All resources are free, but you can support me by giving tips so I can share my work for free!
+                    </p>
+                </div>
+                <div class="flex flex-col gap-2.5 pt-2">
+                    <button onclick="openSupportFromWelcome()" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-mustard hover:bg-mustard-hover text-charcoal font-extrabold text-sm shadow-sm transition-all active:scale-[0.98]">
+                        <span id="welcomeSupportBtn">Support Me (Gumroad / bKash)</span>
+                    </button>
+                    <button onclick="closeWelcomeModal()" class="w-full inline-flex items-center justify-center px-5 py-3 rounded-xl bg-charcoal hover:bg-charcoal-muted dark:bg-white/10 dark:hover:bg-white/20 text-white font-bold text-sm transition-all active:scale-[0.98]">
+                        <span id="welcomeContinueBtn">Browse Free Resources</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BKASH_NUMBER = '01778720253';
+        const GUMROAD_SUBSCRIBE = 'https://fhatbusiness.gumroad.com/subscribe';
+        const DRIVE_DOWNLOAD_URL = 'https://drive.google.com/uc?export=download&id=1rsyK-wEbsurwUOYuW645JCJVfu-ON6TY';
+        const CATEGORIES = ['All', 'Retouching', 'AI Ads & UGC', 'Prompting', 'AI Video', '3D & Motion', 'AI Photography', 'Planning'];
+
+        // 9 Resource Cards: 3 Free Google Drive PDFs + 6 Gumroad Products
+        const RESOURCES = [
+            {
+                id: 'retouching-with-restraint-guide',
+                titleEn: 'Retouching Techniques by Faharia Akhter',
+                titleBn: 'ন্যাচারাল স্কিন রিটাচিং গাইড (ফ্রি)',
+                summaryEn: 'A workflow for natural skin, clean light, and real faces. Free Google Drive PDF download for Bangladesh & everyone—optional support via Gumroad or bKash.',
+                summaryBn: 'ন্যাচারাল স্কিন রিটাচিং, স্বাভাবিক আলো ও রিয়েল ফেসের গাইড। বাংলাদেশসহ সবার জন্য গুগল ড্রাইভ থেকে ফ্রি ডাউনলোড; চাইলে Gumroad বা bKash-এ সাপোর্ট করতে পারেন।',
+                category: 'Retouching',
+                language: 'bilingual',
+                isFreeDrive: true,
+                pdfUrl: DRIVE_DOWNLOAD_URL,
+                gumroadUrl: GUMROAD_SUBSCRIBE
+            },
+            {
+                id: 'free-guide-drive-2',
+                titleEn: 'Free Resource Guide (Part 2)',
+                titleBn: 'ফ্রি রিসোর্স গাইড (পর্ব ২)',
+                summaryEn: 'Free downloadable PDF guide from Google Drive for Bangladesh & international visitors. Optional support via Gumroad or bKash.',
+                summaryBn: 'বাংলাদেশসহ সবার জন্য গুগল ড্রাইভ থেকে ফ্রি ডাউনলোডযোগ্য পিডিএফ গাইড। চাইলে Gumroad বা bKash-এ সাপোর্ট করতে পারেন।',
+                category: 'Prompting',
+                language: 'bilingual',
+                isFreeDrive: true,
+                pdfUrl: 'https://drive.google.com/uc?export=download&id=16C90OOxc5mR8p787bNbYiyc6WPkChuQE',
+                gumroadUrl: GUMROAD_SUBSCRIBE
+            },
+            {
+                id: 'free-guide-drive-3',
+                titleEn: 'Free Resource Guide (Part 3)',
+                titleBn: 'ফ্রি রিসোর্স গাইড (পর্ব ৩)',
+                summaryEn: 'Free downloadable PDF guide from Google Drive for Bangladesh & international visitors. Optional support via Gumroad or bKash.',
+                summaryBn: 'বাংলাদেশসহ সবার জন্য গুগল ড্রাইভ থেকে ফ্রি ডাউনলোডযোগ্য পিডিএফ গাইড। চাইলে Gumroad বা bKash-এ সাপোর্ট করতে পারেন।',
+                category: 'AI Photography',
+                language: 'bilingual',
+                isFreeDrive: true,
+                pdfUrl: 'https://drive.google.com/uc?export=download&id=1rPitszDY2hy7dcPJ2OOoW-4MwIT_DWLR',
+                gumroadUrl: GUMROAD_SUBSCRIBE
+            },
+            {
+                id: 'jewelry-commercial-ad',
+                titleEn: 'Jewelry Commercial Ad Making Guide',
+                titleBn: 'জুয়েলারি কমার্শিয়াল অ্যাড তৈরির গাইড',
+                summaryEn: 'Step-by-step workflow for lighting, framing, and AI-assisted jewelry commercials.',
+                summaryBn: 'জুয়েলারি পণ্যের কমার্শিয়াল অ্যাড ও ভিজুয়াল তৈরির ধাপে ধাপে গাইড।',
+                category: 'AI Ads & UGC',
+                language: 'en',
+                isFreeDrive: false,
+                pdfUrl: '',
+                gumroadUrl: 'https://fhatbusiness.gumroad.com/l/JewelryCommercialAdMakingGuide'
+            },
+            {
+                id: 'beyond-the-prompt',
+                titleEn: 'Beyond the Prompt',
+                titleBn: 'প্রম্পটের বাইরের কৌশল',
+                summaryEn: 'Practical prompt architecture, consistency checks, and creative direction notes.',
+                summaryBn: 'কার্যকর প্রম্পট কাঠামো, কনসিস্টেন্সি এবং ক্রিয়েটিভ ডিরেকশনের নোট।',
+                category: 'Prompting',
+                language: 'en',
+                isFreeDrive: false,
+                pdfUrl: '',
+                gumroadUrl: 'https://fhatbusiness.gumroad.com/l/beyond-the-prompt'
+            },
+            {
+                id: 'photo-to-ai-video',
+                titleEn: 'Photo to AI Video',
+                titleBn: 'ছবি থেকে এআই ভিডিও গাইড',
+                summaryEn: 'Turn still product and portrait frames into smooth motion sequences.',
+                summaryBn: 'স্টিল ছবি থেকে স্মুথ এআই ভিডিও তৈরির ব্যবহারিক নির্দেশিকা।',
+                category: 'AI Video',
+                language: 'en',
+                isFreeDrive: false,
+                pdfUrl: '',
+                gumroadUrl: 'https://fhatbusiness.gumroad.com/l/photo-to-ai-video'
+            },
+            {
+                id: '3d-animation-guide',
+                titleEn: '3D Animation Guide',
+                titleBn: 'থ্রিডি অ্যানিমেশন গাইড',
+                summaryEn: 'Core concepts, camera movement, and look-dev notes for 3D motion.',
+                summaryBn: 'থ্রিডি মোশন, ক্যামেরা মুভমেন্ট ও লুক-ডেভের মূল গাইডলাইন।',
+                category: '3D & Motion',
+                language: 'en',
+                isFreeDrive: false,
+                pdfUrl: '',
+                gumroadUrl: 'https://fhatbusiness.gumroad.com/l/3danimationguide'
+            },
+            {
+                id: 'ai-photography-guide',
+                titleEn: 'AI Photography Guide',
+                titleBn: 'এআই ফটোগ্রাফি গাইড',
+                summaryEn: 'Editorial lighting, lens cues, and texture preservation for AI shoots.',
+                summaryBn: 'এআই ফটোশুটে এডিটোরিয়াল আলো, লেন্স কিউ ও টেক্সচার ধরে রাখার গাইড।',
+                category: 'AI Photography',
+                language: 'en',
+                isFreeDrive: false,
+                pdfUrl: '',
+                gumroadUrl: 'https://fhatbusiness.gumroad.com/l/aiphotographyguidefahariaakhter'
+            },
+            {
+                id: '2027-budget-planner',
+                titleEn: '2027 Budget Planner',
+                titleBn: '২০২৭ বাজেট প্ল্যানার',
+                summaryEn: 'Monthly planning sheet for expenses, savings, and project targets.',
+                summaryBn: 'খরচ, সঞ্চয় ও প্রজেক্ট লক্ষ্য গুছিয়ে রাখার মাসিক বাজেট প্ল্যানার।',
+                category: 'Planning',
+                language: 'bilingual',
+                isFreeDrive: false,
+                pdfUrl: '',
+                gumroadUrl: 'https://fhatbusiness.gumroad.com/l/2027budgetplanner'
+            }
+        ];
+
+        const UI_TEXT = {
+            en: {
+                heroBadge: 'Free PDF Library & Creative Guides',
+                heroSubtitle: 'Curated PDF guides, AI prompts, and planners. Download free resources—including Google Drive free downloads for Bangladesh—and optionally support on Gumroad or bKash.',
+                searchPlaceholder: 'Search PDFs, guides, categories...',
+                langFilterLabel: 'Language:',
+                gridHeading: 'Available Resources',
+                emptyTitle: 'No resources found',
+                emptyDesc: 'Try adjusting your search or filter selections.',
+                freeBadge: 'FREE PDF',
+                downloadBtn: 'Download PDF',
+                openGumroadBtn: 'Open on Gumroad',
+                bdFreeNote: 'Free via Google Drive for Bangladesh & Gumroad',
+                bannerTag: 'Support My Work',
+                bannerTitle: 'Found these guides helpful?',
+                bannerDesc: 'Free PDFs remain free to download—including Google Drive free downloads for Bangladesh. Optional tips keep new guides coming.',
+                bannerIntTitle: 'International Supporters',
+                bannerIntDesc: 'Follow for new releases or support securely on Gumroad.',
+                bannerGumroadBtn: 'Follow & Support on Gumroad',
+                bannerBdTitle: 'Bangladesh Supporters (BDT)',
+                bannerBdDesc: 'রেফারেন্সে PDF-এর নাম লিখে Send Money করতে পারেন।',
+                bannerOpenSupportPopupBtn: 'Open Full Support Popup',
+                supportCardBtn: 'Support My Work (Gumroad / bKash)',
+                modalSupportHeading: 'Support This Work',
+                modalSupportBadge: 'Optional Tip',
+                modalSupportNote: 'Free to download. Bangladeshis can download free via Google Drive/Gumroad, and optionally support on Gumroad (International) or bKash (Bangladesh).',
+                modalSupportPopupBtnText: 'Open Support Popup (Gumroad & bKash)',
+                modalBkashNote: 'রেফারেন্সে PDF-এর নাম লিখে Send Money করতে পারেন।',
+                modalSubscribeText: 'Subscribe on Gumroad',
+                supportPopupTag: 'Support Faharia Akhter',
+                supportPopupTitle: 'Encourage Free Guides & Resources',
+                supportPopupMessage: 'All free PDFs stay free to download—including Google Drive downloads for Bangladesh. If these guides save you time, an optional tip helps fund future releases.',
+                supportPopupIntTitle: 'International (Gumroad)',
+                supportPopupIntDesc: 'Support securely from outside Bangladesh using your preferred product link or subscribe for updates.',
+                supportPopupProductBtnText: 'Support This Guide on Gumroad',
+                supportPopupSubscribeBtnText: 'Follow & Subscribe on Gumroad',
+                supportPopupBdTitle: 'Bangladesh (bKash)',
+                supportPopupBdInstructions: 'বিকাশ অ্যাপ থেকে Send Money অপশনে গিয়ে 01778720253 নম্বরে টাকা পাঠান এবং Reference-এ PDF-এর নাম লিখুন।',
+                supportPopupGeneralResource: 'General Support — All Free Resources',
+                pdfDriveReady: 'Free Google Drive PDF ready for Bangladesh & international download.',
+                pdfGumroadOnly: 'Available on Gumroad. Click below to open the resource page.',
+                copyBtn: 'Copy bKash: ' + BKASH_NUMBER,
+                copied: 'Copied!',
+                welcomeTag: 'Welcome',
+                welcomeTitle: 'A Quick Note Before You Start',
+                welcomeMessage: 'All resources are free, but you can support me by giving tips so I can share my work for free!',
+                welcomeSupportBtn: 'Support Me (Gumroad / bKash)',
+                welcomeContinueBtn: 'Browse Free Resources'
+            },
+            bn: {
+                heroBadge: 'ফ্রি পিডিএফ লাইব্রেরি ও ক্রিয়েটিভ গাইড',
+                heroSubtitle: 'বাছাই করা পিডিএফ গাইড, এআই প্রম্পট ও প্ল্যানার। বাংলাদেশসহ সবার জন্য গুগল ড্রাইভ/Gumroad থেকে ফ্রি ডাউনলোড—ভালো লাগলে সাপোর্ট করতে পারেন।',
+                searchPlaceholder: 'পিডিএফ, গাইড বা ক্যাটাগরি খুঁজুন...',
+                langFilterLabel: 'ভাষা:',
+                gridHeading: 'উপলব্ধ রিসোর্সসমূহ',
+                emptyTitle: 'কোনো রিসোর্স পাওয়া যায়নি',
+                emptyDesc: 'অনুগ্রহ করে সার্চ বা ফিল্টার পরিবর্তন করে চেষ্টা করুন।',
+                freeBadge: 'ফ্রি PDF',
+                downloadBtn: 'ফ্রি ডাউনলোড',
+                openGumroadBtn: 'Gumroad-এ দেখুন',
+                bdFreeNote: 'বাংলাদেশ থেকে গুগল ড্রাইভ ও Gumroad-এ ফ্রি',
+                bannerTag: 'কাজে উৎসাহ দিন',
+                bannerTitle: 'এই গাইডগুলো কি আপনার কাজে এসেছে?',
+                bannerDesc: 'বাংলাদেশসহ সবার জন্য ফ্রি PDF ডাউনলোড উন্মুক্ত। কাজটি ভালো লাগলে আন্তর্জাতিকভাবে Gumroad বা দেশে bKash-এ সাপোর্ট করতে পারেন।',
+                bannerIntTitle: 'আন্তর্জাতিক সাপোর্ট',
+                bannerIntDesc: 'বাংলাদেশের বাইরে থেকে Gumroad-এ সহজে ফলো ও সাপোর্ট করতে পারবেন।',
+                bannerGumroadBtn: 'Gumroad-এ সাপোর্ট করুন',
+                bannerBdTitle: 'বাংলাদেশ থেকে সাপোর্ট (টাকা)',
+                bannerBdDesc: 'রেফারেন্সে PDF-এর নাম লিখে Send Money করতে পারেন।',
+                bannerOpenSupportPopupBtn: 'বড় সাপোর্ট পপ-আপ খুলুন',
+                supportCardBtn: 'সাপোর্ট করুন (Gumroad / bKash)',
+                modalSupportHeading: 'কাজে উৎসাহ দিন',
+                modalSupportBadge: 'ঐচ্ছিক ডোনেশন',
+                modalSupportNote: 'এটি ফ্রি ডাউনলোড। বাংলাদেশিরা গুগল ড্রাইভ/Gumroad থেকে ফ্রিতে নিতে পারবেন; উৎসাহ দিতে চাইলে Gumroad বা bKash (01778720253)-এ সাপোর্ট করুন।',
+                modalSupportPopupBtnText: 'বড় সাপোর্ট পপ-আপ খুলুন (Gumroad ও bKash)',
+                modalBkashNote: 'রেফারেন্সে PDF-এর নাম লিখে Send Money করতে পারেন।',
+                modalSubscribeText: 'Gumroad সাবস্ক্রাইব',
+                supportPopupTag: 'ফারিয়া আক্তারকে সাপোর্ট করুন',
+                supportPopupTitle: 'ফ্রি গাইড ও রিসোর্স তৈরিতে উৎসাহ দিন',
+                supportPopupMessage: 'বাংলাদেশসহ সবার জন্য ফ্রি PDF ডাউনলোড সবসময় উন্মুক্ত থাকবে। এই রিসোর্সগুলো আপনার কাজে এলে ঐচ্ছিক সাপোর্ট নতুন গাইড তৈরিতে সাহায্য করে।',
+                supportPopupIntTitle: 'আন্তর্জাতিক (Gumroad)',
+                supportPopupIntDesc: 'বাংলাদেশের বাইরে থেকে Gumroad প্রোডাক্ট লিংক বা সাবস্ক্রাইব পেজের মাধ্যমে সাপোর্ট করতে পারেন।',
+                supportPopupProductBtnText: 'Gumroad-এ এই গাইড সাপোর্ট করুন',
+                supportPopupSubscribeBtnText: 'Gumroad-এ ফলো ও সাবস্ক্রাইব করুন',
+                supportPopupBdTitle: 'বাংলাদেশ (bKash)',
+                supportPopupBdInstructions: 'বিকাশ অ্যাপ থেকে Send Money অপশনে গিয়ে 01778720253 নম্বরে টাকা পাঠান এবং Reference-এ PDF-এর নাম লিখুন।',
+                supportPopupGeneralResource: 'সাধারণ সাপোর্ট — সব ফ্রি রিসোর্স',
+                pdfDriveReady: 'বাংলাদেশ ও আন্তর্জাতিকভাবে গুগল ড্রাইভ থেকে ফ্রি ডাউনলোডের জন্য প্রস্তুত।',
+                pdfGumroadOnly: 'Gumroad পেজে রয়েছে। নিচের বাটনে ক্লিক করে খুলুন।',
+                copyBtn: 'কপি bKash: ' + BKASH_NUMBER,
+                copied: 'কপি হয়েছে!',
+                welcomeTag: 'স্বাগতম',
+                welcomeTitle: 'শুরু করার আগে একটি ছোট্ট নোট',
+                welcomeMessage: 'এখানকার সব রিসোর্স একদম ফ্রি! তবে আপনি চাইলে টিপস দিয়ে আমাকে সাপোর্ট করতে পারেন, যাতে আমি আমার কাজ এভাবেই সবার জন্য ফ্রি শেয়ার করতে পারি।',
+                welcomeSupportBtn: 'সাপোর্ট করুন (Gumroad / bKash)',
+                welcomeContinueBtn: 'ফ্রি রিসোর্স দেখুন'
+            }
+        };
+
+        let uiLang = 'en';
+        let langFilter = 'all';
+        let categoryFilter = 'All';
+        let searchQuery = '';
+        let activeModalResource = null;
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function setLanguage(lang) {
+            uiLang = lang === 'bn' ? 'bn' : 'en';
+            const enBtn = document.getElementById('langEnBtn');
+            const bnBtn = document.getElementById('langBnBtn');
+            const activeClass = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold transition-all bg-charcoal text-white dark:bg-mustard dark:text-charcoal shadow-sm';
+            const inactiveClass = 'px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold transition-all text-zinc-600 dark:text-zinc-300 hover:text-charcoal dark:hover:text-white';
+
+            if (uiLang === 'en') {
+                enBtn.className = activeClass;
+                bnBtn.className = inactiveClass + ' font-bengali';
+            } else {
+                bnBtn.className = activeClass + ' font-bengali';
+                enBtn.className = inactiveClass;
+            }
+
+            applyUiText();
+            renderResources();
+        }
+
+        function applyUiText() {
+            const t = UI_TEXT[uiLang];
+            document.getElementById('heroBadge').textContent = t.heroBadge;
+            document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('langFilterLabel').textContent = t.langFilterLabel;
+            document.getElementById('gridHeading').textContent = t.gridHeading;
+            document.getElementById('emptyTitle').textContent = t.emptyTitle;
+            document.getElementById('emptyDesc').textContent = t.emptyDesc;
+            document.getElementById('bannerTag').textContent = t.bannerTag;
+            document.getElementById('bannerTitle').textContent = t.bannerTitle;
+            document.getElementById('bannerDesc').textContent = t.bannerDesc;
+            document.getElementById('bannerIntTitle').textContent = t.bannerIntTitle;
+            document.getElementById('bannerIntDesc').textContent = t.bannerIntDesc;
+            document.getElementById('bannerGumroadBtn').textContent = t.bannerGumroadBtn;
+            document.getElementById('bannerBdTitle').textContent = t.bannerBdTitle;
+            document.getElementById('bannerBdDesc').textContent = t.bannerBdDesc;
+            document.getElementById('bannerOpenSupportPopupBtn').textContent = t.bannerOpenSupportPopupBtn;
+
+            document.querySelectorAll('.copy-bkash-btn').forEach(btn => {
+                btn.textContent = t.copyBtn;
+            });
+
+            if (!document.getElementById('supportModal').classList.contains('hidden')) {
+                populateSupportModal(activeModalResource);
+            }
+
+            const wTag = document.getElementById('welcomeTag');
+            if (wTag) {
+                wTag.textContent = t.welcomeTag;
+                document.getElementById('welcomeTitle').textContent = t.welcomeTitle;
+                document.getElementById('welcomeMessage').textContent = t.welcomeMessage;
+                document.getElementById('welcomeSupportBtn').textContent = t.welcomeSupportBtn;
+                document.getElementById('welcomeContinueBtn').textContent = t.welcomeContinueBtn;
+            }
+        }
+
+        function renderCategoryFilters() {
+            const wrap = document.getElementById('categoryFilters');
+            wrap.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === categoryFilter;
+                return `<button onclick="setCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                    isActive
+                        ? 'bg-charcoal text-white dark:bg-mustard dark:text-charcoal shadow-sm'
+                        : 'bg-white dark:bg-charcoal-light border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-mustard'
+                }">${escapeHtml(cat)}</button>`;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            categoryFilter = cat;
+            renderCategoryFilters();
+            renderResources();
+        }
+
+        function renderResources() {
+            const grid = document.getElementById('resourcesGrid');
+            const empty = document.getElementById('emptyState');
+            const t = UI_TEXT[uiLang];
+
+            const filtered = RESOURCES.filter(r => {
+                const matchCat = categoryFilter === 'All' || r.category === categoryFilter;
+                const matchLang = langFilter === 'all' ||
+                    (langFilter === 'en' && (r.language === 'en' || r.language === 'bilingual')) ||
+                    (langFilter === 'bn' && (r.language === 'bn' || r.language === 'bilingual'));
+                const q = searchQuery.toLowerCase();
+                const matchSearch = !q ||
+                    r.titleEn.toLowerCase().includes(q) ||
+                    r.titleBn.toLowerCase().includes(q) ||
+                    r.summaryEn.toLowerCase().includes(q) ||
+                    r.summaryBn.toLowerCase().includes(q) ||
+                    r.category.toLowerCase().includes(q);
+                return matchCat && matchLang && matchSearch;
+            });
+
+            document.getElementById('resourceCount').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(r => {
+                const title = uiLang === 'bn' ? r.titleBn : r.titleEn;
+                const summary = uiLang === 'bn' ? r.summaryBn : r.summaryEn;
+                const langBadge = r.language === 'bilingual' ? 'EN / বাং' : 'EN';
+
+                return `
+                <article class="group rounded-3xl bg-white dark:bg-charcoal-light border border-zinc-200 dark:border-white/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-mustard transition-all">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-mustard-light dark:bg-mustard/15 border border-mustard/30 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5 text-mustard-dark dark:text-mustard" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div class="flex flex-wrap justify-end gap-1.5">
+                                ${r.isFreeDrive ? `<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">${t.freeBadge}</span>` : ''}
+                                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-white/10 text-zinc-700 dark:text-zinc-300">${escapeHtml(r.category)}</span>
+                                <span class="text-[10px] font-bold px-2 py-1 rounded-full bg-mustard-light dark:bg-mustard/20 text-mustard-dark dark:text-mustard">${langBadge}</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-base sm:text-lg font-extrabold text-charcoal dark:text-white leading-snug mb-2 group-hover:text-mustard-dark dark:group-hover:text-mustard transition-colors ${uiLang === 'bn' ? 'font-bengali' : ''}">
+                            ${escapeHtml(title)}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4 ${uiLang === 'bn' ? 'font-bengali' : ''}">
+                            ${escapeHtml(summary)}
+                        </p>
+                        ${r.isFreeDrive ? `<p class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mb-4 font-bengali">${t.bdFreeNote}</p>` : ''}
+                    </div>
+
+                    <div class="space-y-2.5 pt-3 border-t border-zinc-100 dark:border-white/5">
+                        <button onclick="openDownloadModal('${r.id}')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal hover:bg-charcoal-muted dark:bg-mustard dark:hover:bg-mustard-hover text-white dark:text-charcoal text-xs sm:text-sm font-bold transition-all active:scale-[0.98]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            <span>${r.isFreeDrive ? t.downloadBtn : t.openGumroadBtn}</span>
+                        </button>
+                        <button onclick="openSupportModal('${r.id}')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-mustard hover:bg-mustard-hover text-charcoal text-xs sm:text-sm font-extrabold shadow-sm transition-all active:scale-[0.98]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                            <span>${t.supportCardBtn}</span>
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function openDownloadModal(id) {
+            const r = RESOURCES.find(item => item.id === id);
+            if (!r) return;
+            activeModalResource = r;
+            const t = UI_TEXT[uiLang];
+
+            document.getElementById('modalCategory').textContent = r.category;
+            document.getElementById('modalTitle').textContent = uiLang === 'bn' ? r.titleBn : r.titleEn;
+            document.getElementById('modalSummary').textContent = uiLang === 'bn' ? r.summaryBn : r.summaryEn;
+            document.getElementById('modalSupportHeading').textContent = t.modalSupportHeading;
+            document.getElementById('modalSupportBadge').textContent = t.modalSupportBadge;
+            document.getElementById('modalSupportNote').textContent = t.modalSupportNote;
+            document.getElementById('modalSupportPopupBtnText').textContent = t.modalSupportPopupBtnText;
+            document.getElementById('modalOpenSupportPopupBtn').onclick = () => openSupportModal(r.id);
+            document.getElementById('modalBkashNote').textContent = t.modalBkashNote;
+            document.getElementById('modalSubscribeText').textContent = t.modalSubscribeText;
+            document.getElementById('modalGumroadProductText').textContent = t.openGumroadBtn;
+            document.getElementById('modalGumroadProductBtn').href = r.gumroadUrl;
+
+            const dlBtn = document.getElementById('modalDownloadBtn');
+            const dlStatus = document.getElementById('modalPdfStatus');
+            const dlText = document.getElementById('modalDownloadBtnText');
+
+            if (r.pdfUrl) {
+                dlBtn.href = r.pdfUrl;
+                dlStatus.textContent = t.pdfDriveReady;
+                dlText.textContent = t.downloadBtn;
+            } else {
+                dlBtn.href = r.gumroadUrl;
+                dlStatus.textContent = t.pdfGumroadOnly;
+                dlText.textContent = t.openGumroadBtn;
+            }
+
+            const modal = document.getElementById('downloadModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDownloadModal() {
+            const modal = document.getElementById('downloadModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('downloadModal').addEventListener('click', (e) => {
+            if (e.target.id === 'downloadModal') closeDownloadModal();
+        });
+
+        function populateSupportModal(resource) {
+            const t = UI_TEXT[uiLang];
+            document.getElementById('supportPopupTag').textContent = t.supportPopupTag;
+            document.getElementById('supportPopupTitle').textContent = t.supportPopupTitle;
+            document.getElementById('supportPopupMessage').textContent = t.supportPopupMessage;
+            document.getElementById('supportPopupIntTitle').textContent = t.supportPopupIntTitle;
+            document.getElementById('supportPopupIntDesc').textContent = t.supportPopupIntDesc;
+            document.getElementById('supportPopupProductBtnText').textContent = t.supportPopupProductBtnText;
+            document.getElementById('supportPopupSubscribeBtnText').textContent = t.supportPopupSubscribeBtnText;
+            document.getElementById('supportPopupBdTitle').textContent = t.supportPopupBdTitle;
+            document.getElementById('supportPopupBdInstructions').textContent = t.supportPopupBdInstructions;
+
+            const resourceTitle = resource
+                ? (uiLang === 'bn' ? resource.titleBn : resource.titleEn)
+                : t.supportPopupGeneralResource;
+            document.getElementById('supportPopupResourceLabel').textContent = resourceTitle;
+            document.getElementById('supportPopupProductBtn').href = resource ? resource.gumroadUrl : GUMROAD_SUBSCRIBE;
+        }
+
+        function openSupportModal(id) {
+            activeModalResource = id ? (RESOURCES.find(item => item.id === id) || null) : activeModalResource;
+            populateSupportModal(activeModalResource);
+            const modal = document.getElementById('supportModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSupportModal() {
+            const modal = document.getElementById('supportModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('supportModal').addEventListener('click', (e) => {
+            if (e.target.id === 'supportModal') closeSupportModal();
+        });
+
+        function openWelcomeModal() {
+            const modal = document.getElementById('welcomeModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWelcomeModal() {
+            const modal = document.getElementById('welcomeModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openSupportFromWelcome() {
+            closeWelcomeModal();
+            openSupportModal(null);
+        }
+
+        document.getElementById('welcomeModal').addEventListener('click', (e) => {
+            if (e.target.id === 'welcomeModal') closeWelcomeModal();
+        });
+
+        function copyBkashNumber(btn) {
+            const textarea = document.createElement('textarea');
+            textarea.value = BKASH_NUMBER;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const t = UI_TEXT[uiLang];
+                if (btn) {
+                    btn.textContent = t.copied;
+                    setTimeout(() => { btn.textContent = UI_TEXT[uiLang].copyBtn; }, 1800);
+                }
+                showToast(`${t.copied} ${BKASH_NUMBER}`);
+            } catch (e) {
+                showToast(`bKash: ${BKASH_NUMBER}`);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            el.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-4');
+            }, 2400);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderResources();
+        });
+
+        document.querySelectorAll('.lang-filter-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                langFilter = btn.dataset.langFilter;
+                document.querySelectorAll('.lang-filter-pill').forEach(b => {
+                    b.className = 'lang-filter-pill px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-charcoal-light border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:border-mustard transition-all';
+                });
+                btn.className = 'lang-filter-pill px-3 py-1 rounded-full text-xs font-bold bg-mustard text-charcoal shadow-sm transition-all';
+                renderResources();
+            });
+        });
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+            document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+            try { localStorage.setItem('faharia_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        }
+
+        function initTheme() {
+            try {
+                if (localStorage.getItem('faharia_theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.getElementById('sunIcon').classList.remove('hidden');
+                    document.getElementById('moonIcon').classList.add('hidden');
+                }
+            } catch (e) {}
+        }
+
+        // Initialize
+        initTheme();
+        applyUiText();
+        renderCategoryFilters();
+        renderResources();
+        openWelcomeModal();
+    </script>
+</body>
+</html>
