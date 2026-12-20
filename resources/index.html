@@ -57,7 +57,7 @@
     <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 dark:bg-charcoal/90 border-b border-zinc-200 dark:border-white/10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Brand Title -->
-            <a href="#" class="flex items-center gap-2.5 min-w-0 group">
+            <a href="https://fahariaakhter.github.io/" class="flex items-center gap-2.5 min-w-0 group" title="Back to Portfolio">
                 <div class="w-9 h-9 rounded-xl bg-mustard flex items-center justify-center shrink-0 shadow-sm group-hover:bg-mustard-hover transition-colors">
                     <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
@@ -69,8 +69,15 @@
                 </div>
             </a>
 
-            <!-- Right Controls: EN | বাং Toggle + Day/Night Toggle -->
+            <!-- Right Controls: Back to Portfolio + EN | বাং Toggle + Day/Night Toggle -->
             <div class="flex items-center gap-2 shrink-0">
+                <a href="https://fahariaakhter.github.io/" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-charcoal-light text-zinc-700 dark:text-zinc-200 hover:border-mustard hover:text-charcoal dark:hover:text-mustard transition-all">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    <span id="backHomeBtn" class="hidden sm:inline">Portfolio</span>
+                </a>
+
                 <div class="inline-flex items-center p-0.5 rounded-full bg-zinc-100 dark:bg-charcoal-light border border-zinc-200 dark:border-white/10" role="group" aria-label="Language toggle">
                     <button id="langEnBtn" onclick="setLanguage('en')" class="px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold transition-all bg-charcoal text-white dark:bg-mustard dark:text-charcoal shadow-sm">
                         EN
@@ -539,6 +546,7 @@
 
         const UI_TEXT = {
             en: {
+                backHomeBtn: 'Portfolio',
                 heroBadge: 'Free PDF Library & Creative Guides',
                 heroSubtitle: 'Curated PDF guides, AI prompts, and planners. Download free resources—including Google Drive free downloads for Bangladesh—and optionally support on Gumroad or bKash.',
                 searchPlaceholder: 'Search PDFs, guides, categories...',
@@ -587,6 +595,7 @@
                 welcomeContinueBtn: 'Browse Free Resources'
             },
             bn: {
+                backHomeBtn: 'মূল সাইট',
                 heroBadge: 'ফ্রি পিডিএফ লাইব্রেরি ও ক্রিয়েটিভ গাইড',
                 heroSubtitle: 'বাছাই করা পিডিএফ গাইড, এআই প্রম্পট ও প্ল্যানার। বাংলাদেশসহ সবার জন্য গুগল ড্রাইভ/Gumroad থেকে ফ্রি ডাউনলোড—ভালো লাগলে সাপোর্ট করতে পারেন।',
                 searchPlaceholder: 'পিডিএফ, গাইড বা ক্যাটাগরি খুঁজুন...',
@@ -672,6 +681,8 @@
 
         function applyUiText() {
             const t = UI_TEXT[uiLang];
+            const backBtn = document.getElementById('backHomeBtn');
+            if (backBtn) backBtn.textContent = t.backHomeBtn;
             document.getElementById('heroBadge').textContent = t.heroBadge;
             document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
             document.getElementById('searchInput').placeholder = t.searchPlaceholder;
